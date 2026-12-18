@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile preferences for an authenticated SoulDex contributor.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Public alias shown on uploaded covers."
+        },
+        "favoriteInstrument": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Preferred instrument of the contributor."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["displayName", "favoriteInstrument", "createdAt", "updatedAt"]
+    },
+    "Cover": {
+      "title": "Cover",
+      "description": "A community-shared instrumental or vocal cover of a Souls boss theme.",
+      "type": "object",
+      "properties": {
+        "bossId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "instrument": {
+          "type": "string",
+          "enum": [
+            "Guitarra eléctrica",
+            "Guitarra acústica",
+            "Piano",
+            "Violín / Cuerdas",
+            "Bajo",
+            "Batería / Percusión",
+            "Voz / Coro",
+            "Sintetizador / Orquesta",
+            "Otro instrumento"
+          ]
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "bpm": {
+          "type": "integer",
+          "description": "Performed BPM (30 to 300)."
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 280
+        },
+        "audioSource": {
+          "type": "string",
+          "enum": ["upload", "external"]
+        },
+        "externalUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "audio/webm",
+            "audio/mp4",
+            "audio/mpeg",
+            "audio/ogg",
+            "audio/wav",
+            "audio/aac",
+            "audio/flac",
+            ""
+          ]
+        },
+        "chunkCount": {
+          "type": "integer"
+        },
+        "durationSec": {
+          "type": "integer"
+        },
+        "likesCount": {
+          "type": "integer"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "bossId",
+        "title",
+        "instrument",
+        "authorUid",
+        "authorName",
+        "bpm",
+        "notes",
+        "audioSource",
+        "externalUrl",
+        "mimeType",
+        "chunkCount",
+        "durationSec",
+        "likesCount",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AudioChunk": {
+      "title": "AudioChunk",
+      "description": "Immutable base64 audio segment belonging to an uploaded cover.",
+      "type": "object",
+      "properties": {
+        "coverId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "index": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["coverId", "authorUid", "index", "data", "createdAt"]
+    },
+    "CoverLike": {
+      "title": "CoverLike",
+      "description": "Per-user applause marker paired atomically with Cover.likesCount.",
+      "type": "object",
+      "properties": {
+        "coverId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["coverId", "userId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user settings and contributor profile."
+    },
+    "/covers/{coverId}": {
+      "schema": { "$ref": "#/entities/Cover" },
+      "description": "Publicly shared instrumental covers linked to Souls bosses."
+    },
+    "/covers/{coverId}/audioChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/AudioChunk" },
+      "description": "Immutable audio binary chunks for uploaded covers."
+    },
+    "/covers/{coverId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/CoverLike" },
+      "description": "Atomic per-user like records for covers."
+    }
+  }
+}

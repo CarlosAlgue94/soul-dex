@@ -1,0 +1,259 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['displayName', 'favoriteInstrument', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['displayName', 'favoriteInstrument', 'createdAt', 'updatedAt'])
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.favoriteInstrument is string && data.favoriteInstrument.size() <= 40
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInstrument(val) {
+      return val is string && val in [
+        'Guitarra eléctrica',
+        'Guitarra acústica',
+        'Piano',
+        'Violín / Cuerdas',
+        'Bajo',
+        'Batería / Percusión',
+        'Voz / Coro',
+        'Sintetizador / Orquesta',
+        'Otro instrumento'
+      ];
+    }
+
+    function isValidMimeType(val) {
+      return val is string && val in [
+        'audio/webm',
+        'audio/mp4',
+        'audio/mpeg',
+        'audio/ogg',
+        'audio/wav',
+        'audio/aac',
+        'audio/flac',
+        ''
+      ];
+    }
+
+    function isValidCover(data) {
+      return data.keys().hasAll([
+          'bossId', 'title', 'instrument', 'authorUid', 'authorName', 'bpm',
+          'notes', 'audioSource', 'externalUrl', 'mimeType', 'chunkCount',
+          'durationSec', 'likesCount', 'visibility', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'bossId', 'title', 'instrument', 'authorUid', 'authorName', 'bpm',
+          'notes', 'audioSource', 'externalUrl', 'mimeType', 'chunkCount',
+          'durationSec', 'likesCount', 'visibility', 'createdAt', 'updatedAt'
+        ])
+        && data.bossId is string && data.bossId.size() >= 2 && data.bossId.size() <= 64 && data.bossId.matches('^[a-z0-9\\-]+$')
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 80
+        && isValidInstrument(data.instrument)
+        && data.authorUid is string && isValidId(data.authorUid)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60
+        && data.bpm is int && data.bpm >= 30 && data.bpm <= 300
+        && data.notes is string && data.notes.size() <= 280
+        && data.audioSource is string && data.audioSource in ['upload', 'external']
+        && data.externalUrl is string && data.externalUrl.size() <= 300
+        && (
+          (data.audioSource == 'upload' && data.externalUrl == '' && data.chunkCount >= 1 && data.chunkCount <= 18 && data.mimeType != '')
+          || (data.audioSource == 'external' && data.externalUrl.matches('^https://[a-zA-Z0-9._\\-/:?=&%+#~@]+$') && data.chunkCount == 0)
+        )
+        && isValidMimeType(data.mimeType)
+        && data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 18
+        && data.durationSec is int && data.durationSec >= 0 && data.durationSec <= 600
+        && data.likesCount is int && data.likesCount >= 0
+        && data.visibility == 'public'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAudioChunk(data) {
+      return data.keys().hasAll(['coverId', 'authorUid', 'index', 'data', 'createdAt'])
+        && data.keys().hasOnly(['coverId', 'authorUid', 'index', 'data', 'createdAt'])
+        && isValidId(data.coverId)
+        && isValidId(data.authorUid)
+        && data.index is int && data.index >= 0 && data.index < 18
+        && data.data is string && data.data.size() >= 1 && data.data.size() <= 260000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCoverLike(data) {
+      return data.keys().hasAll(['coverId', 'userId', 'createdAt'])
+        && data.keys().hasOnly(['coverId', 'userId', 'createdAt'])
+        && isValidId(data.coverId)
+        && isValidId(data.userId)
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+
+    // Private User Profiles (PII / personal settings isolated to owner)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'favoriteInstrument', 'updatedAt']);
+      allow delete: if isValidId(userId) && isVerifiedUser() && isOwner(userId);
+    }
+
+    // Public Community Covers
+    match /covers/{coverId} {
+      allow get: if isValidId(coverId) && existing().visibility == 'public';
+      allow list: if resource.data.visibility == 'public';
+
+      allow create: if isValidId(coverId)
+        && isVerifiedUser()
+        && isValidCover(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().likesCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(coverId)
+        && isVerifiedUser()
+        && isValidCover(incoming())
+        && (
+          // Action 1: Owner edits metadata
+          (
+            existing().authorUid == request.auth.uid
+            && incoming().authorUid == existing().authorUid
+            && incoming().createdAt == existing().createdAt
+            && incoming().updatedAt == request.time
+            && incoming().likesCount == existing().likesCount
+            && incoming().bossId == existing().bossId
+            && incoming().audioSource == existing().audioSource
+            && incoming().externalUrl == existing().externalUrl
+            && incoming().mimeType == existing().mimeType
+            && incoming().chunkCount == existing().chunkCount
+            && incoming().durationSec == existing().durationSec
+            && incoming().visibility == existing().visibility
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'instrument', 'notes', 'updatedAt'])
+          )
+          ||
+          // Action 2: Authenticated user likes cover atomically with CoverLike doc
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount'])
+            && incoming().likesCount == existing().likesCount + 1
+            && !exists(/databases/$(database)/documents/covers/$(coverId)/likes/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/covers/$(coverId)/likes/$(request.auth.uid))
+          )
+          ||
+          // Action 3: Authenticated user removes like atomically with CoverLike doc
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount'])
+            && incoming().likesCount == existing().likesCount - 1
+            && incoming().likesCount >= 0
+            && exists(/databases/$(database)/documents/covers/$(coverId)/likes/$(request.auth.uid))
+            && !existsAfter(/databases/$(database)/documents/covers/$(coverId)/likes/$(request.auth.uid))
+          )
+        );
+
+      allow delete: if isValidId(coverId)
+        && isVerifiedUser()
+        && existing().authorUid == request.auth.uid;
+
+      // Immutable Audio Chunks subcollection
+      match /audioChunks/{chunkId} {
+        allow get: if isValidId(coverId)
+          && isValidId(chunkId)
+          && get(/databases/$(database)/documents/covers/$(coverId)).data.visibility == 'public';
+        allow list: if isValidId(coverId)
+          && get(/databases/$(database)/documents/covers/$(coverId)).data.visibility == 'public';
+
+        allow create: if isValidId(coverId)
+          && isValidId(chunkId)
+          && isVerifiedUser()
+          && isValidAudioChunk(incoming())
+          && incoming().authorUid == request.auth.uid
+          && incoming().coverId == coverId
+          && incoming().createdAt == request.time
+          && get(/databases/$(database)/documents/covers/$(coverId)).data.authorUid == request.auth.uid;
+
+        allow update: if false;
+
+        allow delete: if isValidId(coverId)
+          && isValidId(chunkId)
+          && isVerifiedUser()
+          && (
+            existing().authorUid == request.auth.uid
+            || get(/databases/$(database)/documents/covers/$(coverId)).data.authorUid == request.auth.uid
+          );
+      }
+
+      // Per-user Likes subcollection
+      match /likes/{userId} {
+        allow get: if isValidId(coverId)
+          && isValidId(userId)
+          && isSignedIn()
+          && request.auth.uid == userId;
+        allow list: if false;
+
+        allow create: if isValidId(coverId)
+          && isValidId(userId)
+          && isVerifiedUser()
+          && request.auth.uid == userId
+          && isValidCoverLike(incoming())
+          && incoming().coverId == coverId
+          && incoming().userId == request.auth.uid
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/covers/$(coverId))
+          && getAfter(/databases/$(database)/documents/covers/$(coverId)).data.likesCount
+             == get(/databases/$(database)/documents/covers/$(coverId)).data.likesCount + 1;
+
+        allow update: if false;
+
+        allow delete: if isValidId(coverId)
+          && isValidId(userId)
+          && isVerifiedUser()
+          && request.auth.uid == userId
+          && getAfter(/databases/$(database)/documents/covers/$(coverId)).data.likesCount
+             == get(/databases/$(database)/documents/covers/$(coverId)).data.likesCount - 1;
+      }
+    }
+  }
+}

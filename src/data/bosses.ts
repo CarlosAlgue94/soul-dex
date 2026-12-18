@@ -1,0 +1,3517 @@
+export type SoulsGame =
+  | "Demon's Souls"
+  | 'Dark Souls'
+  | 'Dark Souls II'
+  | 'Dark Souls III'
+  | 'Bloodborne'
+  | 'Sekiro'
+  | 'Elden Ring'
+  | 'Armored Core VI';
+
+export const SOULS_GAMES: SoulsGame[] = [
+  "Demon's Souls",
+  'Dark Souls',
+  'Dark Souls II',
+  'Dark Souls III',
+  'Bloodborne',
+  'Sekiro',
+  'Elden Ring',
+  'Armored Core VI',
+];
+
+export type SynthTimbre =
+  | 'waltz-strings'
+  | 'solo-piano'
+  | 'cathedral-choir'
+  | 'brass-war'
+  | 'cello-lament'
+  | 'anvil-order';
+
+export type CrestType =
+  | 'dancer'
+  | 'gwyn'
+  | 'gael'
+  | 'ludwig'
+  | 'watchers'
+  | 'malenia'
+  | 'friede'
+  | 'ornstein'
+  | 'cinder'
+  | 'artorias'
+  | 'radagon'
+  | 'gascoigne'
+  | 'wolf'
+  | 'katana'
+  | 'dragon'
+  | 'crown'
+  | 'clocktower'
+  | 'blood';
+
+export interface MusicalMeasure {
+  melody: (string | null)[];
+  bass: (string | null)[];
+  chord?: string[];
+  percussion?: ('kick' | 'timpani' | 'bell' | 'anvil' | 'snare' | null)[];
+}
+
+export interface SignatureMove {
+  name: string;
+  beats: string;
+  hint: string;
+}
+
+export interface BossPhase {
+  phaseNumber: 1 | 2;
+  label: string;
+  bpm: number;
+  beatsPerMeasure: 3 | 4 | 6;
+  beatUnit: 4 | 8;
+  timeSignature: '3/4' | '4/4' | '6/8';
+  subdivisionsPerMeasure: number;
+  strikeBeats: number[];
+  attackCadenceSummary: string;
+  signatureMoves: SignatureMove[];
+  timbre: SynthTimbre;
+  measures: MusicalMeasure[];
+}
+
+export interface BossEntry {
+  id: string;
+  dexNumber: string;
+  name: string;
+  englishName: string;
+  game: SoulsGame;
+  area: string;
+  trackTitle: string;
+  composer: string;
+  difficulty: 'Técnico' | 'Rítmico' | 'Exigente' | 'Implacable';
+  accentHex: string;
+  image?: string;
+  crestType: CrestType;
+  tempoInsight: string;
+  phases: BossPhase[];
+}
+
+function buildMeasures(
+  timeSignature: '3/4' | '4/4' | '6/8',
+  root: string,
+  fifth: string,
+  melodyBars: (string | null)[][],
+  chords: string[][],
+  percType: 'timpani' | 'bell' | 'anvil' | 'kick' = 'timpani'
+): MusicalMeasure[] {
+  return melodyBars.map((melody, idx) => {
+    const chord = chords[idx % chords.length];
+    if (timeSignature === '3/4') {
+      return {
+        chord,
+        bass: [root, null, fifth, null, root, null],
+        melody,
+        percussion: [percType, null, 'snare', null, 'kick', null],
+      };
+    }
+    if (timeSignature === '6/8') {
+      return {
+        chord,
+        bass: [root, null, fifth, root, null, fifth],
+        melody,
+        percussion: [percType, null, 'snare', 'kick', null, 'snare'],
+      };
+    }
+    return {
+      chord,
+      bass: [root, null, root, null, fifth, null, root, null],
+      melody,
+      percussion: [percType, null, 'snare', null, 'kick', null, 'snare', null],
+    };
+  });
+}
+
+export const BOSSES: BossEntry[] = [
+  {
+    id: 'dancer-boreal-valley',
+    dexNumber: '001',
+    name: 'Bailarina del Valle Boreal',
+    englishName: 'Dancer of the Boreal Valley',
+    game: 'Dark Souls III',
+    area: 'Castillo de Lothric',
+    trackTitle: 'Dancer of the Boreal Valley',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#D98A4E',
+    image: '/src/assets/images/boss_dancer_boreal_1797593860996.jpg',
+    crestType: 'dancer',
+    tempoInsight:
+      'El caso más célebre de la saga: casi todos los jefes de Dark Souls atacan en compás binario (4/4), entrenando la memoria muscular del jugador a contar de cuatro en cuatro. La Bailarina se mueve y ataca en un vals de 3/4 a 112 BPM; si esquivas pensando en 4/4, rodarás exactamente medio segundo antes de cada tajo.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Vals espectral',
+        bpm: 112,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Pasos largos flotantes en tiempo 1 y tajo retardado en tiempo 3.',
+        signatureMoves: [
+          { name: 'Barrido ascendente', beats: 'Tiempos 1 → 3', hint: 'Espera el giro de muñeca tras el pulso 2.' },
+          { name: 'Agarre oscuro', beats: 'Tiempo 3', hint: 'El suspiro coral precede el agarre en el tercer pulso.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: [
+          {
+            chord: ['E3', 'G3', 'B3'],
+            bass: ['E2', null, 'B2', null, 'G2', null],
+            melody: ['E4', null, 'G4', 'B4', null, 'A4'],
+            percussion: ['bell', null, null, null, 'kick', null],
+          },
+          {
+            chord: ['C3', 'E3', 'G3'],
+            bass: ['C2', null, 'G2', null, 'E2', null],
+            melody: ['G4', null, 'F#4', 'E4', null, 'D4'],
+            percussion: ['kick', null, null, null, null, null],
+          },
+          {
+            chord: ['A2', 'C3', 'E3'],
+            bass: ['A1', null, 'E2', null, 'C2', null],
+            melody: ['C4', null, 'E4', 'A4', null, 'G4'],
+            percussion: ['bell', null, null, null, 'kick', null],
+          },
+          {
+            chord: ['B2', 'D#3', 'F#3'],
+            bass: ['B1', null, 'F#2', null, 'D#2', null],
+            melody: ['F#4', null, 'D#4', 'B3', null, null],
+            percussion: ['kick', null, null, null, 'timpani', null],
+          },
+        ],
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Hojas gemelas',
+        bpm: 124,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Combo giratorio continuo de 6 giros marcando cada pulso del vals 3/4.',
+        signatureMoves: [
+          { name: 'Torbellino de 7 giros', beats: 'Tiempos 1 · 2 · 3', hint: 'Esquiva al compás de 1-2-3 sin adelantar el botón.' },
+          { name: 'Impacto doble en cruz', beats: 'Tiempos 1 y 3', hint: 'Las dos espadas caen juntas en el cierre del compás.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: [
+          {
+            chord: ['E3', 'G3', 'B3', 'E4'],
+            bass: ['E2', null, 'E2', 'B2', 'E2', null],
+            melody: ['B4', 'E5', 'D5', 'C5', 'B4', 'A4'],
+            percussion: ['timpani', null, 'snare', null, 'kick', 'snare'],
+          },
+          {
+            chord: ['F3', 'A3', 'C4'],
+            bass: ['F2', null, 'C2', 'F2', 'A2', null],
+            melody: ['A4', 'C5', 'B4', 'A4', 'G4', 'F4'],
+            percussion: ['timpani', null, 'snare', null, 'kick', null],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'gwyn-lord-of-cinder',
+    dexNumber: '002',
+    name: 'Gwyn, Señor de la Ceniza',
+    englishName: 'Gwyn, Lord of Cinder',
+    game: 'Dark Souls',
+    area: 'Horno de la Primera Llama',
+    trackTitle: 'Gwyn, Lord of Cinder',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Técnico',
+    accentHex: '#E07A3C',
+    image: '/src/assets/images/boss_gwyn_cinder_1797593863143.jpg',
+    crestType: 'gwyn',
+    tempoInsight:
+      'En lugar de coros épicos, el combate final suena a un piano solitario en La menor a 96 BPM ("Plin Plin Plon"). Sus espadazos horizontales caen limpiamente sobre cada negra del compás 4/4, ofreciendo una referencia auditiva exacta para el parry.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Tema único · Piano de la Ceniza',
+        bpm: 96,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 4],
+        attackCadenceSummary: 'Tajos rápidos en tiempos 1 y 2; salto inicial en tiempo 1.',
+        signatureMoves: [
+          { name: 'Estocada rápida de 1 mano', beats: 'Tiempo 1', hint: 'Parry justo al caer el primer acorde agudo.' },
+          { name: 'Combo horizontal de ceniza', beats: 'Tiempos 1 · 2 · 4', hint: 'Bloquea el primero y haz parry en el segundo pulso.' },
+        ],
+        timbre: 'solo-piano',
+        measures: [
+          {
+            chord: ['A2', 'E3', 'A3'],
+            bass: ['A2', null, null, null, 'E2', null, null, null],
+            melody: ['E5', null, 'D5', null, 'E5', null, 'C5', null],
+          },
+          {
+            chord: ['F2', 'C3', 'A3'],
+            bass: ['F2', null, null, null, 'C3', null, null, null],
+            melody: ['A4', null, null, null, 'G4', null, 'A4', null],
+          },
+          {
+            chord: ['G2', 'D3', 'B3'],
+            bass: ['G2', null, null, null, 'D3', null, null, null],
+            melody: ['B4', null, 'C5', null, 'D5', null, 'B4', null],
+          },
+          {
+            chord: ['E2', 'B2', 'G#3'],
+            bass: ['E2', null, null, null, 'B2', null, null, null],
+            melody: ['G#4', null, null, null, 'E4', null, null, null],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'slave-knight-gael',
+    dexNumber: '003',
+    name: 'Caballero Esclavo Gael',
+    englishName: 'Slave Knight Gael',
+    game: 'Dark Souls III',
+    area: 'La Ciudad Anillada · Fin del Mundo',
+    trackTitle: 'Slave Knight Gael',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#B8423B',
+    image: '/src/assets/images/boss_gael_slave_1797593862192.jpg',
+    crestType: 'gael',
+    tempoInsight:
+      'La partitura de Gael refleja su transformación: en Fase 1 embiste como bestia feral en un 4/4 pesado a 126 BPM. Al levantarse en Fase 2 y 3, el coro cambia a un 3/4 vertiginoso (144 BPM) que sincroniza sus tajos de capa y ráfagas de ballesta.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Bestia errante',
+        bpm: 126,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Embestidas brutales y saltos sobre los tiempos fuertes 1 y 3.',
+        signatureMoves: [
+          { name: 'Salto con estocada', beats: 'Tiempo 1', hint: 'Esquiva hacia adelante en el golpe de timbal.' },
+          { name: 'Barrido doble feroz', beats: 'Tiempos 1 y 3', hint: 'Segundo golpe tiene medio tiempo de retraso.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A2',
+          [
+            ['D4', null, 'F4', null, 'A4', null, 'G4', 'F4'],
+            ['E4', null, 'D4', null, 'C#4', null, 'D4', null],
+          ],
+          [['D3', 'F3', 'A3'], ['Bb2', 'D3', 'F3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 y 3 · Alma Oscura',
+        bpm: 144,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Espadazo en tiempo 1 + estela de capa en tiempo 2 + remate en tiempo 3.',
+        signatureMoves: [
+          { name: 'Tajo + capa espectral', beats: 'Tiempos 1 y 2', hint: 'La capa siempre barre un pulso después del acero.' },
+          { name: 'Salto con rayos y ballesta', beats: 'Tiempos 1 · 2 · 3', hint: 'Rueda lateral al ritmo constante de 1-2-3.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '3/4',
+          'D2',
+          'A2',
+          [
+            ['A4', null, 'Bb4', 'A4', 'G4', 'F4'],
+            ['E4', null, 'G4', 'F4', 'E4', 'D4'],
+          ],
+          [['D3', 'A3', 'D4'], ['C3', 'E3', 'G3']],
+          'bell'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'ludwig-holy-blade',
+    dexNumber: '004',
+    name: 'Ludwig, la Espada Sagrada',
+    englishName: 'Ludwig, the Holy Blade',
+    game: 'Bloodborne',
+    area: 'Pesadilla del Cazador',
+    trackTitle: 'Ludwig, the Accursed & Holy Blade',
+    composer: 'Nobuyoshi Suzuki',
+    difficulty: 'Implacable',
+    accentHex: '#6EA8B8',
+    image: '/src/assets/images/boss_ludwig_blade_1797593864584.jpg',
+    crestType: 'ludwig',
+    tempoInsight:
+      'Una obra maestra narrativa en compás: en Fase 1 es una bestia deforme con ritmo caótico en 6/8; al recordar su humanidad con la Espada de Luz de Luna, la música explota en un vals majestuoso de 3/4 a 138 BPM donde cada estocada sigue el acento del coro.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · El Maldito',
+        bpm: 118,
+        beatsPerMeasure: 6,
+        beatUnit: 8,
+        timeSignature: '6/8',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 4],
+        attackCadenceSummary: 'Zarpazos impredecibles agrupados en dos bloques de tres corcheas (1 y 4).',
+        signatureMoves: [
+          { name: 'Carga bestial', beats: 'Pulso 1', hint: 'Esquiva lateral al instante tras el grito.' },
+          { name: 'Pisotón múltiple', beats: 'Pulsos 1 y 4', hint: 'Dos bloques rápidos de tres golpes.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '6/8',
+          'C2',
+          'G2',
+          [
+            ['Eb4', 'G4', 'F#4', 'G4', 'Ab4', 'G4'],
+            ['F4', 'Eb4', 'D4', 'Eb4', 'D4', 'B3'],
+          ],
+          [['C3', 'Eb3', 'G3'], ['Ab2', 'C3', 'Eb3']],
+          'kick'
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · La Espada Sagrada',
+        bpm: 138,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Cortes amplios de luz lunar marcados en tiempos 1 y 3 del vals coral.',
+        signatureMoves: [
+          { name: 'Combo lunar de 3 cortes', beats: 'Tiempos 1 · 3 · 1', hint: 'Canta 1-2-3 con el coro de cuerdas.' },
+          { name: 'Onda de Luz de Luna', beats: 'Tiempo 1', hint: 'La descarga vertical cae justo en el tiempo fuerte.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '3/4',
+          'C2',
+          'G2',
+          [
+            ['G4', null, 'C5', 'Eb5', 'D5', 'C5'],
+            ['B4', null, 'D5', 'G5', 'F5', 'D5'],
+          ],
+          [['C3', 'Eb3', 'G3', 'C4'], ['G2', 'B2', 'D3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'abyss-watchers',
+    dexNumber: '005',
+    name: 'Vigilantes del Abismo',
+    englishName: 'Abyss Watchers',
+    game: 'Dark Souls III',
+    area: 'Torreón de Farron',
+    trackTitle: 'Abyss Watchers',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Rítmico',
+    accentHex: '#C89B54',
+    image: '/src/assets/images/boss_abyss_watchers_1797593863093.jpg',
+    crestType: 'watchers',
+    tempoInsight:
+      'Las campanas fúnebres marcan el primer tiempo de un vals trágico en 3/4 a 108 BPM. Sus deslizamientos con el espadón de Farron y las estelas de fuego en Fase 2 respetan con precisión quirúrgica el tercer pulso de cada compás.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Legión de Farron',
+        bpm: 108,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Daga de parada en tiempo 1, barrido largo de espadón en tiempo 3.',
+        signatureMoves: [
+          { name: 'Deslizamiento con polvo', beats: 'Tiempo 1', hint: 'Se impulsa en el tañido de campana.' },
+          { name: 'Voltereta y golpe vertical', beats: 'Tiempo 3', hint: 'Ventana perfecta de backstab tras el tiempo 3.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'E2',
+          'B2',
+          [
+            ['B4', null, 'A4', 'G4', 'F#4', 'E4'],
+            ['G4', null, 'F#4', 'E4', 'D4', 'B3'],
+          ],
+          [['E3', 'G3', 'B3'], ['C3', 'E3', 'G3']],
+          'bell'
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Sangre de Lobo',
+        bpm: 120,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Combos encadenados con estelas ígneas en cada tiempo del compás 3/4.',
+        signatureMoves: [
+          { name: 'Combo ígneo triple', beats: 'Tiempos 1 · 2 · 3', hint: 'Esquiva hacia su izquierda para evitar la llama retardada.' },
+          { name: 'Estocada de fuego', beats: 'Tiempo 1', hint: 'Abre guardia justo tras la explosión del fuego.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '3/4',
+          'E2',
+          'B2',
+          [
+            ['E5', null, 'D5', 'C5', 'B4', 'A4'],
+            ['B4', null, 'A4', 'G4', 'F#4', 'E4'],
+          ],
+          [['E3', 'G3', 'B3'], ['B2', 'D#3', 'F#3']],
+          'bell'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'malenia-blade-of-miquella',
+    dexNumber: '006',
+    name: 'Malenia, Espada de Miquella',
+    englishName: 'Malenia, Blade of Miquella',
+    game: 'Elden Ring',
+    area: 'Elphael, Tutor del Árbol Hierático',
+    trackTitle: 'Malenia, Blade of Miquella',
+    composer: 'Tsukasa Saitoh',
+    difficulty: 'Implacable',
+    accentHex: '#C75852',
+    image: '/src/assets/images/boss_malenia_miquella_1797593864229.jpg',
+    crestType: 'malenia',
+    tempoInsight:
+      'Su tema alterna un violonchelo austero en 4/4 (116 BPM) con una explosión en 6/8 (136 BPM) como Diosa de la Podredumbre. Su célebre Danza de la Ave Acuática subdivide cada compás en tres ráfagas sincopadas que exigen contar las corcheas.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Espada de Miquella',
+        bpm: 116,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3, 4],
+        attackCadenceSummary: 'Fintas rápidas de katana en tiempos 1 y 3 con remate retardado en 4.',
+        signatureMoves: [
+          { name: 'Doble corte con chispas', beats: 'Tiempos 1 · 3 · 4', hint: 'El chispazo metálico avisa el cambio de cadencia.' },
+          { name: 'Danza de la Ave Acuática', beats: '3 ráfagas en 1 · 2 · 4', hint: 'Tres tiempos de suspensión antes de la primera ráfaga.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'F#2',
+          'C#2',
+          [
+            ['A4', null, 'G#4', null, 'F#4', null, 'E4', null],
+            ['F#4', null, 'E4', null, 'D4', null, 'C#4', null],
+          ],
+          [['F#2', 'A2', 'C#3'], ['D2', 'F#2', 'A2']],
+          'kick'
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Diosa de la Podredumbre',
+        bpm: 136,
+        beatsPerMeasure: 6,
+        beatUnit: 8,
+        timeSignature: '6/8',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3, 5],
+        attackCadenceSummary: 'Acometidas aéreas en 6/8 con explosión de flores en el pulso 1.',
+        signatureMoves: [
+          { name: 'Aeonia Escarlata', beats: 'Pulso 1 (tras 3 pulsos de vuelo)', hint: 'Corre hacia abajo y rueda en el impacto de timbal.' },
+          { name: 'Clones fantasma', beats: 'Pulsos 1 · 3 · 5', hint: 'Cada clon ataca en corchea alterna de 6/8.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '6/8',
+          'F#2',
+          'C#2',
+          [
+            ['C#5', 'B4', 'A4', 'G#4', 'F#4', 'E4'],
+            ['D5', 'C#5', 'B4', 'A4', 'G#4', 'F#4'],
+          ],
+          [['F#3', 'A3', 'C#4'], ['D3', 'F#3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'sister-friede',
+    dexNumber: '007',
+    name: 'Hermana Friede',
+    englishName: 'Sister Friede',
+    game: 'Dark Souls III',
+    area: 'Mundo Pintado de Ariandel',
+    trackTitle: 'Sister Friede',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#A7B5C9',
+    image: '/src/assets/images/boss_sister_friede_1797595635332.jpg',
+    crestType: 'friede',
+    tempoInsight:
+      'Su combate de tres actos oscila entre el silencio tenso en 3/4 (104 BPM) y el frenesí absoluto de la Llama Negra en 4/4 (148 BPM). Los pasos sobre la nieve y el roce de su guadaña marcan el pulso exacto de sus cortes invisibles.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Guadaña de escarcha',
+        bpm: 104,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Deslizamiento silencioso en tiempo 1 y siega lateral en tiempo 3.',
+        signatureMoves: [
+          { name: 'Emboscada invisible', beats: 'Tiempo 1', hint: 'Escucha el silbido de la hoja tras el primer pulso.' },
+          { name: 'Doble siega helada', beats: 'Tiempos 1 y 3', hint: 'Parry limpio en el tercer tiempo.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'C#2',
+          'G#2',
+          [
+            ['G#4', null, 'A4', 'G#4', 'F#4', 'E4'],
+            ['E4', null, 'F#4', 'E4', 'D#4', 'C#4'],
+          ],
+          [['C#3', 'E3', 'G#3'], ['A2', 'C#3', 'E3']],
+          'bell'
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 3 · Friede de Llama Negra',
+        bpm: 148,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3, 4],
+        attackCadenceSummary: 'Asalto implacable en 4/4 con cadenas de cuatro cortes por compás.',
+        signatureMoves: [
+          { name: 'Salto de Llama Negra', beats: 'Tiempo 1', hint: 'Esquiva bajo su arco aéreo antes de la onda negra.' },
+          { name: 'Tormenta de 5 tajos', beats: 'Tiempos 1 · 2 · 3 · 4', hint: 'Mantén ritmo constante de negras hasta el remate.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'C#2',
+          'G#2',
+          [['C#5', 'B4', 'A4', 'G#4', 'F#4', 'E4', 'D#4', 'C#4']],
+          [['C#3', 'E3', 'G#3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'ornstein-and-smough',
+    dexNumber: '008',
+    name: 'Ornstein y Smough',
+    englishName: 'Ornstein & Smough',
+    game: 'Dark Souls',
+    area: 'Catedral de Anor Londo',
+    trackTitle: 'Ornstein & Smough',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Exigente',
+    accentHex: '#D8B25C',
+    image: '/src/assets/images/boss_ornstein_smough_1797595636269.jpg',
+    crestType: 'ornstein',
+    tempoInsight:
+      'Una fanfarria de metales en 4/4 a 132 BPM diseñada para dividir la atención del jugador en dos velocidades: Ornstein marca las corcheas rápidas entre pilares mientras el martillo de Smough golpea con el peso del timbal en los tiempos 1 y 3.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Dúo real · Anor Londo',
+        bpm: 132,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2.5, 3],
+        attackCadenceSummary: 'Lanza eléctrica en contratiempo (2.5) y martillazo pesado en 1 y 3.',
+        signatureMoves: [
+          { name: 'Estocada de Ornstein', beats: 'Tiempo 1 y 2.5', hint: 'Esquiva justo cuando la trompeta asciende.' },
+          { name: 'Martillazo de Smough', beats: 'Tiempo 3', hint: 'Usa los pilares para romper su línea en el pulso fuerte.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G2',
+          [
+            ['G4', null, 'C5', null, 'Bb4', 'Ab4', 'G4', null],
+            ['Ab4', null, 'G4', 'F4', 'G4', null, 'D4', null],
+          ],
+          [['C3', 'Eb3', 'G3'], ['Ab2', 'C3', 'Eb3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'soul-of-cinder',
+    dexNumber: '009',
+    name: 'Alma de la Ceniza',
+    englishName: 'Soul of Cinder',
+    game: 'Dark Souls III',
+    area: 'Horno de la Primera Llama',
+    trackTitle: 'Soul of Cinder',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Exigente',
+    accentHex: '#DF6238',
+    image: '/src/assets/images/boss_soul_cinder_1797595637017.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'El homenaje definitivo al tempo en Dark Souls: en Fase 1 cambia de armas sobre una marcha heroica en 4/4 a 134 BPM. En Fase 2, el tema cita directamente las tres notas del piano de Gwyn a 96 BPM, anunciando que vuelve el estilo de combate del primer Señor.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Cuatro estilos',
+        bpm: 134,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3, 4],
+        attackCadenceSummary: 'Ritmo marcial de espadón y lanza sobre negras firmes en 4/4.',
+        signatureMoves: [
+          { name: 'Barrido retrasado de espadón', beats: 'Tiempos 1 y 4', hint: 'Espera el compás completo tras el amago.' },
+          { name: 'Lanza eléctrica', beats: 'Tiempos 1 y 3', hint: 'Rueda hacia su flanco izquierdo en cada pulso.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'A2',
+          'E2',
+          [['A4', null, 'B4', 'C5', 'E5', null, 'D5', null]],
+          [['A2', 'C3', 'E3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Eco de Gwyn',
+        bpm: 96,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Desaceleración súbita a 96 BPM con combo de 5 golpes de Gwyn.',
+        signatureMoves: [
+          { name: 'Combo solar de 5 golpes', beats: 'Tiempos 1 · 2 · 3', hint: 'Al escuchar el piano, aléjate antes del remate explosivo.' },
+          { name: 'Lanza solar', beats: 'Tiempo 1', hint: 'Esquiva lateral al caer el acorde grave.' },
+        ],
+        timbre: 'solo-piano',
+        measures: [
+          {
+            chord: ['A2', 'E3', 'A3'],
+            bass: ['A2', null, null, null, 'E2', null, null, null],
+            melody: ['E5', null, 'D5', null, 'E5', null, 'C5', null],
+          },
+          {
+            chord: ['F2', 'C3', 'A3'],
+            bass: ['F2', null, null, null, 'C3', null, null, null],
+            melody: ['A4', null, null, null, 'G4', null, 'E4', null],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'knight-artorias',
+    dexNumber: '010',
+    name: 'Caballero Artorias',
+    englishName: 'Knight Artorias',
+    game: 'Dark Souls',
+    area: 'Coliseo de Oolacile',
+    trackTitle: 'Knight Artorias',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Rítmico',
+    accentHex: '#6F7DB8',
+    image: '/src/assets/images/boss_knight_artorias_1797595637748.jpg',
+    crestType: 'artorias',
+    tempoInsight:
+      'Su tema en 4/4 a 122 BPM mantiene una tensión constante de cuerdas graves que refleja su brazo roto. Su triple salto mortal con espadón golpea exactamente en los tiempos 1 de tres compases seguidos si no retrocedes.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Duelo · Caminante del Abismo',
+        bpm: 122,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Saltos mortales y estocadas rectas ancladas en los tiempos 1 y 3.',
+        signatureMoves: [
+          { name: 'Triple salto mortal', beats: 'Tiempos 1 · 1 · 1', hint: 'Esquiva lateral 3 veces al pulso fuerte del compás.' },
+          { name: 'Estocada deslizante', beats: 'Tiempo 3', hint: 'Sigue su hombro izquierdo antes de rodar.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [
+            ['E4', null, 'F#4', 'G4', 'B4', null, 'A4', 'G4'],
+            ['G4', null, 'F#4', 'E4', 'D#4', null, 'E4', null],
+          ],
+          [['E3', 'G3', 'B3'], ['C3', 'E3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'radagon-golden-order',
+    dexNumber: '011',
+    name: 'Radagon de la Orden Dorada',
+    englishName: 'Radagon of the Golden Order',
+    game: 'Elden Ring',
+    area: 'Interior del Árbol Áureo',
+    trackTitle: 'The Final Battle',
+    composer: 'Tsukasa Saitoh',
+    difficulty: 'Exigente',
+    accentHex: '#E0B453',
+    image: '/src/assets/images/boss_radagon_order_1797595639304.jpg',
+    crestType: 'radagon',
+    tempoInsight:
+      'El tema principal del juego regresa con golpes reales de yunque en 4/4 a 128 BPM. Los tres martillazos sagrados finales de Radagon resuenan exactamente sobre la progresión rítmica del coro y el martilleo metálico.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Duelo · Portador del Martillo',
+        bpm: 128,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3, 4],
+        attackCadenceSummary: 'Martillazos en tiempo 1 y ondas doradas retardadas en tiempo 4.',
+        signatureMoves: [
+          { name: 'Triple sello de la Orden', beats: 'Tiempos 1 · 3 · 1', hint: 'Salta o rueda en el impacto dorado del yunque.' },
+          { name: 'Teletransporte de choque', beats: 'Tiempo 1', hint: 'El destello dorado dura exactamente medio compás.' },
+        ],
+        timbre: 'anvil-order',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A2',
+          [
+            ['D4', null, 'A4', null, 'F4', 'G4', 'A4', null],
+            ['Bb4', null, 'A4', null, 'G4', null, 'E4', null],
+          ],
+          [['D3', 'F3', 'A3'], ['Bb2', 'D3', 'F3']],
+          'anvil'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'father-gascoigne',
+    dexNumber: '012',
+    name: 'Padre Gascoigne',
+    englishName: 'Father Gascoigne',
+    game: 'Bloodborne',
+    area: 'Tumba de Oedon',
+    trackTitle: 'The Hunter',
+    composer: 'Ryan Amon',
+    difficulty: 'Técnico',
+    accentHex: '#9C4B4B',
+    image: '/src/assets/images/boss_father_gascoigne_1797595637689.jpg',
+    crestType: 'gascoigne',
+    tempoInsight:
+      'El primer gran examen de ritmo de Bloodborne: un 4/4 nervioso a 136 BPM que empuja al jugador a responder con agresividad y disparos de pistola en el segundo tiempo de cada arremetida.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Cazador y Bestia · Yharnam',
+        bpm: 136,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 4],
+        attackCadenceSummary: 'Hachazos en negras rápidas (1 y 2) ideales para visceral con pistola.',
+        signatureMoves: [
+          { name: 'Combo de hacha de cazador', beats: 'Tiempos 1 · 2 · 4', hint: 'Dispara en el tiempo 2 cuando levanta el hacha.' },
+          { name: 'Salto bestial', beats: 'Tiempo 1', hint: 'Esquiva hacia delante para quedar a su espalda.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'G2',
+          'D2',
+          [
+            ['G4', null, 'Bb4', 'A4', 'G4', null, 'F#4', null],
+            ['Eb4', null, 'G4', 'F4', 'D4', null, 'C4', null],
+          ],
+          [['G2', 'Bb2', 'D3'], ['Eb2', 'G2', 'Bb2']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'great-grey-wolf-sif',
+    dexNumber: '013',
+    name: 'Sif, el Gran Lobo Gris',
+    englishName: 'Great Grey Wolf Sif',
+    game: 'Dark Souls',
+    area: 'Jardín Tenebroso',
+    trackTitle: 'Great Grey Wolf Sif',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Rítmico',
+    accentHex: '#92A5B8',
+    image: '/src/assets/images/boss_great_sif_1797595344330.jpg',
+    crestType: 'wolf',
+    tempoInsight:
+      'Un lamento coral en 3/4 a 94 BPM. Sus giros de 360 grados con el espadón de Artorias marcan el primer y tercer pulso, y al quedar con poca salud su cojera interrumpe el último compás.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Duelo · Guardián de la tumba',
+        bpm: 94,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Doble barrido semicircular sincronizado con el vals lento 3/4.',
+        signatureMoves: [
+          { name: 'Doble giro con espadón', beats: 'Tiempos 1 y 3', hint: 'Rueda bajo su vientre justo al primer pulso.' },
+          { name: 'Salto hacia atrás', beats: 'Tiempo 3', hint: 'Repone distancia para volver a cargar en el tiempo 1.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'A1',
+          'E2',
+          [
+            ['A4', null, 'C5', 'B4', 'A4', null],
+            ['G4', null, 'E4', 'F4', 'E4', 'D4'],
+          ],
+          [['A2', 'C3', 'E3'], ['F2', 'A2', 'C3']],
+          'bell'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'gaping-dragon',
+    dexNumber: '014',
+    name: 'Dragón Boquiabierto',
+    englishName: 'Gaping Dragon',
+    game: 'Dark Souls',
+    area: 'Las Profundidades',
+    trackTitle: 'Gaping Dragon',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Técnico',
+    accentHex: '#7A8C66',
+    image: '/src/assets/images/boss_gaping_dragon_1797595937986.jpg',
+    crestType: 'dragon',
+    tempoInsight:
+      'Un 4/4 denso y atronador a 110 BPM con metales graves. Cada pisotón y estampida corporal sigue un compás regular de cuatro tiempos fácil de medir desde el flanco.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Bestia · Alcantarillas',
+        bpm: 110,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 4],
+        attackCadenceSummary: 'Aplastamiento frontal en tiempo 1 y carga recta hasta el tiempo 4.',
+        signatureMoves: [
+          { name: 'Aplastamiento de fauces', beats: 'Tiempo 1', hint: 'Espera que baje la cabeza antes de golpear el hocico.' },
+          { name: 'Carga imparable', beats: 'Tiempos 1 → 4', hint: 'Aparta hacia un lateral durante todo el compás.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'Eb4', null, 'F#4', null, 'G4', null]],
+          [['C2', 'Eb2', 'G2']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'four-kings',
+    dexNumber: '015',
+    name: 'Los Cuatro Reyes',
+    englishName: 'Four Kings',
+    game: 'Dark Souls',
+    area: 'El Abismo',
+    trackTitle: 'Four Kings',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Exigente',
+    accentHex: '#5E689E',
+    image: '/src/assets/images/boss_four_kings_1797595937020.jpg',
+    crestType: 'crown',
+    tempoInsight:
+      'Música apremiante en 4/4 a 130 BPM que actúa como reloj de arena: cada 40 segundos aparece otro rey, forzando a mantener un ritmo constante de daño entre esquivas en los tiempos 1 y 3.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Abismo · Carrera contra el reloj',
+        bpm: 130,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Cortes amplios en tiempos 1 y 3 que pierden fuerza a quemarropa.',
+        signatureMoves: [
+          { name: 'Combo horizontal del Abismo', beats: 'Tiempos 1 y 3', hint: 'Pégate a su túnica; la empuñadura hace menos daño.' },
+          { name: 'Explosión arcana', beats: 'Tiempo 1', hint: 'Rueda dos veces hacia atrás al ver el giro morado.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', null, 'F4', 'E4', 'D4', null, 'C#4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'manus-father-abyss',
+    dexNumber: '016',
+    name: 'Manus, Padre del Abismo',
+    englishName: 'Manus, Father of the Abyss',
+    game: 'Dark Souls',
+    area: 'Sima del Abismo',
+    trackTitle: 'Manus, Father of the Abyss',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Implacable',
+    accentHex: '#6B568C',
+    image: '/src/assets/images/boss_manus_abyss_1797595940668.jpg',
+    crestType: 'blood',
+    tempoInsight:
+      'Un 4/4 agresivo a 138 BPM. Su temido combo de 5 golpes comienza con un rugido justo en el tiempo 1 y encadena golpes en todas las negras siguientes del compás.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Abismo primordial',
+        bpm: 138,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3, 4],
+        attackCadenceSummary: 'Ráfagas de cinco golpes seguidos sobre cada pulso del 4/4.',
+        signatureMoves: [
+          { name: 'Frenesí de 5 golpes', beats: 'Tiempos 1 · 2 · 3 · 4', hint: 'Si escuchas el rugido en 1, rueda hacia atrás dos veces.' },
+          { name: 'Mano extensible', beats: 'Tiempo 2', hint: 'Retrasa la esquiva medio segundo tras el bramido.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', 'D4', 'Eb4', null, 'F4', 'Eb4', 'D4', 'B3']],
+          [['C2', 'Eb2', 'G2']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'black-dragon-kalameet',
+    dexNumber: '017',
+    name: 'Kalameet, Dragón Negro',
+    englishName: 'Black Dragon Kalameet',
+    game: 'Dark Souls',
+    area: 'Cuenca de Oolacile',
+    trackTitle: 'Kalameet',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Exigente',
+    accentHex: '#8E4A4A',
+    image: '/src/assets/images/boss_kalameet_dragon_1797595939415.jpg',
+    crestType: 'dragon',
+    tempoInsight:
+      'Cuatro tiempos firmes a 126 BPM que alternan mordiscos laterales con barridos de llamas negras. El golpe de cola solo abre ventana tras el aterrizaje en el tiempo 1.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Calamidad · Dragón antiguo',
+        bpm: 126,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Barridos de cuello en 1 y 3 con llama negra en el cierre.',
+        signatureMoves: [
+          { name: 'Mordisco doble de cuello', beats: 'Tiempos 1 y 3', hint: 'Esquiva bajo el cuello hacia su costado derecho.' },
+          { name: 'Mirada de calamidad', beats: 'Tiempo 1', hint: 'Al escuchar el zumbido agudo, corre lateralmente.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', null, 'G4', 'F#4', 'E4', null, 'B3', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'fume-knight-raime',
+    dexNumber: '018',
+    name: 'Caballero del Humo (Raime)',
+    englishName: 'Fume Knight',
+    game: 'Dark Souls II',
+    area: 'Torre de Bruma',
+    trackTitle: 'Fume Knight',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Implacable',
+    accentHex: '#C2673E',
+    image: '/src/assets/images/boss_fume_knight_1797595771071.jpg',
+    crestType: 'artorias',
+    tempoInsight:
+      'El jefe que castiga la memoria muscular: en Fase 1 combina una espada rápida en corcheas con el espadón lento en 114 BPM; en Fase 2 imbuye el espadón en fuego oscuro y acelera a 128 BPM con un barrido de 270 grados extremadamente lento.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Dos espadas',
+        bpm: 114,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 4],
+        attackCadenceSummary: 'Espada corta en tiempos 1 y 2; remate pesado de espadón en 4.',
+        signatureMoves: [
+          { name: 'Estocada + tajo pesado', beats: 'Tiempos 1 · 2 · 4', hint: 'No ruedes tras el segundo golpe; espera el cuarto pulso.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', null, 'E4', null, 'F4', null, 'A4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Llama Negra de Nadalia',
+        bpm: 128,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3.5],
+        attackCadenceSummary: 'Barrido ígneo muy retardado que atraviesa el compás en 3.5.',
+        signatureMoves: [
+          { name: 'Barrido lento de fuego oscuro', beats: 'Tiempo 3.5', hint: 'Rueda hacia el interior de la hoja, nunca a favor del arco.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['A4', null, 'G4', 'F4', 'E4', null, 'D4', null]],
+          [['D3', 'F3', 'A3']],
+          'anvil'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'sir-alonne',
+    dexNumber: '019',
+    name: 'Sir Alonne',
+    englishName: 'Sir Alonne',
+    game: 'Dark Souls II',
+    area: 'Recuerdo del Viejo Rey de Hierro',
+    trackTitle: 'Sir Alonne',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Exigente',
+    accentHex: '#C9985A',
+    image: '/src/assets/images/boss_sir_alonne_1797595345283.jpg',
+    crestType: 'katana',
+    tempoInsight:
+      'Uno de los primeros temas compuestos por Yuka Kitamura en 3/4 a 134 BPM. Su katana deslizante funciona como un vals veloz: retrocede en el pulso 1 y atraviesa la sala en el pulso 3.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Duelo · Espadachín del Este',
+        bpm: 134,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Postura en tiempo 1 y estocada supersónica en tiempo 3.',
+        signatureMoves: [
+          { name: 'Estocada deslizante', beats: 'Tiempo 3', hint: 'Al bajar su cadera en 1, cuenta 2 y rueda en 3.' },
+          { name: 'Triple corte de katana', beats: 'Tiempos 1 · 2 · 3', hint: 'Esquiva siempre hacia su derecha.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'E2',
+          'B2',
+          [
+            ['E4', null, 'B4', 'A4', 'G4', 'F#4'],
+            ['G4', null, 'A4', 'B4', 'E5', null],
+          ],
+          [['E3', 'G3', 'B3'], ['C3', 'E3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'king-vendrick',
+    dexNumber: '020',
+    name: 'Rey Vendrick',
+    englishName: 'King Vendrick',
+    game: 'Dark Souls II',
+    area: 'Cripta de los No Muertos',
+    trackTitle: 'Vendrick',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Técnico',
+    accentHex: '#9E8C6E',
+    image: '/src/assets/images/boss_king_vendrick_1797595941116.jpg',
+    crestType: 'crown',
+    tempoInsight:
+      'Un piano y cuerdas mínimas a 80 BPM en 4/4 que subrayan su estado hueco. Es el tempo más lento de todo el códice: sus tajos verticales tardan dos negras completas en caer.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Marcha fúnebre · Drangleic',
+        bpm: 80,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Barridos enormes pero lentos sobre los tiempos 1 y 3.',
+        signatureMoves: [
+          { name: 'Tajo vertical de gigante', beats: 'Tiempo 3', hint: 'Mantente pegado detrás de su pierna izquierda.' },
+        ],
+        timbre: 'solo-piano',
+        measures: [
+          {
+            chord: ['C3', 'Eb3', 'G3'],
+            bass: ['C2', null, null, null, 'G1', null, null, null],
+            melody: ['G4', null, 'Eb4', null, 'D4', null, 'C4', null],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'burnt-ivory-king',
+    dexNumber: '021',
+    name: 'Rey de Marfil Quemado',
+    englishName: 'Burnt Ivory King',
+    game: 'Dark Souls II',
+    area: 'Viejo Caos',
+    trackTitle: 'Burnt Ivory King',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Exigente',
+    accentHex: '#DE7D45',
+    image: '/src/assets/images/boss_ivory_king_1797595939485.jpg',
+    crestType: 'crown',
+    tempoInsight:
+      'Marcha heroica y trágica en 4/4 a 132 BPM sobre el Caos Antiguo. Sus estocadas mágicas alargan la hoja en el tercer tiempo.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Duelo · Viejo Caos',
+        bpm: 132,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3, 4],
+        attackCadenceSummary: 'Estocadas de luz azul y tajos rápidos en 1, 3 y 4.',
+        signatureMoves: [
+          { name: 'Estocada de espadón luminoso', beats: 'Tiempo 3', hint: 'La punta brilla medio tiempo antes del impacto.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'F2',
+          'C2',
+          [['F4', null, 'A4', null, 'C5', null, 'Bb4', null]],
+          [['F3', 'A3', 'C4']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'the-pursuer',
+    dexNumber: '022',
+    name: 'El Perseguidor',
+    englishName: 'The Pursuer',
+    game: 'Dark Souls II',
+    area: 'Bosque de los Gigantes Caídos',
+    trackTitle: 'The Pursuer',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Técnico',
+    accentHex: '#8E99A6',
+    image: '/src/assets/images/boss_the_pursuer_1797596039762.jpg',
+    crestType: 'artorias',
+    tempoInsight:
+      'Su tema en 4/4 a 118 BPM marca el patrón de aprendizaje del parry en Dark Souls II: su embestida con escudo hacia delante cae exactamente en el primer tiempo.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Cacería · Bastión',
+        bpm: 118,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Embestida en tiempo 1 y combo de 3 golpes en negras.',
+        signatureMoves: [
+          { name: 'Carga ascendente con escudo', beats: 'Tiempo 1', hint: 'Camina hacia su derecha sin gastar estamina o haz parry.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', null, 'F4', null, 'G4', null, 'E4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'pontiff-sulyvahn',
+    dexNumber: '023',
+    name: 'Pontífice Sulyvahn',
+    englishName: 'Pontiff Sulyvahn',
+    game: 'Dark Souls III',
+    area: 'Irithyll del Valle Boreal',
+    trackTitle: 'Pontiff Sulyvahn',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#7A6AD9',
+    image: '/src/assets/images/boss_pontiff_sulyvahn_1797595507749.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'En Fase 1 combate con dos espadas en 4/4 a 120 BPM; al invocar su sombra en Fase 2, el coro acelera a 3/4 (136 BPM) y su clon telegrafía cada golpe exactamente un tiempo antes de que Sulyvahn lo repita.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Hojas de profanación y juicio',
+        bpm: 120,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3, 4],
+        attackCadenceSummary: 'Combos continuos alternando fuego y magia lunar cada negra.',
+        signatureMoves: [
+          { name: 'Tajo inicial en salto', beats: 'Tiempo 1', hint: 'Esquiva o haz parry justo cuando aterriza en el altar.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A2',
+          [['D4', null, 'E4', 'F4', 'A4', null, 'G4', 'F4']],
+          [['D3', 'F3', 'A3']],
+          'bell'
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Sombra astral',
+        bpm: 136,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'El clon golpea en 1, Sulyvahn replica exactamente en 2 o 3.',
+        signatureMoves: [
+          { name: 'Ataque en eco', beats: 'Tiempos 1 (clon) → 2 (real)', hint: 'Doble esquiva rítmica: 1 para el fantasma, 2 para el Pontífice.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'D2',
+          'A2',
+          [['A4', null, 'Bb4', 'A4', 'G4', 'E4']],
+          [['D3', 'F3', 'A3']],
+          'bell'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'nameless-king',
+    dexNumber: '024',
+    name: 'Rey Sin Nombre',
+    englishName: 'Nameless King',
+    game: 'Dark Souls III',
+    area: 'Pico del Archidragón',
+    trackTitle: 'Nameless King',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#D1B36B',
+    image: '/src/assets/images/boss_nameless_king_1797595343715.jpg',
+    crestType: 'ornstein',
+    tempoInsight:
+      'El maestro de los ataques retrasados. Su tema en 4/4 baja a 110 BPM en Fase 2: sus estocadas de lanza-espada se suspenden durante el pulso 2 para impactar justo en el contratiempo 2.5 y 4.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Rey de la Tormenta',
+        bpm: 124,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Lanza eléctrica aérea sobre los pulsos fuertes 1 y 3.',
+        signatureMoves: [
+          { name: 'Rayo descendente', beats: 'Tiempo 3', hint: 'Esquiva al escuchar el chasquido del trueno.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', null, 'G4', null, 'B4', null, 'A4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Heredero del Sol',
+        bpm: 110,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2.5, 4],
+        attackCadenceSummary: 'Fintas lentas con impacto desplazado a contratiempo (2.5) y tiempo 4.',
+        signatureMoves: [
+          { name: 'Estocada retardada', beats: 'Tiempo 2.5', hint: 'No ruedes cuando levanta el brazo; espera a que mueva el hombro.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['B4', null, 'A4', null, 'G4', null, 'F#4', 'E4']],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'darkeater-midir',
+    dexNumber: '025',
+    name: 'Midir, Devorador de la Oscuridad',
+    englishName: 'Darkeater Midir',
+    game: 'Dark Souls III',
+    area: 'La Ciudad Anillada',
+    trackTitle: 'Darkeater Midir',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#8E4FB8',
+    image: '/src/assets/images/boss_darkeater_midir_1797595507148.jpg',
+    crestType: 'dragon',
+    tempoInsight:
+      'Compás binario épico en 4/4 a 138 BPM. Sus zarpazos alternos marcan los tiempos 1 y 3 mientras retrocedes frente a su cabeza para castigar en el pulso 4.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Abismo · Dragón inmortal',
+        bpm: 138,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3, 4],
+        attackCadenceSummary: 'Zarpazos alternos en 1 y 3 con golpe de cabeza o aliento en 4.',
+        signatureMoves: [
+          { name: 'Combo de zarpas + mordisco', beats: 'Tiempos 1 · 3 · 4', hint: 'Retrocede siempre mirando su hocico para golpear la cabeza al final.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'Eb4', 'G4', 'Ab4', null, 'G4', 'F4']],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'twin-princes',
+    dexNumber: '026',
+    name: 'Príncipes Gemelos Lorian y Lothric',
+    englishName: 'Lorian & Lothric',
+    game: 'Dark Souls III',
+    area: 'Gran Archivo · Cima de Lothric',
+    trackTitle: 'Lorian, Elder Prince',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Exigente',
+    accentHex: '#D4A857',
+    image: '/src/assets/images/boss_twin_princes_1797596040041.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'Un violín solista en 3/4 a 126 BPM que anuncia las teletransportaciones: cuando Lorian desaparece en el tiempo 1, reaparecerá atacando exactamente en el tiempo 3 del mismo compás.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Trono · Vals del teletransporte',
+        bpm: 126,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Teletransporte en 1 y tajo descendente al reaparecer en 3.',
+        signatureMoves: [
+          { name: 'Teletransporte vertical', beats: 'Tiempo 3', hint: 'Gira la cámara al desaparecer en 1 y rueda en el pulso 3.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'E2',
+          'B2',
+          [['B4', null, 'C5', 'B4', 'A4', 'G4']],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'champion-gundyr',
+    dexNumber: '027',
+    name: 'Campeón Gundyr',
+    englishName: 'Champion Gundyr',
+    game: 'Dark Souls III',
+    area: 'Tumbas Olvidadas',
+    trackTitle: 'Iudex Gundyr',
+    composer: 'Tsukasa Saitoh',
+    difficulty: 'Exigente',
+    accentHex: '#A6885E',
+    image: '/src/assets/images/boss_champion_gundyr_1797596038605.jpg',
+    crestType: 'artorias',
+    tempoInsight:
+      'El tempo más implacable de Dark Souls III sin pausa mágica: 142 BPM en 4/4. Sus hombrazos y patadas en tiempo 4 castigan cualquier intento de curarse fuera de ritmo.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Duelo · Alabarda sin tregua',
+        bpm: 142,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 4],
+        attackCadenceSummary: 'Alabardazo en 1 y 2 seguido de patada veloz en tiempo 4.',
+        signatureMoves: [
+          { name: 'Patada trasera relámpago', beats: 'Tiempo 4', hint: 'Nunca rodees hacia su espalda tras dos golpes sin esperar la patada.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', 'F4', 'A4', null, 'G4', 'F4', 'E4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'vordt-boreal-valley',
+    dexNumber: '028',
+    name: 'Vordt del Valle Boreal',
+    englishName: 'Vordt of the Boreal Valley',
+    game: 'Dark Souls III',
+    area: 'Gran Muro de Lothric',
+    trackTitle: 'Vordt of the Boreal Valley',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Rítmico',
+    accentHex: '#7A99BD',
+    image: '/src/assets/images/boss_vordt_boreal_1797596041219.jpg',
+    crestType: 'wolf',
+    tempoInsight:
+      'Su famosa Fase 2 es un meme y una lección musical real: pasa de 116 BPM a un estruendo coral a 150 BPM en 4/4 donde ejecuta tres embestidas seguidas marcadas por los golpes de timbal.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Guardia congelado',
+        bpm: 116,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Mazazos frontales en tiempos 1 y 3; seguro bajo su abdomen.',
+        signatureMoves: [
+          { name: 'Barrido de maza helada', beats: 'Tiempos 1 y 3', hint: 'Pégate a sus patas traseras.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'Eb4', null, 'G4', null, 'F4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Triple carga coral',
+        bpm: 150,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Tres cargas consecutivas sobre los tiempos 1, 2 y 3 seguidas de aliento.',
+        signatureMoves: [
+          { name: 'Triple embestida boreal', beats: 'Tiempos 1 · 2 · 3', hint: 'Esquiva tres veces al ritmo del coro antes de castigar el aliento.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['G4', 'Ab4', 'G4', 'F4', 'Eb4', 'D4', 'C4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'orphan-of-kos',
+    dexNumber: '029',
+    name: 'Huérfano de Kos',
+    englishName: 'Orphan of Kos',
+    game: 'Bloodborne',
+    area: 'Aldea Pesquera',
+    trackTitle: 'Orphan of Kos',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#B85A6B',
+    image: '/src/assets/images/boss_orphan_kos_1797595770496.jpg',
+    crestType: 'blood',
+    tempoInsight:
+      'En Fase 1 sigue un 4/4 nervioso a 126 BPM con aberturas claras para parry tras sus saltos. En Fase 2 estalla en un 6/8 frenético a 152 BPM que acompaña sus saltos erráticos y rayos.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Costa de la pesadilla',
+        bpm: 126,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3, 4],
+        attackCadenceSummary: 'Lanzamientos de placenta en 1 y barridos amplios en 3 y 4.',
+        signatureMoves: [
+          { name: 'Salto hacia adelante', beats: 'Tiempo 1', hint: 'Camina bajo él sin rodar y haz backstab cuando aterrice.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', null, 'F4', 'E4', 'D4', null, 'C4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Furia eléctrica',
+        bpm: 152,
+        beatsPerMeasure: 6,
+        beatUnit: 8,
+        timeSignature: '6/8',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3, 5],
+        attackCadenceSummary: 'Bombardeos y embestidas en corcheas rápidas de 6/8.',
+        signatureMoves: [
+          { name: 'Lluvia de rayos de Kos', beats: 'Pulsos 1 · 3 · 5', hint: 'Lleva el combate lejos del cadáver de Kos hacia el mar.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '6/8',
+          'E2',
+          'B1',
+          [['B4', 'C5', 'B4', 'A4', 'G4', 'F#4']],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'lady-maria',
+    dexNumber: '030',
+    name: 'Lady Maria de la Torre del Reloj',
+    englishName: 'Lady Maria of the Astral Clocktower',
+    game: 'Bloodborne',
+    area: 'Torre del Reloj Astral',
+    trackTitle: 'Lady Maria of the Astral Clocktower',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Rítmico',
+    accentHex: '#C2515E',
+    image: '/src/assets/images/boss_lady_maria_1797595345885.jpg',
+    crestType: 'clocktower',
+    tempoInsight:
+      'Un duelo de esgrima puro en 3/4 (122 BPM → 140 BPM). Sus tajos con Rakuyo, sangre y fuego marcan el vals de las manecillas del reloj astral: esquiva hacia delante al segundo tiempo para evitar las estelas retardadas.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Acero de cazadora',
+        bpm: 122,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Danza fluida en tres tiempos con ventanas limpias de pistola en 2.',
+        signatureMoves: [
+          { name: 'Doble corte con Rakuyo', beats: 'Tiempos 1 y 2', hint: 'Dispara en el tiempo 2 para visceral.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'C#2',
+          'G#2',
+          [['C#4', null, 'E4', 'G#4', 'F#4', 'E4']],
+          [['C#3', 'E3', 'G#3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 y 3 · Sangre y Llama',
+        bpm: 140,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2.5, 3],
+        attackCadenceSummary: 'El corte de acero cae en 1 y la estela de fuego explota en 2.5/3.',
+        signatureMoves: [
+          { name: 'Estocada de sangre cargada', beats: 'Tiempo 3', hint: 'Esquiva lateralmente cuando el haz rojo converge.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '3/4',
+          'C#2',
+          'G#2',
+          [['G#4', null, 'A4', 'G#4', 'F#4', 'D#4']],
+          [['C#3', 'E3', 'G#3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'gehrman-first-hunter',
+    dexNumber: '031',
+    name: 'Gehrman, el Primer Cazador',
+    englishName: 'Gehrman, the First Hunter',
+    game: 'Bloodborne',
+    area: 'Sueño del Cazador',
+    trackTitle: 'The First Hunter',
+    composer: 'Tsukasa Saitoh',
+    difficulty: 'Exigente',
+    accentHex: '#A6B0BA',
+    image: '/src/assets/images/boss_gehrman_hunter_1797595508729.jpg',
+    crestType: 'friede',
+    tempoInsight:
+      'El tema más trágico de Bloodborne: un vals lento en 3/4 a 112 BPM. Cuando levanta su Hoja de Entierro en el pulso 1, el gancho de la guadaña te atrae en el pulso 3.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Duelo · Sueño del Cazador',
+        bpm: 112,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Barridos elegantes de guadaña en tiempos 1 y 3.',
+        signatureMoves: [
+          { name: 'Atracción de guadaña', beats: 'Tiempo 3', hint: 'Rueda hacia él tras el pulso 2 o dispara antes del gancho.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'A1',
+          'E2',
+          [
+            ['E4', null, 'A4', 'B4', 'C5', 'B4'],
+            ['A4', null, 'G4', 'F4', 'E4', null],
+          ],
+          [['A2', 'C3', 'E3'], ['F2', 'A2', 'C3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'cleric-beast-amelia',
+    dexNumber: '032',
+    name: 'Bestia Clérigo / Vicaria Amelia',
+    englishName: 'Cleric Beast & Vicar Amelia',
+    game: 'Bloodborne',
+    area: 'Distrito de la Catedral',
+    trackTitle: 'Cleric Beast',
+    composer: 'Tsukasa Saitoh',
+    difficulty: 'Rítmico',
+    accentHex: '#B88958',
+    image: '/src/assets/images/boss_vicar_amelia_1797596042577.jpg',
+    crestType: 'blood',
+    tempoInsight:
+      'Coros operísticos en 4/4 a 130 BPM. Los zarpazos pesados marcan las negras fuertes (1 y 3), permitiendo romper sus extremidades al compás.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Sanación · Catedral',
+        bpm: 130,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Zarpazos amplios en tiempos 1 y 3; salto aplastante en tiempo 1.',
+        signatureMoves: [
+          { name: 'Doble zarpazo de bestia', beats: 'Tiempos 1 y 3', hint: 'Esquiva hacia su flanco izquierdo para golpear el brazo herido.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', null, 'F4', 'G4', 'A4', null, 'Bb4', 'A4']],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'martyr-logarius',
+    dexNumber: '033',
+    name: 'Mártir Logarius',
+    englishName: 'Martyr Logarius',
+    game: 'Bloodborne',
+    area: 'Castillo de Cainhurst',
+    trackTitle: 'Queen of the Vilebloods',
+    composer: 'Ryan Amon',
+    difficulty: 'Exigente',
+    accentHex: '#9EB3C9',
+    image: '/src/assets/images/boss_martyr_logarius_1797596041963.jpg',
+    crestType: 'crown',
+    tempoInsight:
+      'Compás en 4/4 a 124 BPM sobre el tejado nevado. En Fase 2 su guadaña entra en un ritmo limpio de negras ideales para parry con pistola.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Tejado · Cainhurst',
+        bpm: 124,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 4],
+        attackCadenceSummary: 'Combos de guadaña en negras 1 y 2 tras descender del aire.',
+        signatureMoves: [
+          { name: 'Picado aéreo con guadaña', beats: 'Tiempo 1', hint: 'Dispara en el instante previo al impacto o rueda por debajo.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'G2',
+          'D2',
+          [['G4', null, 'Bb4', null, 'A4', 'G4', 'F#4', null]],
+          [['G2', 'Bb2', 'D3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'sword-saint-isshin',
+    dexNumber: '034',
+    name: 'Isshin, Maestro Espadachín',
+    englishName: 'Isshin, the Sword Saint',
+    game: 'Sekiro',
+    area: 'Campos de juncos de Ashina',
+    trackTitle: 'Isshin, the Sword Saint',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#D9C49E',
+    image: '/src/assets/images/boss_sword_saint_1797595344363.jpg',
+    crestType: 'katana',
+    tempoInsight:
+      'Sekiro convierte el combate en un juego de ritmo puro. Isshin sigue un 4/4 marcial (128 BPM → 144 BPM): sus combos de lanza + katana + pistola siguen subdivisiones exactas que se responden haciendo «clang-clang-clang» al compás.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Katana de Ashina',
+        bpm: 128,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Tres cortes rítmicos en negras seguidos de estocada Mikiri.',
+        signatureMoves: [
+          { name: 'Cruz de Ashina', beats: 'Tiempos 1 y 1.5', hint: 'El destello en la funda marca dos desvíos rápidos consecutivos.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', null, 'F4', 'E4', 'B4', null, 'A4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 y 3 · Lanza y Relámpago',
+        bpm: 144,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3, 4],
+        attackCadenceSummary: 'Combo de 6 golpes de lanza + disparo + estocada imparable al pulso.',
+        signatureMoves: [
+          { name: 'Combo de lanza de 6 golpes', beats: 'Tiempos 1 · 2 · 3 · 4', hint: 'Desvía el pulso constante y remata con Contraataque Mikiri en el cierre.' },
+        ],
+        timbre: 'anvil-order',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['B4', 'C5', 'B4', 'A4', 'G4', 'F4', 'E4', null]],
+          [['E3', 'G3', 'B3']],
+          'anvil'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'genichiro-ashina',
+    dexNumber: '035',
+    name: 'Genichiro Ashina',
+    englishName: 'Genichiro Ashina',
+    game: 'Sekiro',
+    area: 'Torre del Castillo Ashina',
+    trackTitle: 'Genichiro Ashina',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Exigente',
+    accentHex: '#C79248',
+    image: '/src/assets/images/boss_genichiro_ashina_1797595508528.jpg',
+    crestType: 'katana',
+    tempoInsight:
+      'Su combo «Pasaje Flotante» es la lección rítmica por excelencia de Sekiro a 134 BPM en 4/4: dos golpes, una breve pausa en el pulso 2, cuatro golpes rápidos y un remate final.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Torre · Camino de Tomoe',
+        bpm: 134,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2.5, 3, 4],
+        attackCadenceSummary: 'Patrón clásico 1-2 · pausa · 1-2-3-4 · pausa · remate.',
+        signatureMoves: [
+          { name: 'Pasaje Flotante', beats: 'Tiempos 1 · 2.5 · 3 · 4', hint: 'Cuenta: "un-dos... un-dos-tres-cuatro... ¡desvía!"' },
+        ],
+        timbre: 'anvil-order',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', 'E4', null, 'F4', 'G4', 'A4', 'G4', 'F4']],
+          [['D3', 'F3', 'A3']],
+          'anvil'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'owl-father',
+    dexNumber: '036',
+    name: 'Búho (Padre)',
+    englishName: 'Owl (Father)',
+    game: 'Sekiro',
+    area: 'Hacienda Hirata en llamas',
+    trackTitle: 'Owl (Father)',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#B87654',
+    image: '/src/assets/images/boss_owl_father_1797596129974.jpg',
+    crestType: 'katana',
+    tempoInsight:
+      'En 4/4 a 120 BPM, el Búho finge ataques pesados para cortar la animación si esquivas antes de tiempo; el shuriken en el tiempo 1 anuncia siempre el tajo perseguidor en el tiempo 2.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Duelo · Hirata',
+        bpm: 120,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 4],
+        attackCadenceSummary: 'Shuriken en 1, tajo deslizante en 2 y petardos en 4.',
+        signatureMoves: [
+          { name: 'Shuriken + tajo perseguidor', beats: 'Tiempos 1 → 2', hint: 'Desvía el shuriken y prepara inmediatamente el desvío del espadón.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'G4', null, 'F4', null, 'Eb4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'corrupted-monk',
+    dexNumber: '037',
+    name: 'Monja Corrupta',
+    englishName: 'Corrupted Monk',
+    game: 'Sekiro',
+    area: 'Palacio del Manantial',
+    trackTitle: 'Corrupted Monk',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Rítmico',
+    accentHex: '#C75852',
+    image: '/src/assets/images/boss_corrupted_monk_1797596130494.jpg',
+    crestType: 'friede',
+    tempoInsight:
+      'Un vals hipnótico en 3/4 a 114 BPM. Sus 5 giros consecutivos de naginata siguen exactamente los pulsos del vals hasta rematar con un barrido bajo en el cierre.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Puente · Vals de la naginata',
+        bpm: 114,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Giros continuos de 360 grados marcados en cada pulso del 3/4.',
+        signatureMoves: [
+          { name: 'Danza giratoria de 5 golpes', beats: 'Tiempos 1 · 2 · 3', hint: 'Desvía al compás constante de 1-2-3-1-2 y salta al final.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'D2',
+          'A2',
+          [['D4', null, 'F4', 'E4', 'D4', 'C4']],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'godfrey-hoarah-loux',
+    dexNumber: '038',
+    name: 'Godfrey / Hoarah Loux',
+    englishName: 'Godfrey, First Elden Lord',
+    game: 'Elden Ring',
+    area: 'Leyndell, Capital de Ceniza',
+    trackTitle: 'Godfrey, First Elden Lord',
+    composer: 'Tai Tomisawa',
+    difficulty: 'Exigente',
+    accentHex: '#D9A74A',
+    image: '/src/assets/images/boss_godfrey_hoarah_1797596131004.jpg',
+    crestType: 'radagon',
+    tempoInsight:
+      'Su Fase 1 es una marcha majestuosa en 4/4 a 118 BPM donde cada pisotón sísmico cae en el tiempo 1 y permite saltar para contraatacar. En Fase 2 (Hoarah Loux) acelera a 140 BPM con agarres retardados.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Primer Señor del Círculo',
+        bpm: 118,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Pisotón sísmico en 1 seguido de hachazo amplio en 3.',
+        signatureMoves: [
+          { name: 'Pisotón de Leyndell', beats: 'Tiempo 1', hint: 'Salta en el pulso 1 para esquivar la onda y golpear en el aire.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'G4', null, 'F4', 'E4', 'D4', null]],
+          [['C3', 'E3', 'G3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Hoarah Loux, Guerrero',
+        bpm: 140,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2.5, 4],
+        attackCadenceSummary: 'Zarpazos veloces en 1 y agarre aéreo suspendido en 2.5/4.',
+        signatureMoves: [
+          { name: 'Agarre de luchador', beats: 'Tiempo 2.5', hint: 'Espera el segundo paso hacia ti antes de rodar.' },
+        ],
+        timbre: 'anvil-order',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['G4', 'A4', 'G4', null, 'E4', 'D4', 'C4', null]],
+          [['C3', 'E3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'mohg-lord-of-blood',
+    dexNumber: '039',
+    name: 'Mohg, Señor de la Sangre',
+    englishName: 'Mohg, Lord of Blood',
+    game: 'Elden Ring',
+    area: 'Palacio de Mohgwyn',
+    trackTitle: 'Mohg, Lord of Blood',
+    composer: 'Shoi Miyazawa',
+    difficulty: 'Exigente',
+    accentHex: '#B83B3B',
+    image: '/src/assets/images/boss_mohg_blood_1797596130867.jpg',
+    crestType: 'blood',
+    tempoInsight:
+      'Un vals siniestro en 3/4 a 116 BPM que acompaña su ritual latino: "Tres, Duo, Unus, Nihil". Sus barridos de tridente siempre retrasan el impacto hasta el tiempo 3.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Ritual · Tres · Dos · Uno · Nihil',
+        bpm: 116,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Tridente levantado en 1 con tajo amplio retardado en 3.',
+        signatureMoves: [
+          { name: 'Tajo de llama sangrienta', beats: 'Tiempo 3', hint: 'Espera a que baje la punta del tridente tras el pulso 2.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '3/4',
+          'E2',
+          'B1',
+          [['E4', null, 'G4', 'F#4', 'E4', 'D#4']],
+          [['E3', 'G3', 'B3']],
+          'bell'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'maliketh-black-blade',
+    dexNumber: '040',
+    name: 'Maliketh, la Hoja Negra',
+    englishName: 'Maliketh, the Black Blade',
+    game: 'Elden Ring',
+    area: 'Farum Azula en ruinas',
+    trackTitle: 'Maliketh, the Black Blade',
+    composer: 'Shoi Miyazawa',
+    difficulty: 'Implacable',
+    accentHex: '#C45343',
+    image: '/src/assets/images/boss_maliketh_blade_1797595510445.jpg',
+    crestType: 'wolf',
+    tempoInsight:
+      'Combate acrobático en 4/4 a 142 BPM. Cuando salta a las columnas, lanza tres proyectiles de Muerte Destinada al compás de 1-2-3 antes de caer en picado en el pulso 4.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Muerte Destinada · Farum Azula',
+        bpm: 142,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3, 4],
+        attackCadenceSummary: 'Tres haces aéreos (1-2-3) seguidos de caída giratoria en 4.',
+        signatureMoves: [
+          { name: 'Ráfaga de Hoja Negra', beats: 'Tiempos 1 · 2 · 3 · 4', hint: 'Usa la Garra Blasfema en el destello dorado de su caída.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', 'F4', 'A4', 'Bb4', 'A4', 'G4', 'F4', 'E4']],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'starscourge-radahn',
+    dexNumber: '041',
+    name: 'Radahn, Azote de las Estrellas',
+    englishName: 'Starscourge Radahn',
+    game: 'Elden Ring',
+    area: 'Dunas de Caelid',
+    trackTitle: 'Starscourge Radahn',
+    composer: 'Shoi Miyazawa',
+    difficulty: 'Exigente',
+    accentHex: '#C87846',
+    image: '/src/assets/images/boss_starscourge_radahn_1797595345870.jpg',
+    crestType: 'radagon',
+    tempoInsight:
+      'Coros épicos de festival en 4/4 a 128 BPM. Sus flechas de gravedad iniciales y sus cargas dobles de espadas siguen un pulso regular de cuatro tiempos.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Festival de Caelid',
+        bpm: 128,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Flechas gravitatorias y barridos cruzados en tiempos 1 y 3.',
+        signatureMoves: [
+          { name: 'Cruz gravitatoria', beats: 'Tiempos 1 y 3', hint: 'Rueda hacia sus patas traseras entre su caballo Leonard y sus espadas.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'G4', null, 'Ab4', 'G4', 'F4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'messmer-the-impaler',
+    dexNumber: '042',
+    name: 'Messmer el Empalador',
+    englishName: 'Messmer the Impaler',
+    game: 'Elden Ring',
+    area: 'Fortaleza Sombría',
+    trackTitle: 'Messmer, the Impaler',
+    composer: 'Tsukasa Saitoh',
+    difficulty: 'Implacable',
+    accentHex: '#D95A38',
+    image: '/src/assets/images/boss_messmer_impaler_1797595510324.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'En Fase 1 sigue un 4/4 tenso a 132 BPM con lanzazos múltiples y explosiones ígneas; al liberar la Serpiente Abisal en Fase 2 cambia a un 6/8 vertiginoso a 146 BPM.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Llama de Messmer',
+        bpm: 132,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2.5, 4],
+        attackCadenceSummary: 'Asalto aéreo con estocadas rápidas y explosión de lanzas en 4.',
+        signatureMoves: [
+          { name: 'Asalto de Messmer', beats: 'Tiempos 1 · 2.5 · 4', hint: 'Esquiva las ráfagas de lanza y rueda en el impacto final.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', null, 'B4', 'A4', 'G4', null, 'F#4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Serpiente Abisal',
+        bpm: 146,
+        beatsPerMeasure: 6,
+        beatUnit: 8,
+        timeSignature: '6/8',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3, 5],
+        attackCadenceSummary: 'Embestidas serpentinas en bloques ternarios de 6/8.',
+        signatureMoves: [
+          { name: 'Danza de serpientes abisales', beats: 'Pulsos 1 · 3 · 5', hint: 'Esquiva rítmicamente cada mordisco antes de castigar su recuperación.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '6/8',
+          'E2',
+          'B1',
+          [['B4', 'A4', 'G4', 'F#4', 'E4', 'D#4']],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'tower-knight',
+    dexNumber: '043',
+    name: 'Caballero de la Torre',
+    englishName: 'Tower Knight',
+    game: "Demon's Souls",
+    area: 'Palacio de Boletaria',
+    trackTitle: 'Tower Knight',
+    composer: 'Shunsuke Kida',
+    difficulty: 'Técnico',
+    accentHex: '#6388B4',
+    image: '/src/assets/images/boss_tower_knight_1797595771221.jpg',
+    crestType: 'ornstein',
+    tempoInsight:
+      'El clásico coro grave en 4/4 a 114 BPM de Boletaria marca los pisotones del coloso. Al derribar sus tobillos en el tiempo 1, dispones exactamente de un compás completo para golpear su cabeza.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Coloso de Boletaria',
+        bpm: 114,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Golpe vertical de escudo en 1 y barrido de lanza mágica en 3.',
+        signatureMoves: [
+          { name: 'Impacto de escudo torre', beats: 'Tiempo 1', hint: 'Rueda hacia atrás en el pulso 1 y vuelve a sus talones.' },
+          { name: 'Onda azul de lanza', beats: 'Tiempo 3', hint: 'Desplázate lateralmente antes del disparo mágico.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [
+            ['D4', null, 'F4', null, 'E4', null, 'D4', null],
+            ['A3', null, 'D4', null, 'C4', null, 'A3', null],
+          ],
+          [['D3', 'F3', 'A3'], ['Bb2', 'D3', 'F3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'flamelurker',
+    dexNumber: '044',
+    name: 'Acechador en Llamas',
+    englishName: 'Flamelurker',
+    game: "Demon's Souls",
+    area: 'Túneles de Colmillo de Piedra',
+    trackTitle: 'Flamelurker',
+    composer: 'Shunsuke Kida',
+    difficulty: 'Implacable',
+    accentHex: '#E06B38',
+    image: '/src/assets/images/boss_flamelurker_1797595769755.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'Uno de los duelos más frenéticos del primer Souls: metales y percusión en 4/4 a 142 BPM que imitan sus saltos explosivos y su doble puñetazo incendiario.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Demonio de Magma',
+        bpm: 142,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 4],
+        attackCadenceSummary: 'Ráfagas rápidas de puños ígneos y explosión radial en tiempo 4.',
+        signatureMoves: [
+          { name: 'Salto con detonación', beats: 'Tiempo 1', hint: 'Esquiva hacia atrás para quedar fuera del radio de magma.' },
+          { name: 'Doble gancho ardiente', beats: 'Tiempos 2 y 4', hint: 'No castigues el primero; espera siempre a la explosión final.' },
+        ],
+        timbre: 'anvil-order',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [
+            ['C4', 'Eb4', 'G4', null, 'F#4', null, 'G4', null],
+            ['Ab4', null, 'G4', 'F4', 'Eb4', null, 'D4', null],
+          ],
+          [['C3', 'Eb3', 'G3'], ['G2', 'B2', 'D3']],
+          'anvil'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'false-king-allant',
+    dexNumber: '045',
+    name: 'Falso Rey Allant',
+    englishName: 'Old King Allant',
+    game: "Demon's Souls",
+    area: 'Torre del Rey de Boletaria',
+    trackTitle: 'Old King Allant',
+    composer: 'Shunsuke Kida',
+    difficulty: 'Exigente',
+    accentHex: '#B8A88A',
+    image: '/src/assets/images/boss_false_allant_1797596131117.jpg',
+    crestType: 'crown',
+    tempoInsight:
+      'Órgano majestuoso en 4/4 a 124 BPM. Sus cargas lineales de acero-viento atraviesan la arena en el tiempo 1, mientras su explosión de área carga exactamente durante cuatro pulsos completos.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Rey Demonio de Boletaria',
+        bpm: 124,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3.5],
+        attackCadenceSummary: 'Carga supersónica en 1 y agarre roba-niveles en contratiempo.',
+        signatureMoves: [
+          { name: 'Estocada de vacío', beats: 'Tiempo 1', hint: 'Esquiva en diagonal cuando la espada brille de blanco.' },
+          { name: 'Explosión de alma', beats: '4 pulsos de carga', hint: 'Golpéale en el tiempo 1 para interrumpir el cántico.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', null, 'G4', 'F#4', 'E4', null, 'B4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'maiden-astraea',
+    dexNumber: '046',
+    name: 'Doncella Astraea y Garl Vinland',
+    englishName: 'Maiden Astraea',
+    game: "Demon's Souls",
+    area: 'Valle de la Corrupción',
+    trackTitle: 'Maiden Astraea',
+    composer: 'Shunsuke Kida',
+    difficulty: 'Rítmico',
+    accentHex: '#7A8E8C',
+    image: '/src/assets/images/boss_maiden_astraea_1797596131701.jpg',
+    crestType: 'friede',
+    tempoInsight:
+      'Cello melancólico y clavecín en 3/4 a 92 BPM. Garl Vinland balancea su enorme maza Bramd como un péndulo lento que invita al parry en el pulso 2.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Guardia de la Corrupción',
+        bpm: 92,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [2],
+        attackCadenceSummary: 'Golpe pesado de Bramd al segundo pulso de cada compás.',
+        signatureMoves: [
+          { name: 'Aplastamiento de Bramd', beats: 'Tiempo 2', hint: 'Parry limpio justo cuando el martillo inicia el descenso.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '3/4',
+          'A2',
+          'E2',
+          [['A4', null, 'C5', 'B4', 'A4', null]],
+          [['A3', 'C4', 'E4']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'gravelord-nito',
+    dexNumber: '047',
+    name: 'Nito, el Primer Muerto',
+    englishName: 'Gravelord Nito',
+    game: 'Dark Souls',
+    area: 'Tumba de los Gigantes',
+    trackTitle: 'Gravelord Nito',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Técnico',
+    accentHex: '#6F7D6A',
+    image: '/src/assets/images/boss_gravelord_nito_1797596227637.jpg',
+    crestType: 'blood',
+    tempoInsight:
+      'Coro fúnebre en 4/4 a 106 BPM. El grito espectral del suelo avisa su espada tóxica: cuenta un compás breve tras el chillido y rueda en el pulso 3.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Señor del Sepulcro',
+        bpm: 106,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Danza lenta de espada macabra y explosión miasmática en 3.',
+        signatureMoves: [
+          { name: 'Espada sepulcral del suelo', beats: 'Tiempo 3 tras el grito', hint: 'Camina en círculo y rueda justo al escuchar el remate del grito.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', null, 'F4', null, 'E4', 'D4', 'C#4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'seath-the-scaleless',
+    dexNumber: '048',
+    name: 'Seath el Descamado',
+    englishName: 'Seath the Scaleless',
+    game: 'Dark Souls',
+    area: 'Cueva de Cristal',
+    trackTitle: 'Seath the Scaleless',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Técnico',
+    accentHex: '#7FB2D9',
+    image: '/src/assets/images/boss_seath_scaleless_1797596228640.jpg',
+    crestType: 'dragon',
+    tempoInsight:
+      'Tema cristalino en 3/4 a 118 BPM. Su barrido de aliento maldito sigue un arco semicircular que recorre el suelo en tres pulsos exactos.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Dragón de Cristal',
+        bpm: 118,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Barrido de cristales de izquierda a derecha en 1-2-3.',
+        signatureMoves: [
+          { name: 'Aliento de maldición', beats: 'Tiempos 1 → 3', hint: 'Corre hacia su tentáculo izquierdo para esquivar todo el cono.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'F#2',
+          'C#2',
+          [['F#4', null, 'A4', 'G#4', 'F#4', null]],
+          [['F#3', 'A3', 'C#4']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'dark-sun-gwyndolin',
+    dexNumber: '049',
+    name: 'Sol Oscuro Gwyndolin',
+    englishName: 'Dark Sun Gwyndolin',
+    game: 'Dark Souls',
+    area: 'Tumba de la Luna Oscura',
+    trackTitle: 'Dark Sun Gwyndolin',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Rítmico',
+    accentHex: '#92A9CF',
+    image: '/src/assets/images/boss_gwyndolin_sun_1797596228264.jpg',
+    crestType: 'crown',
+    tempoInsight:
+      'El mismo vals fantasmal que la Mariposa Lunar en 3/4 a 108 BPM: sus ráfagas de flechas mágicas y orbes buscadores mantienen un pulso flotante entre pilares.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Ilusión de Anor Londo',
+        bpm: 108,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Descarga de flechas en 1 y rayo azul perforante en 3.',
+        signatureMoves: [
+          { name: 'Rayo de alma gigante', beats: 'Tiempo 3', hint: 'Cúbrete tras las columnas antes de que suene el pulso fuerte.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'C#2',
+          'G#1',
+          [['C#4', null, 'E4', 'G#4', 'F#4', null]],
+          [['C#3', 'E3', 'G#3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'looking-glass-knight',
+    dexNumber: '050',
+    name: 'Caballero del Espejo',
+    englishName: 'Looking Glass Knight',
+    game: 'Dark Souls II',
+    area: 'Castillo de Drangleic',
+    trackTitle: 'Looking Glass Knight',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Exigente',
+    accentHex: '#849CB4',
+    image: '/src/assets/images/boss_mirror_knight_1797596228917.jpg',
+    crestType: 'artorias',
+    tempoInsight:
+      'Metales tormentosos en 4/4 a 120 BPM sincronizados con los truenos de Drangleic. Sus tajos amplios caen en los pulsos 1 y 3 antes de clavar el escudo espejo.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Guardián del Pasadizo',
+        bpm: 120,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Barrido eléctrico descendente en tiempos 1 y 3.',
+        signatureMoves: [
+          { name: 'Tajo tormentoso', beats: 'Tiempos 1 y 3', hint: 'Rueda hacia su lado del brazo armado en el pulso 1.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', null, 'G4', null, 'A4', 'G4', 'F#4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'velstadt-royal-aegis',
+    dexNumber: '051',
+    name: 'Velstadt, la Égida Real',
+    englishName: 'Velstadt, the Royal Aegis',
+    game: 'Dark Souls II',
+    area: 'Cripta de los No Muertos',
+    trackTitle: 'Velstadt, the Royal Aegis',
+    composer: 'Motoi Sakuraba',
+    difficulty: 'Exigente',
+    accentHex: '#C29D48',
+    image: '/src/assets/images/boss_velstadt_aegis_1797596228101.jpg',
+    crestType: 'radagon',
+    tempoInsight:
+      'Campanas funerarias en 4/4 a 112 BPM. Su enorme martillo-campana Sagrada oscila con un retardo de medio tiempo perfecto para hacer parry en Fase 1.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Sombra de Vendrick',
+        bpm: 112,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1.5, 4],
+        attackCadenceSummary: 'Barrido amplio retardado y estocada oscura tras tañido de campana.',
+        signatureMoves: [
+          { name: 'Campanada oscura', beats: 'Tiempos 1.5 y 4', hint: 'Esquiva al escuchar la vibración metálica de la maza.' },
+        ],
+        timbre: 'anvil-order',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', null, 'A4', null, 'Bb4', null, 'A4', null]],
+          [['D3', 'F3', 'A3']],
+          'bell'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'sinh-slumbering-dragon',
+    dexNumber: '052',
+    name: 'Sinh, el Dragón Durmiente',
+    englishName: 'Sinh, the Slumbering Dragon',
+    game: 'Dark Souls II',
+    area: 'Shulva, Ciudad Santuario',
+    trackTitle: 'Sinh, the Slumbering Dragon',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Exigente',
+    accentHex: '#6EA88A',
+    image: '/src/assets/images/boss_sinh_dragon_1797596229852.jpg',
+    crestType: 'dragon',
+    tempoInsight:
+      'Un vuelo épico en 4/4 a 128 BPM. Cuando se eleva en el tiempo 1, su picado incendiario con veneno barre el suelo justo en el pulso 4.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Dragón del Santuario',
+        bpm: 128,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 4],
+        attackCadenceSummary: 'Barrido de fuego venenoso en vuelo en el pulso 4.',
+        signatureMoves: [
+          { name: 'Picado de fuego tóxico', beats: 'Tiempo 4', hint: 'Corre en ángulo recto hacia la dirección de su vuelo.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'G4', null, 'Ab4', 'G4', 'F4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'demon-prince',
+    dexNumber: '053',
+    name: 'Príncipe Demonio',
+    englishName: 'Demon Prince',
+    game: 'Dark Souls III',
+    area: 'La Pila de Residuos',
+    trackTitle: 'Demon Prince',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#D95638',
+    image: '/src/assets/images/boss_demon_prince_1797596313820.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'Doble batalla en 4/4 (132 BPM → 146 BPM). Alternar entre el demonio en llamas y el herido sigue ciclos fijos de cuatro compases antes de despertar al Príncipe en Fase 2.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Demonio de Abajo y del Dolor',
+        bpm: 132,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Zarpazos cruzados en 1 y 3 mientras el segundo dispara veneno a distancia.',
+        signatureMoves: [
+          { name: 'Doble zarpa flamígera', beats: 'Tiempos 1 y 3', hint: 'Rueda bajo su vientre para evitar el seguimiento.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', null, 'F4', 'E4', 'D4', null, 'A4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Príncipe Demonio',
+        bpm: 146,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2.5, 4],
+        attackCadenceSummary: 'Meteoros y láser solar con ritmo acelerado.',
+        signatureMoves: [
+          { name: 'Lluvia de meteoros', beats: 'Tiempos 1 · 2.5 · 4', hint: 'Corre hacia él para cancelar la invocación con daño.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', 'G4', 'B4', null, 'C5', 'B4', 'A4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'yhorm-the-giant',
+    dexNumber: '054',
+    name: 'Yhorm el Gigante',
+    englishName: 'Yhorm the Giant',
+    game: 'Dark Souls III',
+    area: 'Capital Profanada',
+    trackTitle: 'Yhorm the Giant',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Técnico',
+    accentHex: '#D17B45',
+    image: '/src/assets/images/boss_yhorm_giant_1797596314597.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'Coros monumentales y yunques en 4/4 a 116 BPM. Cada tajo de su gran machete crea una onda de viento que deja un compás completo para cargar el Soberano de Tormentas.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Señor de la Capital Profanada',
+        bpm: 116,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Golpes aplastantes a dos manos en tiempos 1 y 3.',
+        signatureMoves: [
+          { name: 'Machete de la Capital', beats: 'Tiempo 1', hint: 'Camina entre sus piernas en el tiempo 1 y dispara Tormenta en 3.' },
+        ],
+        timbre: 'anvil-order',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'G4', null, 'F4', null, 'Eb4', null]],
+          [['C3', 'Eb3', 'G3']],
+          'anvil'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'aldrich-devourer-of-gods',
+    dexNumber: '055',
+    name: 'Aldrich, Devorador de Dioses',
+    englishName: 'Aldrich, Devourer of Gods',
+    game: 'Dark Souls III',
+    area: 'Catedral de Anor Londo',
+    trackTitle: 'Aldrich, Devourer of Gods',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Rítmico',
+    accentHex: '#7D6FA3',
+    image: '/src/assets/images/boss_aldrich_devourer_1797596314979.jpg',
+    crestType: 'crown',
+    tempoInsight:
+      'Un retorcido homenaje al tema de Gwyndolin en 3/4 a 124 BPM. Sus lluvias de flechas de Fase 2 avanzan exactamente a tres pasos por compás tras ti.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Devorador de la Luna Oscura',
+        bpm: 124,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Siega de guadaña vital en 1 y teletransporte a esquina opuesta en 3.',
+        signatureMoves: [
+          { name: 'Lluvia de flechas perseguidoras', beats: 'Tiempos 1 · 2 · 3', hint: 'Corre en arco amplio mientras termina el compás del vals.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'C#2',
+          'G#1',
+          [['C#4', null, 'E4', 'G#4', 'A4', null]],
+          [['C#3', 'E3', 'G#3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'laurence-first-vicar',
+    dexNumber: '056',
+    name: 'Laurence, el Primer Vicario',
+    englishName: 'Laurence, the First Vicar',
+    game: 'Bloodborne',
+    area: 'Gran Catedral de la Pesadilla',
+    trackTitle: 'Laurence, the First Vicar',
+    composer: 'Tsukasa Saitoh',
+    difficulty: 'Implacable',
+    accentHex: '#DF6D3B',
+    image: '/src/assets/images/boss_laurence_vicar_1797596314932.jpg',
+    crestType: 'blood',
+    tempoInsight:
+      'Órgano y violonchelo trágico en 3/4 (126 BPM → 140 BPM). Sus zarpazos con estela de fuego retrasan el último pulso del vals, castigando las esquivas prematuras.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Bestia Clérigo Ígnea',
+        bpm: 126,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Barrido gigante de mano derecha en 1 con explosión diferida en 3.',
+        signatureMoves: [
+          { name: 'Puñetazo sísmico', beats: 'Tiempos 1 → 3', hint: 'Rueda primero por el golpe y vuelve a rodar al compás 3 por la explosión.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '3/4',
+          'D2',
+          'A1',
+          [['D4', null, 'A4', 'G4', 'F4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Torso de Lava',
+        bpm: 140,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Avance reptante de 6 zarpazos rítmicos en 1-2-3.',
+        signatureMoves: [
+          { name: 'Marcha ardiente', beats: 'Tiempos 1 · 2 · 3', hint: 'Camina en círculo pegado a su hombro derecho.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '3/4',
+          'E2',
+          'B1',
+          [['E4', 'G4', 'B4', 'A4', 'G4', 'F#4']],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'ebrietas-daughter-of-cosmos',
+    dexNumber: '057',
+    name: 'Ebrietas, Hija del Cosmos',
+    englishName: 'Ebrietas, Daughter of the Cosmos',
+    game: 'Bloodborne',
+    area: 'Altar de la Desesperación',
+    trackTitle: 'Ebrietas, Daughter of the Cosmos',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Exigente',
+    accentHex: '#6EA8B8',
+    image: '/src/assets/images/boss_ebrietas_cosmos_1797596317780.jpg',
+    crestType: 'clocktower',
+    tempoInsight:
+      'Métrica cósmica en 6/8 a 120 BPM. Sus embestidas frontales y los rayos de Una Llamada del Más Allá siguen tresillos exactos.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Grande Abandonada',
+        bpm: 120,
+        beatsPerMeasure: 6,
+        beatUnit: 8,
+        timeSignature: '6/8',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 4],
+        attackCadenceSummary: 'Cabezazo contra el suelo en 1 y barrido de tentáculos en 4.',
+        signatureMoves: [
+          { name: 'Llamada del Más Allá', beats: 'Pulsos 1 · 3 · 5', hint: 'Esprinta en línea recta hacia un lateral al ritmo de los tresillos.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '6/8',
+          'F#2',
+          'C#2',
+          [['F#4', 'A4', 'C#5', 'B4', 'A4', 'G#4']],
+          [['F#3', 'A3', 'C#4']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'moon-presence',
+    dexNumber: '058',
+    name: 'Presencia Lunar',
+    englishName: 'Moon Presence',
+    game: 'Bloodborne',
+    area: 'Sueño del Cazador',
+    trackTitle: 'Moon Presence',
+    composer: 'Ryan Amon',
+    difficulty: 'Técnico',
+    accentHex: '#B6465F',
+    image: '/src/assets/images/boss_moon_presence_1797596318328.jpg',
+    crestType: 'blood',
+    tempoInsight:
+      'Cuerdas frenéticas y disonantes en 4/4 a 134 BPM. Cuando congela al cazador con su destello rojo, deja la ventana justa de un compás para recuperar toda la vida con Rally.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Flora de la Luna Roja',
+        bpm: 134,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Ráfagas de zarpas frenéticas en tiempos 1 y 3.',
+        signatureMoves: [
+          { name: 'Mirada a 1 PS', beats: 'Tiempo 1', hint: 'En cuanto pase el fogonazo, ataca sin miedo para curarte por Rally.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', 'Eb4', 'G4', 'F#4', 'Eb4', null, 'D4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'guardian-ape',
+    dexNumber: '059',
+    name: 'Simio Guardián',
+    englishName: 'Guardian Ape',
+    game: 'Sekiro',
+    area: 'Valle Sumergido',
+    trackTitle: 'Guardian Ape',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Exigente',
+    accentHex: '#B59B78',
+    image: '/src/assets/images/boss_guardian_ape_1797596405374.jpg',
+    crestType: 'wolf',
+    tempoInsight:
+      'Contraste radical entre sus dos fases: en Fase 1 ataca en un 4/4 salvaje (126 BPM); en Fase 2 su cuerpo decapitado se mueve como una marioneta retorcida en un vals de 3/4 a 110 BPM.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · Furia Bestial',
+        bpm: 126,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Rabieta de golpes en el suelo en 1-2-3-4 y lanzamiento en 3.',
+        signatureMoves: [
+          { name: 'Agarre en salto', beats: 'Tiempo 1', hint: 'Corre hacia atrás o salta justo cuando se lanza.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', 'F4', 'A4', null, 'G4', 'F4', 'E4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Ciempiés Sin Cabeza',
+        bpm: 110,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Cortes de katana serpenteantes en vals de 3 tiempos.',
+        signatureMoves: [
+          { name: 'Gran tajo vertical', beats: 'Tiempo 3', hint: 'Desvía dos veces al compás y remata con la Lanza Cargada.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'E2',
+          'B1',
+          [['E4', null, 'G4', 'F#4', 'E4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'lady-butterfly',
+    dexNumber: '060',
+    name: 'Dama Mariposa',
+    englishName: 'Lady Butterfly',
+    game: 'Sekiro',
+    area: 'Hacienda Hirata',
+    trackTitle: 'Lady Butterfly',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Técnico',
+    accentHex: '#C28A52',
+    image: '/src/assets/images/boss_lady_butterfly_1797596404857.jpg',
+    crestType: 'katana',
+    tempoInsight:
+      'Percusión japonesa y flauta shinobi en 4/4 a 130 BPM. Sus patadas giratorias y lanzamientos de kunai responden al ritmo exacto de «ataque-ataque-desvío».',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Maestra de Ilusiones',
+        bpm: 130,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 4],
+        attackCadenceSummary: 'Patadas en hilo tensado y lluvia de kunais en pulso 4.',
+        signatureMoves: [
+          { name: 'Salto sobre hilos', beats: 'Tiempo 1', hint: 'Lanza un shuriken justo cuando despegue para derribarla.' },
+        ],
+        timbre: 'cello-lament',
+        measures: buildMeasures(
+          '4/4',
+          'A2',
+          'E2',
+          [['A4', null, 'C5', 'B4', 'A4', null, 'E4', null]],
+          [['A3', 'C4', 'E4']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'demon-of-hatred',
+    dexNumber: '061',
+    name: 'Demonio del Odio',
+    englishName: 'Demon of Hatred',
+    game: 'Sekiro',
+    area: 'Afueras de Ashina',
+    trackTitle: 'Demon of Hatred',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Implacable',
+    accentHex: '#DF5533',
+    image: '/src/assets/images/boss_demon_hatred_1797596405887.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'Uno de los pocos jefes de Sekiro con ritmo puramente Souls en 4/4 a 140 BPM: aquí el desvío cede paso a esquivar hacia su pierna izquierda y saltar el barrido peligroso.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Escultor Consumido',
+        bpm: 140,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2.5, 4],
+        attackCadenceSummary: 'Látigo de fuego doble, pisotón y golpe vertical en tiempo 4.',
+        signatureMoves: [
+          { name: 'Barrido peligroso con carga', beats: 'Tiempo 1', hint: 'Salta en el pulso 1 y corre de vuelta hacia él.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'G4', 'F4', 'Eb4', 'D4', 'C4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'divine-dragon',
+    dexNumber: '062',
+    name: 'Dragón Divino',
+    englishName: 'Divine Dragon',
+    game: 'Sekiro',
+    area: 'Palacio del Manantial',
+    trackTitle: 'Divine Dragon',
+    composer: 'Yuka Kitamura',
+    difficulty: 'Rítmico',
+    accentHex: '#7BC4B2',
+    image: '/src/assets/images/boss_divine_dragon_1797596406038.jpg',
+    crestType: 'dragon',
+    tempoInsight:
+      'Una pieza sinfónica ceremonial en 3/4 a 104 BPM. Las ondas de viento de la Espada de Siete Ramas barrieron el cielo marcando los tres tiempos del compás.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Dios del Reino Divino',
+        bpm: 104,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Cortes de viento horizontales en 1 y descarga vertical en 3.',
+        signatureMoves: [
+          { name: 'Inversión de Rayo', beats: 'Tiempo 1 en rama', hint: 'Engánchate al árbol electrificado, salta y devuelve el rayo al compás.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'G2',
+          'D2',
+          [['G4', null, 'B4', 'D5', 'A4', null]],
+          [['G3', 'B3', 'D4']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'morgott-omen-king',
+    dexNumber: '063',
+    name: 'Morgott, el Rey de los Augurios',
+    englishName: 'Morgott, the Omen King',
+    game: 'Elden Ring',
+    area: 'Leyndell, Capital del Reino',
+    trackTitle: 'Morgott, the Omen King',
+    composer: 'Tsukasa Saitoh',
+    difficulty: 'Exigente',
+    accentHex: '#C79B52',
+    image: '/src/assets/images/boss_morgott_omen_1797596408306.jpg',
+    crestType: 'crown',
+    tempoInsight:
+      'Un duelo rápido y ornamental en 4/4 a 132 BPM. Morgott intercala dagas mágicas entre los pulsos fuertes y suspende el martillo dorado medio compás para cazar esquivas nerviosas.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Último Rey de Leyndell',
+        bpm: 132,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2.5, 4],
+        attackCadenceSummary: 'Doble corte de daga sagrada y estocada giratoria en 4.',
+        signatureMoves: [
+          { name: 'Combo de armas doradas', beats: 'Tiempos 1 · 2.5 · 4', hint: 'Rueda hacia su espalda cuando invoca la lanza dorada.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', null, 'A4', 'G4', 'F4', null, 'E4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'dragonlord-placidusax',
+    dexNumber: '064',
+    name: 'Placidusax, Señor Dragón',
+    englishName: 'Dragonlord Placidusax',
+    game: 'Elden Ring',
+    area: 'Ojo de la Tormenta, Farum Azula',
+    trackTitle: 'Dragonlord Placidusax',
+    composer: 'Tai Tomisawa',
+    difficulty: 'Implacable',
+    accentHex: '#D8A24A',
+    image: '/src/assets/images/boss_placidusax_dragon_1797596406915.jpg',
+    crestType: 'dragon',
+    tempoInsight:
+      'Cuando clava su lanza roja de rayo, el coro enmudece un segundo antes de la explosión nuclear en el tiempo 1 del siguiente compás a 124 BPM (4/4).',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Señor del Tiempo Detenido',
+        bpm: 124,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Picado invisible entre nubes y doble barrido láser dorado.',
+        signatureMoves: [
+          { name: 'Nube de tormenta + zarpa', beats: 'Tiempo 1', hint: 'Gira la cámara hacia las nubes rojas y rueda al instante al verlo.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', null, 'B4', null, 'C5', 'B4', 'A4', null]],
+          [['E3', 'G3', 'B3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'rellana-twin-moon-knight',
+    dexNumber: '065',
+    name: 'Rellana, Caballero de la Luna Gemela',
+    englishName: 'Rellana, Twin Moon Knight',
+    game: 'Elden Ring',
+    area: 'Castillo de Ensis',
+    trackTitle: 'Rellana, Twin Moon Knight',
+    composer: 'Tai Tomisawa',
+    difficulty: 'Implacable',
+    accentHex: '#739CD9',
+    image: '/src/assets/images/boss_rellana_knight_1797596553386.jpg',
+    crestType: 'clocktower',
+    tempoInsight:
+      'Danza de dos espadas en 3/4 a 128 BPM. Su hechizo de Lunas Gemelas golpea el suelo exactamente al ritmo de tres impactos seguidos: salta en 1, salta en 2 y salta en 3.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Espada de Carian y Llama',
+        bpm: 128,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 2, 3],
+        attackCadenceSummary: 'Cadenas de esgrima en vals y triple onda lunar saltable en 1-2-3.',
+        signatureMoves: [
+          { name: 'Lunas Gemelas', beats: 'Tiempos 1 · 2 · 3', hint: 'Salta cada pulso de las lunas en lugar de rodar.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'B1',
+          'F#1',
+          [['B3', null, 'D4', 'F#4', 'E4', null]],
+          [['B2', 'D3', 'F#3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'promised-consort-radahn',
+    dexNumber: '066',
+    name: 'Promesa Consorte Radahn',
+    englishName: 'Promised Consort Radahn',
+    game: 'Elden Ring',
+    area: 'Puerta de la Divinidad, Enir-Ilim',
+    trackTitle: 'The Promised Consort',
+    composer: 'Shoi Miyazawa',
+    difficulty: 'Implacable',
+    accentHex: '#E5BF68',
+    image: '/src/assets/images/boss_consort_radahn_1797595774268.jpg',
+    crestType: 'radagon',
+    tempoInsight:
+      'La cima rítmica de Elden Ring: en Fase 1 avanza en 4/4 a 136 BPM con combos en cruz; en Fase 2 la presencia de Miquella transforma el combate en un 6/8 apocalíptico a 148 BPM lleno de clones luminosos.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Fase 1 · León de la Promesa',
+        bpm: 136,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 2, 3.5],
+        attackCadenceSummary: 'Doble corte izquierdo-derecho + estocada cruzada en contratiempo.',
+        signatureMoves: [
+          { name: 'Tajo cruzado doble', beats: 'Tiempos 1 · 2 · 3.5', hint: 'Esquiva pegado a su pierna izquierda para evitar la segunda hoja.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', null, 'G4', 'Ab4', 'G4', null, 'Eb4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+      {
+        phaseNumber: 2,
+        label: 'Fase 2 · Consorte de Miquella',
+        bpm: 148,
+        beatsPerMeasure: 6,
+        beatUnit: 8,
+        timeSignature: '6/8',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3, 5],
+        attackCadenceSummary: 'Clones fantasma en cada pulso previo antes del impacto luminoso final.',
+        signatureMoves: [
+          { name: 'Asalto de clones de luz', beats: 'Pulsos 1 · 2 · 3 · 4 · 5', hint: 'Cuenta cinco destellos rápidos y rueda en el sexto pulso real.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '6/8',
+          'D2',
+          'A1',
+          [['D4', 'F4', 'A4', 'Bb4', 'A4', 'G4']],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'bayle-the-dread',
+    dexNumber: '067',
+    name: 'Bayle el Temible',
+    englishName: 'Bayle the Dread',
+    game: 'Elden Ring',
+    area: 'Pico Escarpado',
+    trackTitle: 'Bayle the Dread',
+    composer: 'Tai Tomisawa',
+    difficulty: 'Implacable',
+    accentHex: '#D95338',
+    image: '/src/assets/images/boss_bayle_dread_1797596553243.jpg',
+    crestType: 'dragon',
+    tempoInsight:
+      'Metales feroces y percusión volcánica en 4/4 a 144 BPM. Su ataque aéreo de rayos y llama en espiral sigue cuatro explosiones consecutivas sobre la cumbre.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Dragón del Pico Escarpado',
+        bpm: 144,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3, 4],
+        attackCadenceSummary: 'Mordisco eléctrico en 1 y detonación de muñón en 3-4.',
+        signatureMoves: [
+          { name: 'Rayo ardiente en espiral', beats: 'Tiempos 1 · 2 · 3 · 4', hint: 'Esquiva las descargas laterales y castiga su cabeza al aterrizar.' },
+        ],
+        timbre: 'brass-war',
+        measures: buildMeasures(
+          '4/4',
+          'C2',
+          'G1',
+          [['C4', 'Eb4', 'G4', null, 'Ab4', 'G4', 'F#4', null]],
+          [['C3', 'Eb3', 'G3']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'midra-frenzied-flame',
+    dexNumber: '068',
+    name: 'Midra, Señor de la Llama Frenética',
+    englishName: 'Midra, Lord of Frenzied Flame',
+    game: 'Elden Ring',
+    area: 'Mansión de Midra',
+    trackTitle: 'Midra, Lord of Frenzied Flame',
+    composer: 'Shoi Miyazawa',
+    difficulty: 'Exigente',
+    accentHex: '#E09B3D',
+    image: '/src/assets/images/boss_midra_frenzied_1797596557336.jpg',
+    crestType: 'friede',
+    tempoInsight:
+      'Un vals macabro y elegante en 3/4 a 118 BPM. Pese a la locura dorada, Midra flota y ejecuta giros de espadón con una cadencia limpia de tres tiempos.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Llama de la Locura',
+        bpm: 118,
+        beatsPerMeasure: 3,
+        beatUnit: 4,
+        timeSignature: '3/4',
+        subdivisionsPerMeasure: 6,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Giro flotante de espadón ondulado en tiempos 1 y 3.',
+        signatureMoves: [
+          { name: 'Danza frenética de 3 giros', beats: 'Tiempos 1 · 2 · 3', hint: 'Esquiva hacia dentro en cada giro del vals para golpear su espalda.' },
+        ],
+        timbre: 'waltz-strings',
+        measures: buildMeasures(
+          '3/4',
+          'F2',
+          'C2',
+          [['F4', null, 'Ab4', 'G4', 'F4', null]],
+          [['F3', 'Ab3', 'C4']]
+        ),
+      },
+    ],
+  },
+  {
+    id: 'balteus-ac6',
+    dexNumber: '069',
+    name: 'AAP07: Balteus',
+    englishName: 'AAP07: Balteus',
+    game: 'Armored Core VI',
+    area: 'Torre de Vigilancia Delta',
+    trackTitle: 'Contact With You',
+    composer: 'Kota Hoshino',
+    difficulty: 'Exigente',
+    accentHex: '#E07A42',
+    image: '/src/assets/images/boss_balteus_mech_1797595773070.jpg',
+    crestType: 'cinder',
+    tempoInsight:
+      'Sintetizadores y cuerdas electrónicas en 4/4 a 142 BPM. Las salvas de misiles orbitales se disparan en ráfagas exactas de cuatro tiempos antes de que el mech lance su hoja ígnea en Fase 2.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Arma Autónoma de la ACP',
+        bpm: 142,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3],
+        attackCadenceSummary: 'Salva circular en 1 y descarga de lanzallamas tras romper escudo.',
+        signatureMoves: [
+          { name: 'Anillo de misiles orbitales', beats: 'Tiempos 1 → 3', hint: 'Acelera hacia él con Assault Boost atravesando el hueco central.' },
+        ],
+        timbre: 'anvil-order',
+        measures: buildMeasures(
+          '4/4',
+          'E2',
+          'B1',
+          [['E4', 'G4', 'B4', null, 'D5', 'B4', 'A4', null]],
+          [['E3', 'G3', 'B3']],
+          'anvil'
+        ),
+      },
+    ],
+  },
+  {
+    id: 'cel-240-ibis',
+    dexNumber: '070',
+    name: 'IB-01: CEL 240',
+    englishName: 'IB-01: CEL 240',
+    game: 'Armored Core VI',
+    area: 'Convergencia del Instituto',
+    trackTitle: 'The Man Who Passed the Torch',
+    composer: 'Kota Hoshino',
+    difficulty: 'Implacable',
+    accentHex: '#D94343',
+    image: '/src/assets/images/boss_cel240_ibis_1797596553822.jpg',
+    crestType: 'katana',
+    tempoInsight:
+      'Ritmo vertiginoso en 4/4 a 154 BPM. Sus fintas aéreas de Coral trazan estelas rojas con pausas milimétricas en el tiempo 1 y cortes en X en los tiempos 3 y 4.',
+    phases: [
+      {
+        phaseNumber: 1,
+        label: 'Única · Serie Ibis de Coral',
+        bpm: 154,
+        beatsPerMeasure: 4,
+        beatUnit: 4,
+        timeSignature: '4/4',
+        subdivisionsPerMeasure: 8,
+        strikeBeats: [1, 3, 4],
+        attackCadenceSummary: 'Emboscada aérea de cuchillas Coral y haz en X en tiempos 3 y 4.',
+        signatureMoves: [
+          { name: 'Corte doble en X de Coral', beats: 'Tiempos 3 y 4', hint: 'Espera justo tras su pausa en el aire para castigar con escopetas o pica.' },
+        ],
+        timbre: 'cathedral-choir',
+        measures: buildMeasures(
+          '4/4',
+          'D2',
+          'A1',
+          [['D4', 'F4', 'A4', 'C5', 'Bb4', 'A4', 'G4', null]],
+          [['D3', 'F3', 'A3']]
+        ),
+      },
+    ],
+  },
+];

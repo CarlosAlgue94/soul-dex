@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0B0A09" />
+  <circle cx="256" cy="256" r="190" fill="none" stroke="#C89B54" stroke-opacity="0.28" stroke-width="6" />
+  <circle cx="256" cy="256" r="146" fill="none" stroke="#C89B54" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="10 12" />
+  <!-- Metronome / Coiled Sword Crest -->
+  <path d="M256 96 L274 220 L256 382 L238 220 Z" fill="#EDE7DC" />
+  <path d="M188 214 L324 214 L308 230 L204 230 Z" fill="#C89B54" />
+  <path d="M256 76 L266 106 L246 106 Z" fill="#D95338" />
+  <!-- Ember Flame Base -->
+  <path d="M256 312 C286 336 298 370 284 402 C272 418 240 418 228 402 C214 370 226 336 256 312 Z" fill="#D95338" fill-opacity="0.9" />
+  <path d="M256 340 C272 356 276 378 266 396 C258 404 254 404 246 396 C236 378 240 356 256 340 Z" fill="#F2C166" />
+</svg>

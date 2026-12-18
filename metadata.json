@@ -1,0 +1,6 @@
+{
+  "name": "SoulDex",
+  "description": "Códice interactivo PWA de bosses de la saga Souls con reproducción musical sincronizada y entrenador de tempo y esquiva.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
