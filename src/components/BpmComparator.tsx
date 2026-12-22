@@ -55,8 +55,8 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1 rounded-lg bg-[#151311] p-1 border border-[#25201C]">
+        <div className="flex w-full flex-wrap items-center gap-2.5 md:w-auto">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#25201C] bg-[#151311] p-1">
             {(['all', '3/4', '4/4', '6/8'] as MeterFilter[]).map((m) => (
               <button
                 key={m}
@@ -77,7 +77,7 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
             aria-label="Filtrar por entrega"
             value={gameFilter}
             onChange={(e) => setGameFilter(e.target.value as 'all' | SoulsGame)}
-            className="min-h-[38px] rounded-lg border border-[#25201C] bg-[#151311] px-3 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
+            className="min-h-[38px] w-full max-w-full rounded-lg border border-[#25201C] bg-[#151311] px-3 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto"
           >
             <option value="all">Todas las entregas</option>
             {SOULS_GAMES.map((g) => (
@@ -91,7 +91,7 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
             aria-label="Ordenar lista de tempos"
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as 'bpm-desc' | 'bpm-asc' | 'dex')}
-            className="min-h-[38px] rounded-lg border border-[#25201C] bg-[#151311] px-3 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
+            className="min-h-[38px] w-full max-w-full rounded-lg border border-[#25201C] bg-[#151311] px-3 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto"
           >
             <option value="bpm-desc">Más rápidos primero (BPM)</option>
             <option value="bpm-asc">Más lentos primero (BPM)</option>
@@ -108,9 +108,9 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
             return (
               <div
                 key={`${boss.id}-${phase.phaseNumber}`}
-                className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-[#191613] md:flex-row md:items-center md:justify-between"
+                className="flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-[#191613] sm:px-5 md:flex-row md:items-center md:justify-between"
               >
-                <div className="flex items-center gap-4 min-w-0 md:w-5/12">
+                <div className="flex items-center gap-3.5 min-w-0 md:w-5/12">
                   <button
                     type="button"
                     onClick={() => onSelectAndPlay(boss, phaseIdx)}
@@ -123,7 +123,7 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
                       <Play className="h-4 w-4" />
                     )}
                   </button>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 text-xs text-[#8D8478]">
                       <span className="font-mono tabular-nums">#{boss.dexNumber}</span>
                       <span aria-hidden="true">·</span>
@@ -141,7 +141,7 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
                 </div>
 
                 {/* Visual Tempo Bar */}
-                <div className="flex flex-1 items-center gap-4">
+                <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
                   <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#221E1A]">
                     <div
                       className="h-full rounded-full transition-all duration-300"
@@ -156,7 +156,7 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
                       }}
                     />
                   </div>
-                  <div className="flex w-36 shrink-0 items-center justify-end gap-3 font-mono text-xs tabular-nums">
+                  <div className="flex shrink-0 items-center justify-end gap-2 font-mono text-xs tabular-nums sm:w-36 sm:gap-3">
                     <span className="text-[#EDE7DC] font-semibold">{phase.bpm} BPM</span>
                     <span aria-hidden="true" className="text-[#4A423A]">·</span>
                     <span className="text-[#9D9488]">{phase.timeSignature}</span>

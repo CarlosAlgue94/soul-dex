@@ -134,9 +134,9 @@ export const TempoBeatWheel: React.FC<TempoBeatWheelProps> = ({
   const accuracy = stats.attempts > 0 ? Math.round((stats.hits / stats.attempts) * 100) : 0;
 
   return (
-    <div className="rounded-xl border border-[#2A241F] bg-[#12100E] p-5">
+    <div className="min-w-0 rounded-xl border border-[#2A241F] bg-[#12100E] p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#241F1B] pb-4">
-        <div>
+        <div className="min-w-0">
           <h3 className="font-display text-base font-semibold text-[#EDE7DC]">
             Entrenador de compás y esquiva
           </h3>
@@ -157,8 +157,8 @@ export const TempoBeatWheel: React.FC<TempoBeatWheelProps> = ({
 
       <div className="mt-5 grid grid-cols-1 items-center gap-6 md:grid-cols-12">
         {/* SVG Tempo Compass Wheel */}
-        <div className="flex flex-col items-center justify-center md:col-span-5">
-          <div className="relative h-52 w-52">
+        <div className="flex min-w-0 flex-col items-center justify-center md:col-span-5">
+          <div className="relative h-48 w-48 sm:h-52 sm:w-52">
             <svg viewBox="0 0 220 220" className="h-full w-full">
               {/* Background Track */}
               <circle
@@ -283,16 +283,16 @@ export const TempoBeatWheel: React.FC<TempoBeatWheelProps> = ({
         </div>
 
         {/* Linear Beat Strip + Dodge Action + Live Feedback */}
-        <div className="flex flex-col gap-4 md:col-span-7">
-          <div>
-            <div className="flex items-center justify-between text-xs text-[#9D9488]">
+        <div className="flex min-w-0 flex-col gap-4 md:col-span-7">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9D9488]">
               <span>Pulsos de ataque del jefe</span>
               <span className="font-mono tabular-nums text-[#C5BDB1]">
                 Golpes en: {phase.strikeBeats.join(' · ')}
               </span>
             </div>
             <div
-              className="mt-2 grid gap-2"
+              className="mt-2 grid gap-1.5 sm:gap-2"
               style={{ gridTemplateColumns: `repeat(${totalBeats}, minmax(0, 1fr))` }}
             >
               {Array.from({ length: totalBeats }).map((_, i) => {
@@ -302,7 +302,7 @@ export const TempoBeatWheel: React.FC<TempoBeatWheelProps> = ({
                 return (
                   <div
                     key={beatNum}
-                    className={`flex flex-col items-center justify-center rounded-lg border py-2.5 transition-transform duration-100 ${
+                    className={`flex min-w-0 flex-col items-center justify-center rounded-lg border py-2 sm:py-2.5 transition-transform duration-100 ${
                       isActive
                         ? isStrike
                           ? 'scale-[1.03] border-[#D95338] bg-[#D95338]/20 text-[#EDE7DC]'
@@ -313,7 +313,7 @@ export const TempoBeatWheel: React.FC<TempoBeatWheelProps> = ({
                     }`}
                   >
                     <span className="font-mono text-sm font-semibold tabular-nums">{beatNum}</span>
-                    <span className="mt-0.5 text-[10px]">
+                    <span className="mt-0.5 text-[9px] sm:text-[10px]">
                       {isStrike ? 'Golpe' : 'Pausa'}
                     </span>
                   </div>
@@ -327,14 +327,14 @@ export const TempoBeatWheel: React.FC<TempoBeatWheelProps> = ({
           </p>
 
           {/* Interactive Dodge / Play Controls */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={handleDodgeAttempt}
-              className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#C89B54] px-5 py-2.5 text-sm font-semibold text-[#0B0A09] transition-colors hover:bg-[#D9AD6A] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B54]"
+              className="inline-flex min-h-[46px] min-w-[180px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#C89B54] px-4 py-2.5 text-center text-sm font-semibold text-[#0B0A09] transition-colors hover:bg-[#D9AD6A] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B54] sm:px-5"
             >
-              <Shield className="h-4 w-4" aria-hidden="true" />
-              {isPlaying ? 'Esquivar / Parry (Espacio)' : 'Iniciar música y practicar'}
+              <Shield className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{isPlaying ? 'Esquivar / Parry (Espacio)' : 'Iniciar música y practicar'}</span>
             </button>
 
             <button
@@ -357,7 +357,7 @@ export const TempoBeatWheel: React.FC<TempoBeatWheelProps> = ({
           </div>
 
           {/* Non-hue-only timing feedback */}
-          <div className="min-h-[44px] rounded-lg border border-[#241F1B] bg-[#161311] px-3.5 py-2.5 flex items-center justify-between">
+          <div className="min-h-[44px] rounded-lg border border-[#241F1B] bg-[#161311] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
             {feedback ? (
               <>
                 <div className="flex items-center gap-2 text-xs font-semibold">

@@ -91,14 +91,14 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="flex flex-wrap gap-1.5 max-w-full">
             {GAME_FILTERS.map((game) => (
               <button
                 key={game}
                 type="button"
                 onClick={() => setGameFilter(game)}
-                className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[36px] rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   gameFilter === game
                     ? 'bg-[#C89B54] text-[#0B0A09] font-semibold'
                     : 'border border-[#25201C] bg-[#151311] text-[#9D9488] hover:text-[#EDE7DC]'
@@ -113,7 +113,7 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
             aria-label="Filtrar por compás"
             value={meterFilter}
             onChange={(e) => setMeterFilter(e.target.value as 'all' | '3/4' | '4/4' | '6/8')}
-            className="min-h-[36px] rounded-md border border-[#25201C] bg-[#151311] px-2.5 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
+            className="min-h-[36px] w-full max-w-full rounded-md border border-[#25201C] bg-[#151311] px-2.5 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto"
           >
             <option value="all">Todos los compases</option>
             <option value="3/4">3/4 (Vals)</option>
@@ -151,7 +151,11 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
                 >
                   {boss.image && !failedImages[boss.id] ? (
                     <img
-                      src={boss.image}
+                      src={
+                        boss.image.startsWith('/')
+                          ? `${import.meta.env.BASE_URL}${boss.image.slice(1)}`
+                          : boss.image
+                      }
                       alt={`Ilustración de ${boss.name}`}
                       referrerPolicy="no-referrer"
                       onError={() =>
@@ -208,8 +212,8 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
                     <p className="mt-0.5 text-xs text-[#9D9488] truncate">{boss.area}</p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 border-t border-[#221D19] pt-3">
-                    <div className="font-mono text-xs tabular-nums text-[#C5BDB1]">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#221D19] pt-3">
+                    <div className="min-w-0 font-mono text-xs tabular-nums text-[#C5BDB1]">
                       <span>
                         {p1.bpm} BPM · {p1.timeSignature}
                       </span>
@@ -261,17 +265,17 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
 
       {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#25201C] pt-5">
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-[#25201C] pt-5 sm:flex-row sm:items-center">
           <span className="font-mono text-xs tabular-nums text-[#8D8478]">
             Página {currentPage} de {totalPages} · {filteredBosses.length} jefes
           </span>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex w-full flex-wrap items-center justify-center gap-1.5 sm:w-auto sm:justify-end">
             <button
               type="button"
               disabled={currentPage === 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#28221D] bg-[#151311] px-3 py-1.5 text-xs font-medium text-[#EDE7DC] disabled:opacity-40 hover:border-[#C89B54]"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#28221D] bg-[#151311] px-2.5 py-1.5 text-xs font-medium text-[#EDE7DC] disabled:opacity-40 hover:border-[#C89B54] sm:min-h-[38px] sm:px-3"
             >
               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Anterior
@@ -284,7 +288,7 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
                   key={pNum}
                   type="button"
                   onClick={() => setPage(pNum)}
-                  className={`min-h-[38px] min-w-[38px] rounded-lg font-mono text-xs tabular-nums transition-colors ${
+                  className={`min-h-[36px] min-w-[34px] rounded-lg font-mono text-xs tabular-nums transition-colors sm:min-h-[38px] sm:min-w-[38px] ${
                     pNum === currentPage
                       ? 'bg-[#C89B54] text-[#0B0A09] font-semibold'
                       : 'border border-[#28221D] bg-[#151311] text-[#9D9488] hover:text-[#EDE7DC]'
@@ -299,7 +303,7 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
               type="button"
               disabled={currentPage === totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex min-h-[38px] items-center gap-1 rounded-lg border border-[#28221D] bg-[#151311] px-3 py-1.5 text-xs font-medium text-[#EDE7DC] disabled:opacity-40 hover:border-[#C89B54]"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#28221D] bg-[#151311] px-2.5 py-1.5 text-xs font-medium text-[#EDE7DC] disabled:opacity-40 hover:border-[#C89B54] sm:min-h-[38px] sm:px-3"
             >
               Siguiente
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

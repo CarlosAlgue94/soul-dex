@@ -77,8 +77,8 @@ export const CoverCard: React.FC<CoverCardProps> = ({
   });
 
   return (
-    <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#26211D] bg-[#151311] p-5">
-      <div>
+    <div className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-[#26211D] bg-[#151311] p-4 sm:p-5">
+      <div className="min-w-0">
         {/* Zero-Pill metadata row */}
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#9D9488]">
           <span className="font-medium text-[#C89B54]">{cover.instrument}</span>
@@ -87,28 +87,28 @@ export const CoverCard: React.FC<CoverCardProps> = ({
             <button
               type="button"
               onClick={() => onJumpToBoss(boss.id)}
-              className="hover:text-[#EDE7DC] underline-offset-2 hover:underline"
+              className="hover:text-[#EDE7DC] underline-offset-2 hover:underline text-left break-words"
             >
               {boss.name}
             </button>
           ) : (
-            <span>{boss?.name ?? cover.bossId}</span>
+            <span className="break-words">{boss?.name ?? cover.bossId}</span>
           )}
           <span aria-hidden="true">·</span>
           <span className="font-mono tabular-nums">{cover.bpm} BPM</span>
         </div>
 
-        <h3 className="mt-1.5 font-display text-base font-semibold text-[#EDE7DC]">
+        <h3 className="mt-1.5 font-display text-base font-semibold text-[#EDE7DC] break-words">
           {cover.title}
         </h3>
 
-        <p className="mt-1 text-xs text-[#8D8478]">
+        <p className="mt-1 text-xs text-[#8D8478] break-words">
           Por {cover.authorName} · {dateLabel}
           {cover.durationSec > 0 ? ` · ${cover.durationSec}s` : ''}
         </p>
 
         {cover.notes && (
-          <p className="mt-2.5 text-xs leading-relaxed text-[#B4ABA0]">{cover.notes}</p>
+          <p className="mt-2.5 text-xs leading-relaxed text-[#B4ABA0] break-words">{cover.notes}</p>
         )}
       </div>
 

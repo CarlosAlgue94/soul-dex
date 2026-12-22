@@ -103,12 +103,12 @@ export const CoversCommunityView: React.FC<CoversCommunityViewProps> = ({
 
       {/* Filters Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
           <select
             aria-label="Filtrar por jefe"
             value={bossFilter}
             onChange={(e) => setBossFilter(e.target.value)}
-            className="min-h-[40px] rounded-lg border border-[#26211D] bg-[#151311] px-3 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
+            className="min-h-[40px] w-full max-w-full rounded-lg border border-[#26211D] bg-[#151311] px-3 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto sm:max-w-[260px]"
           >
             <option value="all">Todos los jefes</option>
             {BOSSES.map((b) => (
@@ -122,7 +122,7 @@ export const CoversCommunityView: React.FC<CoversCommunityViewProps> = ({
             aria-label="Filtrar por instrumento"
             value={instrumentFilter}
             onChange={(e) => setInstrumentFilter(e.target.value as 'all' | CoverInstrument)}
-            className="min-h-[40px] rounded-lg border border-[#26211D] bg-[#151311] px-3 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
+            className="min-h-[40px] w-full max-w-full rounded-lg border border-[#26211D] bg-[#151311] px-3 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto"
           >
             <option value="all">Todos los instrumentos</option>
             {COVER_INSTRUMENTS.map((inst) => (

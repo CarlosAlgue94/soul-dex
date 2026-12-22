@@ -79,10 +79,14 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
       <div className="overflow-hidden rounded-2xl border border-[#28221D] bg-[#151311]">
         <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
           {/* Artwork / Heraldic Crest */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0C0A] lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
+          <div className="relative aspect-[4/3] w-full min-w-0 overflow-hidden bg-[#0E0C0A] lg:col-span-5 lg:aspect-auto lg:min-h-[300px]">
             {boss.image && !imgFailed ? (
               <img
-                src={boss.image}
+                src={
+                  boss.image.startsWith('/')
+                    ? `${import.meta.env.BASE_URL}${boss.image.slice(1)}`
+                    : boss.image
+                }
                 alt={`Ilustración de ${boss.name}`}
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
@@ -107,10 +111,10 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
           </div>
 
           {/* Primary Info + Audio Player Controls */}
-          <div className="flex flex-col justify-between gap-5 p-6 lg:col-span-7">
-            <div>
+          <div className="flex min-w-0 flex-col justify-between gap-5 p-4 sm:p-6 lg:col-span-7">
+            <div className="min-w-0">
               {/* Clean unboxed metadata per Zero-Pill rule */}
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#9D9488]">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#9D9488]">
                 <span className="font-mono font-semibold tabular-nums text-[#C89B54]">
                   #{boss.dexNumber}
                 </span>
@@ -122,9 +126,9 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
                 <span>{boss.difficulty}</span>
               </div>
 
-              <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <h2 className="font-display text-2xl font-semibold tracking-tight text-[#EDE7DC] sm:text-3xl text-balance">
+              <div className="mt-2 flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                  <h2 className="font-display text-2xl font-semibold tracking-tight text-[#EDE7DC] sm:text-3xl text-balance break-words">
                     {boss.name}
                   </h2>
                   <p className="mt-1 text-xs text-[#8D8478]">
@@ -148,13 +152,13 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
 
               {/* Phase Selector if boss has 2 phases */}
               {boss.phases.length > 1 && (
-                <div className="mt-4 flex flex-wrap items-center gap-1.5 rounded-lg border border-[#26211D] bg-[#110F0D] p-1">
+                <div className="mt-4 flex flex-wrap items-stretch gap-1.5 rounded-lg border border-[#26211D] bg-[#110F0D] p-1">
                   {boss.phases.map((p, idx) => (
                     <button
                       key={p.phaseNumber}
                       type="button"
                       onClick={() => onSelectPhase(idx)}
-                      className={`flex-1 rounded-md px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+                      className={`min-w-[130px] flex-1 rounded-md px-3 py-2 text-center text-xs font-medium leading-tight transition-colors ${
                         activePhaseIndex === idx
                           ? 'bg-[#C89B54] text-[#0B0A09] font-semibold'
                           : 'text-[#9D9488] hover:text-[#EDE7DC]'
@@ -169,12 +173,12 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
 
             {/* Audio Deck */}
             <div className="space-y-3 border-t border-[#25201B] pt-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
                   <button
                     type="button"
                     onClick={onTogglePlay}
-                    className="inline-flex min-h-[44px] items-center gap-2.5 rounded-lg bg-[#EDE7DC] px-5 py-2.5 text-sm font-semibold text-[#0B0A09] transition-colors hover:bg-white active:scale-[0.98] whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#EDE7DC] px-4 py-2.5 text-sm font-semibold text-[#0B0A09] transition-colors hover:bg-white active:scale-[0.98] whitespace-nowrap shrink-0 sm:px-5"
                   >
                     {isPlaying ? (
                       <>
@@ -322,7 +326,7 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
 
       {/* Musical Secret & Attack Cadence Breakdown */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-xl border border-[#26211D] bg-[#151311] p-5 lg:col-span-6">
+        <div className="min-w-0 rounded-xl border border-[#26211D] bg-[#151311] p-4 sm:p-5 lg:col-span-6">
           <h3 className="font-display text-base font-semibold text-[#EDE7DC]">
             El secreto musical del combate
           </h3>
@@ -331,7 +335,7 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#26211D] bg-[#151311] p-5 lg:col-span-6">
+        <div className="min-w-0 rounded-xl border border-[#26211D] bg-[#151311] p-4 sm:p-5 lg:col-span-6">
           <h3 className="font-display text-base font-semibold text-[#EDE7DC]">
             Patrones de golpeo en {phase.timeSignature}
           </h3>
@@ -352,10 +356,10 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
       </div>
 
       {/* Community Covers for this Boss */}
-      <section className="rounded-xl border border-[#26211D] bg-[#12100E] p-5">
+      <section className="rounded-xl border border-[#26211D] bg-[#12100E] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#231E1A] pb-4">
-          <div>
-            <h3 className="font-display text-base font-semibold text-[#EDE7DC]">
+          <div className="min-w-0">
+            <h3 className="font-display text-base font-semibold text-[#EDE7DC] break-words">
               Covers de la comunidad para {boss.name}
             </h3>
             <p className="mt-0.5 text-xs text-[#9D9488]">

@@ -307,7 +307,7 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="cover-boss" className="block text-xs font-medium text-[#C5BDB1]">
                   Jefe / Tema original
                 </label>
@@ -315,7 +315,7 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
                   id="cover-boss"
                   value={bossId}
                   onChange={(e) => handleBossChange(e.target.value)}
-                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#2A241F] bg-[#110F0D] px-3 text-sm text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
+                  className="mt-1.5 min-h-[42px] w-full max-w-full rounded-lg border border-[#2A241F] bg-[#110F0D] px-3 text-sm text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
                 >
                   {BOSSES.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -325,7 +325,7 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
                 </select>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label htmlFor="cover-instrument" className="block text-xs font-medium text-[#C5BDB1]">
                   Instrumento principal
                 </label>
@@ -333,7 +333,7 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
                   id="cover-instrument"
                   value={instrument}
                   onChange={(e) => setInstrument(e.target.value as CoverInstrument)}
-                  className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#2A241F] bg-[#110F0D] px-3 text-sm text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
+                  className="mt-1.5 min-h-[42px] w-full max-w-full rounded-lg border border-[#2A241F] bg-[#110F0D] px-3 text-sm text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
                 >
                   {COVER_INSTRUMENTS.map((inst) => (
                     <option key={inst} value={inst}>
@@ -469,7 +469,7 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
 
             {mode === 'record' && (
               <div className="rounded-xl border border-[#2A241F] bg-[#110F0D] p-4">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="text-xs text-[#C5BDB1]">
                     {isRecording ? (
                       <span className="font-mono font-semibold text-[#D95338]">

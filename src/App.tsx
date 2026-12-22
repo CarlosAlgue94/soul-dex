@@ -357,10 +357,10 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0B0A09] text-[#EDE7DC] pb-20 md:pb-8">
+    <div className="min-h-screen w-full overflow-x-clip bg-[#0B0A09] text-[#EDE7DC] pb-20 md:pb-8">
       {/* Strict 3-zone Top Bar Contract */}
       <header className="sticky top-0 z-30 border-b border-[#221D19] bg-[#0B0A09]/92 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-8 sm:px-6">
           {/* Zone 1: Single text element Brand Wordmark */}
           <button
             type="button"
@@ -428,7 +428,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+      <main className="mx-auto w-full max-w-7xl px-3.5 py-5 sm:px-6 sm:py-6 lg:py-8">
         {view === 'codex' && (
           <CodexGridView
             activeBossId={selectedBoss.id}
@@ -440,23 +440,23 @@ export default function App() {
         )}
 
         {view === 'boss' && (
-          <div className="mx-auto max-w-5xl space-y-6">
+          <div className="mx-auto w-full max-w-5xl space-y-6">
             {/* Dedicated Boss Page Navigation Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#241F1B] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#241F1B] pb-4">
               <button
                 type="button"
                 onClick={() => navigateTo({ view: 'codex' })}
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#2C2620] bg-[#151311] px-3.5 py-2 text-xs font-medium text-[#EDE7DC] transition-colors hover:border-[#C89B54]"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#2C2620] bg-[#151311] px-3 py-2 text-xs font-medium text-[#EDE7DC] transition-colors hover:border-[#C89B54]"
               >
                 <ArrowLeft className="h-3.5 w-3.5 text-[#C89B54]" aria-hidden="true" />
                 Volver al Códice
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={() => openBossPage(prevBoss, 0, false)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#2C2620] bg-[#151311] px-3 py-2 text-xs text-[#C5BDB1] transition-colors hover:border-[#C89B54] hover:text-[#EDE7DC]"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[#2C2620] bg-[#151311] px-2.5 py-2 text-xs text-[#C5BDB1] transition-colors hover:border-[#C89B54] hover:text-[#EDE7DC] sm:gap-1.5 sm:px-3"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="font-mono tabular-nums">#{prevBoss.dexNumber}</span>
@@ -472,7 +472,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => openBossPage(nextBoss, 0, false)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#2C2620] bg-[#151311] px-3 py-2 text-xs text-[#C5BDB1] transition-colors hover:border-[#C89B54] hover:text-[#EDE7DC]"
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-[#2C2620] bg-[#151311] px-2.5 py-2 text-xs text-[#C5BDB1] transition-colors hover:border-[#C89B54] hover:text-[#EDE7DC] sm:gap-1.5 sm:px-3"
                 >
                   <span className="hidden sm:inline truncate max-w-[140px]">
                     {nextBoss.name}
