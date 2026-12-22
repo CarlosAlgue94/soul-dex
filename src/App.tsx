@@ -5,9 +5,9 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Compass,
   Disc3,
   Music2,
-  Play,
 } from 'lucide-react';
 import { BOSSES, BossEntry } from './data/bosses';
 import { bossSynth } from './audio/bossSynthEngine';
@@ -30,6 +30,7 @@ import { BpmComparator } from './components/BpmComparator';
 import { CodexGridView } from './components/CodexGridView';
 import { CoversCommunityView } from './components/CoversCommunityView';
 import { CoverUploadModal } from './components/CoverUploadModal';
+import { RhythmGuideView } from './components/RhythmGuideView';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
@@ -249,6 +250,21 @@ export default function App() {
       bossSynth.playPhase(boss.phases[0], true);
     },
     [isPlaying, selectedBossId]
+  );
+
+  const handleQuickTogglePhase = useCallback(
+    (boss: BossEntry, phaseIndex: number) => {
+      const safeIdx = Math.min(phaseIndex, boss.phases.length - 1);
+      if (selectedBossId === boss.id && activePhaseIndex === safeIdx && isPlaying) {
+        bossSynth.stop();
+        return;
+      }
+      setSelectedBossId(boss.id);
+      setActivePhaseIndex(safeIdx);
+      const targetPhase = boss.phases[safeIdx] ?? boss.phases[0];
+      bossSynth.playPhase(targetPhase, true);
+    },
+    [activePhaseIndex, isPlaying, selectedBossId]
   );
 
   const handleSelectPhase = useCallback(
@@ -534,78 +550,15 @@ export default function App() {
         )}
 
         {view === 'guide' && (
-          <section className="mx-auto max-w-5xl space-y-6">
-            <div className="border-b border-[#25201C] pb-5">
-              <h1 className="font-display text-2xl font-semibold text-[#EDE7DC] sm:text-3xl">
-                Cómo revela la música el ritmo de golpeo
-              </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9D9488]">
-                En los juegos de FromSoftware, los animadores y compositores sincronizan las cadencias de ataque con la métrica musical. Escuchar el compás permite anticipar fintas y tajos retardados.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="flex flex-col justify-between rounded-xl border border-[#26211D] bg-[#151311] p-5">
-                <div>
-                  <div className="font-mono text-xs text-[#C89B54]">4/4 · Compás binario</div>
-                  <h2 className="mt-1 font-display text-lg font-semibold text-[#EDE7DC]">
-                    La norma marcial
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#B4ABA0]">
-                    El 85% de los jefes atacan en grupos de cuatro pulsos. Entrena tu memoria muscular para rodar tras conteos pares (1-2-3-4).
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => openBossPage(BOSSES[1], 0, true)}
-                  className="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#322B24] bg-[#1A1714] px-4 py-2 text-xs font-semibold text-[#EDE7DC] hover:border-[#C89B54]"
-                >
-                  <Play className="h-3.5 w-3.5 text-[#C89B54]" />
-                  Probar con Gwyn (96 BPM)
-                </button>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-xl border border-[#26211D] bg-[#151311] p-5">
-                <div>
-                  <div className="font-mono text-xs text-[#D95338]">3/4 · Vals engañoso</div>
-                  <h2 className="mt-1 font-display text-lg font-semibold text-[#EDE7DC]">
-                    El secreto de la Bailarina
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#B4ABA0]">
-                    Al contar en tres tiempos (1-2-3), los jefes rompen tu instinto de 4/4. Sus golpes suelen retrasarse hasta el tercer pulso del vals.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => openBossPage(BOSSES[0], 0, true)}
-                  className="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#322B24] bg-[#1A1714] px-4 py-2 text-xs font-semibold text-[#EDE7DC] hover:border-[#C89B54]"
-                >
-                  <Play className="h-3.5 w-3.5 text-[#D95338]" />
-                  Probar con Bailarina (112 BPM)
-                </button>
-              </div>
-
-              <div className="flex flex-col justify-between rounded-xl border border-[#26211D] bg-[#151311] p-5">
-                <div>
-                  <div className="font-mono text-xs text-[#6EA8B8]">6/8 · Compuesto bestial</div>
-                  <h2 className="mt-1 font-display text-lg font-semibold text-[#EDE7DC]">
-                    Ráfagas en tresillos
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#B4ABA0]">
-                    Dos grupos rápidos de tres corcheas. Ideal para representar zarpazos múltiples o las ráfagas aéreas sincopadas de Malenia.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => openBossPage(BOSSES[3], 0, true)}
-                  className="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#322B24] bg-[#1A1714] px-4 py-2 text-xs font-semibold text-[#EDE7DC] hover:border-[#C89B54]"
-                >
-                  <Play className="h-3.5 w-3.5 text-[#6EA8B8]" />
-                  Probar con Ludwig (118 BPM)
-                </button>
-              </div>
-            </div>
-          </section>
+          <RhythmGuideView
+            activeBossId={selectedBoss.id}
+            activePhaseIndex={activePhaseIndex}
+            isPlaying={isPlaying}
+            onPreviewPhase={handleQuickTogglePhase}
+            onOpenBossPage={(boss, phaseIdx, autoPlay) =>
+              openBossPage(boss, phaseIdx, autoPlay)
+            }
+          />
         )}
       </main>
 
@@ -614,7 +567,7 @@ export default function App() {
         aria-label="Navegación móvil"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-[#25201C] bg-[#0B0A09]/95 backdrop-blur-md md:hidden"
       >
-        <div className="grid h-14 grid-cols-4 items-center">
+        <div className="grid h-14 grid-cols-5 items-center">
           <button
             type="button"
             onClick={() => navigateTo({ view: 'codex' })}
@@ -657,6 +610,17 @@ export default function App() {
           >
             <BarChart3 className="h-4 w-4" aria-hidden="true" />
             <span>BPM</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigateTo({ view: 'guide' })}
+            className={`flex h-full flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${
+              view === 'guide' ? 'text-[#C89B54]' : 'text-[#8D8478]'
+            }`}
+          >
+            <Compass className="h-4 w-4" aria-hidden="true" />
+            <span>Guía</span>
           </button>
         </div>
       </nav>
