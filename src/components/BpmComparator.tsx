@@ -95,7 +95,7 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
           >
             <option value="bpm-desc">Más rápidos primero (BPM)</option>
             <option value="bpm-asc">Más lentos primero (BPM)</option>
-            <option value="dex">Orden del Códice (#001–#070)</option>
+            <option value="dex">Orden del Códice (#001–#{String(BOSSES.length).padStart(3, '0')})</option>
           </select>
         </div>
       </div>

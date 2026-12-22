@@ -76,50 +76,50 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
       </div>
 
       {/* Search + Game & Meter Filters */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full lg:max-w-sm">
-          <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7D756B]"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Buscar jefe, zona o número (#001-#070)..."
-            className="min-h-[44px] w-full rounded-lg border border-[#28221D] bg-[#151311] pl-10 pr-4 text-sm text-[#EDE7DC] placeholder-[#7D756B] focus:border-[#C89B54] focus:outline-none"
-          />
-        </div>
-
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-          <div className="flex flex-wrap gap-1.5 max-w-full">
-            {GAME_FILTERS.map((game) => (
-              <button
-                key={game}
-                type="button"
-                onClick={() => setGameFilter(game)}
-                className={`min-h-[36px] rounded-md px-2.5 sm:px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  gameFilter === game
-                    ? 'bg-[#C89B54] text-[#0B0A09] font-semibold'
-                    : 'border border-[#25201C] bg-[#151311] text-[#9D9488] hover:text-[#EDE7DC]'
-                }`}
-              >
-                {game}
-              </button>
-            ))}
+      <div className="space-y-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative w-full sm:max-w-md">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7D756B]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={`Buscar jefe, zona o número (#001-#${String(BOSSES.length).padStart(3, '0')})...`}
+              className="min-h-[44px] w-full rounded-lg border border-[#28221D] bg-[#151311] pl-10 pr-4 text-sm text-[#EDE7DC] placeholder-[#7D756B] focus:border-[#C89B54] focus:outline-none"
+            />
           </div>
 
           <select
             aria-label="Filtrar por compás"
             value={meterFilter}
             onChange={(e) => setMeterFilter(e.target.value as 'all' | '3/4' | '4/4' | '6/8')}
-            className="min-h-[36px] w-full max-w-full rounded-md border border-[#25201C] bg-[#151311] px-2.5 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto"
+            className="min-h-[44px] w-full max-w-full rounded-lg border border-[#28221D] bg-[#151311] px-3.5 py-2 text-xs font-medium text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto sm:min-w-[190px]"
           >
             <option value="all">Todos los compases</option>
             <option value="3/4">3/4 (Vals)</option>
             <option value="4/4">4/4 (Binario)</option>
             <option value="6/8">6/8 (Compuesto)</option>
           </select>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 max-w-full">
+          {GAME_FILTERS.map((game) => (
+            <button
+              key={game}
+              type="button"
+              onClick={() => setGameFilter(game)}
+              className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                gameFilter === game
+                  ? 'bg-[#C89B54] text-[#0B0A09] font-semibold'
+                  : 'border border-[#25201C] bg-[#151311] text-[#9D9488] hover:text-[#EDE7DC]'
+              }`}
+            >
+              {game}
+            </button>
+          ))}
         </div>
       </div>
 
