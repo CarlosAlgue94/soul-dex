@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link2, Mic, Square, Upload, X } from 'lucide-react';
 import { BOSSES } from '../data/bosses';
 import { User } from '../firebase';
@@ -16,6 +16,7 @@ import {
   publishUploadedCover,
   validateHttpsUrl,
 } from '../services/coversService';
+import { SoulSelect, SoulSelectOption } from './SoulSelect';
 
 interface CoverUploadModalProps {
   isOpen: boolean;
@@ -40,6 +41,20 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
 
   const [bossId, setBossId] = useState(initialBoss.id);
   const [instrument, setInstrument] = useState<CoverInstrument>('Guitarra eléctrica');
+
+  const bossOptions = useMemo<SoulSelectOption<string>[]>(
+    () =>
+      BOSSES.map((b) => ({
+        value: b.id,
+        label: `#${b.dexNumber} ${b.name}`,
+      })),
+    []
+  );
+
+  const instrumentOptions = useMemo<SoulSelectOption<CoverInstrument>[]>(
+    () => COVER_INSTRUMENTS.map((inst) => ({ value: inst, label: inst })),
+    []
+  );
   const [title, setTitle] = useState('');
   const [authorName, setAuthorName] = useState(user?.displayName || '');
   const [bpm, setBpm] = useState<number>(initialBoss.phases[0].bpm);
@@ -311,36 +326,34 @@ export const CoverUploadModal: React.FC<CoverUploadModalProps> = ({
                 <label htmlFor="cover-boss" className="block text-xs font-medium text-[#C5BDB1]">
                   Jefe / Tema original
                 </label>
-                <select
+                <SoulSelect
                   id="cover-boss"
+                  ariaLabel="Jefe / Tema original"
+                  menuAriaLabel="Elegir jefe"
                   value={bossId}
-                  onChange={(e) => handleBossChange(e.target.value)}
-                  className="mt-1.5 min-h-[42px] w-full max-w-full rounded-lg border border-[#2A241F] bg-[#110F0D] px-3 text-sm text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
-                >
-                  {BOSSES.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      #{b.dexNumber} {b.name}
-                    </option>
-                  ))}
-                </select>
+                  onChange={handleBossChange}
+                  options={bossOptions}
+                  className="mt-1.5 w-full"
+                  buttonClassName="min-h-[42px] text-sm"
+                  surfaceClassName="bg-[#110F0D] hover:bg-[#191613]"
+                />
               </div>
 
               <div className="min-w-0">
                 <label htmlFor="cover-instrument" className="block text-xs font-medium text-[#C5BDB1]">
                   Instrumento principal
                 </label>
-                <select
+                <SoulSelect
                   id="cover-instrument"
+                  ariaLabel="Instrumento principal"
+                  menuAriaLabel="Elegir instrumento"
                   value={instrument}
-                  onChange={(e) => setInstrument(e.target.value as CoverInstrument)}
-                  className="mt-1.5 min-h-[42px] w-full max-w-full rounded-lg border border-[#2A241F] bg-[#110F0D] px-3 text-sm text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
-                >
-                  {COVER_INSTRUMENTS.map((inst) => (
-                    <option key={inst} value={inst}>
-                      {inst}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setInstrument}
+                  options={instrumentOptions}
+                  className="mt-1.5 w-full"
+                  buttonClassName="min-h-[42px] text-sm"
+                  surfaceClassName="bg-[#110F0D] hover:bg-[#191613]"
+                />
               </div>
             </div>
 

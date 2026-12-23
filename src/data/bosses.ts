@@ -137,7 +137,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#8E99A2',
-    image: '/src/assets/images/boss_vanguard_demon_shrine_1797961873431.jpg',
+    image: '/src/assets/images/boss_vanguard_demon_v2_1798042095273.webp',
     crestType: 'cinder',
     tempoInsight:
       'Compás brutal en 4/4 a 114 BPM. Aunque su aparición en el tutorial busca abatirte de un golpe, rodearlo pegado a su espalda expone dos compases completos tras cada hachazo.',
@@ -177,12 +177,12 @@ export const BOSSES: BossEntry[] = [
     name: 'Falange',
     englishName: 'Phalanx',
     game: "Demon's Souls",
-    area: 'Puerta de Boletaria (1-1)',
+    area: 'Palacio de Boletaria (1-1)',
     trackTitle: 'Phalanx',
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#8E8473',
-    image: '/src/assets/images/boss_phalanx_boletaria_courtyard_1797961192626.jpg',
+    image: '/src/assets/images/boss_phalanx_boletaria_courtyard_1797961192626.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Marcha grave y viscosa en 4/4 a 112 BPM. El coro de metales graves marca el paso constante con el que los hoplitas lanzan sus venablos sincronizados cada dos compases.',
@@ -222,12 +222,12 @@ export const BOSSES: BossEntry[] = [
     name: 'Caballero de la Torre',
     englishName: 'Tower Knight',
     game: "Demon's Souls",
-    area: 'Palacio de Boletaria',
+    area: 'Palacio de Boletaria (1-2)',
     trackTitle: 'Tower Knight',
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#6388B4',
-    image: '/src/assets/images/boss_tower_knight_1797595771221.jpg',
+    image: '/src/assets/images/boss_tower_knight_1797595771221.webp',
     crestType: 'ornstein',
     tempoInsight:
       'El clásico coro grave en 4/4 a 114 BPM de Boletaria marca los pisotones del coloso. Al derribar sus tobillos en el tiempo 1, dispones exactamente de un compás completo para golpear su cabeza.',
@@ -271,7 +271,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#E07530',
-    image: '/src/assets/images/boss_armor_spider_tunnel_1797961478066.jpg',
+    image: '/src/assets/images/boss_armor_spider_tunnel_1797961478066.webp',
     crestType: 'cinder',
     tempoInsight:
       'Compás mecánico en 4/4 a 118 BPM dentro de un túnel estrecho. Alterna descargas de telaraña y bolas de fuego en los pulsos 1 y 3 antes de escupir aceite ardiente por todo el pasillo.',
@@ -311,12 +311,12 @@ export const BOSSES: BossEntry[] = [
     name: 'Acechador en Llamas',
     englishName: 'Flamelurker',
     game: "Demon's Souls",
-    area: 'Túneles de Colmillo de Piedra',
+    area: 'Túnel Colmillo de Piedra (2-2)',
     trackTitle: 'Flamelurker',
     composer: 'Shunsuke Kida',
     difficulty: 'Implacable',
     accentHex: '#E06B38',
-    image: '/src/assets/images/boss_flamelurker_1797595769755.jpg',
+    image: '/src/assets/images/boss_flamelurker_1797595769755.webp',
     crestType: 'cinder',
     tempoInsight:
       'Uno de los duelos más frenéticos del primer Souls: metales y percusión en 4/4 a 142 BPM que imitan sus saltos explosivos y su doble puñetazo incendiario.',
@@ -361,7 +361,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#D9643A',
-    image: '/src/assets/images/boss_dragon_god_underground_1797960759273.jpg',
+    image: '/src/assets/images/boss_dragon_god_underground_1797960759273.webp',
     crestType: 'dragon',
     tempoInsight:
       'Percusión colosal y metales graves en 4/4 a 108 BPM. Sus ojos cambian de amarillo a rojo al ritmo del compás: avanza entre columnas durante los pulsos 2 y 3.',
@@ -406,7 +406,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#6F88B8',
-    image: '/src/assets/images/boss_fools_idol_latria_1797960883891.jpg',
+    image: '/src/assets/images/boss_fools_idol_latria_1797960883891.webp',
     crestType: 'crown',
     tempoInsight:
       'Coro litúrgico inquietante en 3/4 a 110 BPM. Los clones alzan sus brazos en el pulso 1 y disparan rayos de alma sincronizados en el tiempo 3; el original lanza un proyectil de mayor calibre.',
@@ -451,7 +451,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Implacable',
     accentHex: '#7A9F77',
-    image: '/src/assets/images/boss_maneater_latria_1797960760692.jpg',
+    image: '/src/assets/images/boss_maneater_latria_1797960760692.webp',
     crestType: 'dragon',
     tempoInsight:
       'Duelo tenso en puente estrecho en 4/4 a 138 BPM. Al llegar el segundo Devorador, sus embestidas aéreas se alternan cada dos compases completos.',
@@ -496,7 +496,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#D1A645',
-    image: '/src/assets/images/boss_old_monk_tower_1797961385220.jpg',
+    image: '/src/assets/images/boss_old_monk_tower_1797961385220.webp',
     crestType: 'crown',
     tempoInsight:
       'Órgano hipnótico en 3/4 a 114 BPM. Las masas de alma teledirigidas brotan sobre su turbante en el pulso 1 y se disparan hacia ti exactamente en el tercer tiempo.',
@@ -541,7 +541,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#B6A86E',
-    image: '/src/assets/images/boss_adjudicator_tower_pit_1797961568401.jpg',
+    image: '/src/assets/images/boss_adjudicator_v2_1798042421079.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Compás pesado y ritual en 4/4 a 106 BPM. Cada tajo horizontal de su enorme hoja o disparo de lengua deja al pájaro dorado de su coronilla al alcance tras derribarlo desde la herida del vientre.',
@@ -586,7 +586,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#6F98B5',
-    image: '/src/assets/images/boss_old_hero_shrine_1797961286935.jpg',
+    image: '/src/assets/images/boss_old_hero_shrine_1797961286935.webp',
     crestType: 'gael',
     tempoInsight:
       'Duelo sombrío en 4/4 a 112 BPM. Es ciego y reacciona solo al sonido de tus pasos o golpes; si caminas lento entre compases perderá tu rastro tras cada barrido.',
@@ -631,7 +631,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Rítmico',
     accentHex: '#639BB5',
-    image: '/src/assets/images/boss_storm_king_shrine_1797960884375.jpg',
+    image: '/src/assets/images/boss_storm_king_shrine_1797960884375.webp',
     crestType: 'dragon',
     tempoInsight:
       'Metales majestuosos y vientos oceánicos en 4/4 a 116 BPM. La mantarraya gigante planea en círculos amplios y alinea su andanada de lanzas cristalinas cada dos compases sobre el acantilado.',
@@ -676,7 +676,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#6EA36E',
-    image: '/src/assets/images/boss_leechmonger_valley_1797961665821.jpg',
+    image: '/src/assets/images/boss_leechmonger_valley_1797961665821.webp',
     crestType: 'blood',
     tempoInsight:
       'Ritmo lento y viscoso en 4/4 a 102 BPM. Se regenera con sanguijuelas al final de cada frase larga, por lo que encadenar ráfagas de fuego en los tiempos 1 y 2 evita que recupere salud.',
@@ -721,7 +721,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#7A9656',
-    image: '/src/assets/images/boss_dirty_colossus_swamp_1797961765553.jpg',
+    image: '/src/assets/images/boss_dirty_colossus_swamp_1797961765553.webp',
     crestType: 'blood',
     tempoInsight:
       'Cadencia pesada en 4/4 a 104 BPM. Cuando su nube de moscas te envuelve reduciendo la visibilidad, rueda a través de las antorchas encendidas de la cueva para quemar el enjambre al instante.',
@@ -761,12 +761,12 @@ export const BOSSES: BossEntry[] = [
     name: 'Doncella Astraea y Garl Vinland',
     englishName: 'Maiden Astraea',
     game: "Demon's Souls",
-    area: 'Valle de la Corrupción',
+    area: 'Valle de la Corrupción (5-3)',
     trackTitle: 'Maiden Astraea',
     composer: 'Shunsuke Kida',
     difficulty: 'Rítmico',
     accentHex: '#7A8E8C',
-    image: '/src/assets/images/boss_maiden_astraea_1797596131701.jpg',
+    image: '/src/assets/images/boss_maiden_astraea_1797596131701.webp',
     crestType: 'friede',
     tempoInsight:
       'Cello melancólico y clavecín en 3/4 a 92 BPM. Garl Vinland balancea su enorme maza Bramd como un péndulo lento que invita al parry en el pulso 2.',
@@ -806,7 +806,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Exigente',
     accentHex: '#A7B6C7',
-    image: '/src/assets/images/boss_penetrator_boletaria_1797960759763.jpg',
+    image: '/src/assets/images/boss_penetrator_boletaria_1797960759763.webp',
     crestType: 'artorias',
     tempoInsight:
       'Marcha marcial metálica en 4/4 a 132 BPM. Sus estocadas largas dejan un silencio seco justo antes del tiempo 3 para permitir rodar hacia su flanco izquierdo.',
@@ -846,12 +846,12 @@ export const BOSSES: BossEntry[] = [
     name: 'Falso Rey Allant',
     englishName: 'Old King Allant',
     game: "Demon's Souls",
-    area: 'Torre del Rey de Boletaria',
+    area: 'Palacio de Boletaria (1-4)',
     trackTitle: 'Old King Allant',
     composer: 'Shunsuke Kida',
     difficulty: 'Exigente',
     accentHex: '#B8A88A',
-    image: '/src/assets/images/boss_false_allant_1797596131117.jpg',
+    image: '/src/assets/images/boss_false_king_allant_v2_1798042419917.webp',
     crestType: 'crown',
     tempoInsight:
       'Órgano majestuoso en 4/4 a 124 BPM. Sus cargas lineales de acero-viento atraviesan la arena en el tiempo 1, mientras su explosión de área carga exactamente durante cuatro pulsos completos.',
@@ -892,6 +892,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shunsuke Kida',
     difficulty: 'Técnico',
     accentHex: '#8C7A6B',
+    image: '/src/assets/images/boss_true_king_allant_1798037275973.webp',
     crestType: 'crown',
     tempoInsight:
       'Epílogo sombrío y trágico en 3/4 a 84 BPM dentro de las entrañas del Antiguo. No hay ritmo frenético: su forma degenerada apenas se arrastra emitiendo gemidos y estocadas lentas en el tiempo 1 para recordarte el precio del poder de las almas.',
@@ -935,7 +936,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#949E8E',
-    image: '/src/assets/images/boss_asylum_demon_hall_1797961477543.jpg',
+    image: '/src/assets/images/boss_asylum_demon_hall_1797961477543.webp',
     crestType: 'ornstein',
     tempoInsight:
       'El primer compás de Lordran en 4/4 a 110 BPM. Cada barrido pesado de su gran martillo deja un pulso largo de recuperación para rodearlo por la espalda.',
@@ -980,7 +981,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#C9633B',
-    image: '/src/assets/images/boss_taurus_demon_battlement_1797961192787.jpg',
+    image: '/src/assets/images/boss_taurus_demon_battlement_1797961192787.webp',
     crestType: 'cinder',
     tempoInsight:
       'Compás marcial contundente en 4/4 a 120 BPM. Su gran hacha demoníaca cae exactamente en los pulsos fuertes 1 y 3 sobre el estrecho adarve de piedra.',
@@ -1025,7 +1026,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#B89B5E',
-    image: '/src/assets/images/boss_bell_gargoyles_parish_1797960761700.jpg',
+    image: '/src/assets/images/boss_bell_gargoyles_parish_1797960761700.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Metales triunfales y coro eclesiástico en 4/4 a 130 BPM. Cuando baja al 50% de vida entra la segunda gárgola marcando un contrapunto de fuego en el pulso 3.',
@@ -1095,7 +1096,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#7BC8D6',
-    image: '/src/assets/images/boss_moonlight_butterfly_garden_1797960885699.jpg',
+    image: '/src/assets/images/boss_moonlight_butterfly_garden_1797960885699.webp',
     crestType: 'friede',
     tempoInsight:
       'Pieza etérea de arpa y voces en 3/4 a 108 BPM. Sus ráfagas de agujas mágicas trazan arcos ternarios predecibles antes de posarse sobre el pretil del puente.',
@@ -1140,7 +1141,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#B85443',
-    image: '/src/assets/images/boss_capra_demon_courtyard_1797961385646.jpg',
+    image: '/src/assets/images/boss_capra_demon_courtyard_1797961385646.webp',
     crestType: 'watchers',
     tempoInsight:
       'Emboscada frenética en 4/4 a 132 BPM nada más cruzar la niebla. Sube las escaleras de la izquierda en el primer compás para separar a los perros antes de medir sus dos machetes.',
@@ -1185,7 +1186,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#7A8C66',
-    image: '/src/assets/images/boss_gaping_dragon_1797595937986.jpg',
+    image: '/src/assets/images/boss_gaping_dragon_1797595937986.webp',
     crestType: 'dragon',
     tempoInsight:
       'Un 4/4 denso y atronador a 110 BPM con metales graves. Cada pisotón y estampida corporal sigue un compás regular de cuatro tiempos fácil de medir desde el flanco.',
@@ -1226,7 +1227,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#DF5A34',
-    image: '/src/assets/images/boss_quelaag_chaos_witch_1797960760692.jpg',
+    image: '/src/assets/images/boss_quelaag_chaos_witch_1797960760692.webp',
     crestType: 'cinder',
     tempoInsight:
       'Ritmo hipnótico y abrasador en 4/4 a 122 BPM. Su torso humano se inclina exactamente un pulso antes de la explosión radial de lava, avisando para retroceder.',
@@ -1271,7 +1272,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#949CA6',
-    image: '/src/assets/images/boss_iron_golem_sens_1797960886197.jpg',
+    image: '/src/assets/images/boss_iron_golem_sens_1797960886197.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Marcha metálica pesada en 4/4 a 114 BPM. Cada paso suyo resuena sobre el puente de piedra y te deja dos tiempos libres entre pisotones para desequilibrarle los tobillos.',
@@ -1316,7 +1317,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#D8B25C',
-    image: '/src/assets/images/boss_ornstein_smough_1797595636269.jpg',
+    image: '/src/assets/images/boss_ornstein_smough_1797595636269.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Una fanfarria de metales en 4/4 a 132 BPM diseñada para dividir la atención del jugador en dos velocidades: Ornstein marca las corcheas rápidas entre pilares mientras el martillo de Smough golpea con el peso del timbal en los tiempos 1 y 3.',
@@ -1360,7 +1361,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#92A9CF',
-    image: '/src/assets/images/boss_gwyndolin_sun_1797596228264.jpg',
+    image: '/src/assets/images/boss_gwyndolin_sun_1797596228264.webp',
     crestType: 'crown',
     tempoInsight:
       'El mismo vals fantasmal que la Mariposa Lunar en 3/4 a 108 BPM: sus ráfagas de flechas mágicas y orbes buscadores mantienen un pulso flotante entre pilares.',
@@ -1400,7 +1401,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#A7C3D9',
-    image: '/src/assets/images/boss_priscilla_painted_world_1797960760689.jpg',
+    image: '/src/assets/images/boss_priscilla_painted_world_1797960760689.webp',
     crestType: 'friede',
     tempoInsight:
       'Vals delicado y melancólico en 3/4 a 102 BPM. Incluso invisible sobre la nieve, sus pisadas mantienen el pulso regular de tres tiempos antes de barrer con la guadaña.',
@@ -1444,7 +1445,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#D86C3B',
-    image: '/src/assets/images/boss_stray_demon_asylum_pit_1797962025231.jpg',
+    image: '/src/assets/images/boss_stray_demon_asylum_pit_1797962025231.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Compás pesado en 4/4 a 114 BPM. Nada más caer por el suelo derrumbado, quédate detrás de su cola para romper el ciclo de ondas expansivas mágicas con su catalizador.',
@@ -1489,7 +1490,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#92A5B8',
-    image: '/src/assets/images/boss_great_sif_1797595344330.jpg',
+    image: '/src/assets/images/boss_great_grey_wolf_sif_v2_1798041864534.webp',
     crestType: 'wolf',
     tempoInsight:
       'Un lamento coral en 3/4 a 94 BPM. Sus giros de 360 grados con el espadón de Artorias marcan el primer y tercer pulso, y al quedar con poca salud su cojera interrumpe el último compás.',
@@ -1534,7 +1535,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#5E689E',
-    image: '/src/assets/images/boss_four_kings_1797595937020.jpg',
+    image: '/src/assets/images/boss_four_kings_1797595937020.webp',
     crestType: 'crown',
     tempoInsight:
       'Música apremiante en 4/4 a 130 BPM que actúa como reloj de arena: cada 40 segundos aparece otro rey, forzando a mantener un ritmo constante de daño entre esquivas en los tiempos 1 y 3.',
@@ -1575,7 +1576,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#D1784B',
-    image: '/src/assets/images/boss_pinwheel_catacombs_tomb_1797961765240.jpg',
+    image: '/src/assets/images/boss_pinwheel_catacombs_tomb_1797961765240.webp',
     crestType: 'friede',
     tempoInsight:
       'Coro susurrante e inquietante en 3/4 a 118 BPM. Si alargas el combate demasiado, cada compás multiplica el número de clones lanzando bolas ígneas desde los extremos de la cripta.',
@@ -1620,7 +1621,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#6F7D6A',
-    image: '/src/assets/images/boss_gravelord_nito_1797596227637.jpg',
+    image: '/src/assets/images/boss_gravelord_nito_1797596227637.webp',
     crestType: 'blood',
     tempoInsight:
       'Coro fúnebre en 4/4 a 106 BPM. El grito espectral del suelo avisa su espada tóxica: cuenta un compás breve tras el chillido y rueda en el pulso 3.',
@@ -1660,7 +1661,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#7FB2D9',
-    image: '/src/assets/images/boss_seath_scaleless_1797596228640.jpg',
+    image: '/src/assets/images/boss_seath_scaleless_1797596228640.webp',
     crestType: 'dragon',
     tempoInsight:
       'Tema cristalino en 3/4 a 118 BPM. Su barrido de aliento maldito sigue un arco semicircular que recorre el suelo en tres pulsos exactos.',
@@ -1700,7 +1701,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#F06A28',
-    image: '/src/assets/images/boss_ceaseless_discharge_lava_1797961872706.jpg',
+    image: '/src/assets/images/boss_ceaseless_discharge_lava_1797961872706.webp',
     crestType: 'cinder',
     tempoInsight:
       'Ritmo grave y lamentoso en 4/4 a 102 BPM. Si corres hasta la puerta de niebla tras despertar su furia, quedará colgado del abismo exponiendo su brazo durante cuatro compases.',
@@ -1745,7 +1746,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#EB782E',
-    image: '/src/assets/images/boss_demon_firesage_ruins_1797962023475.jpg',
+    image: '/src/assets/images/boss_demon_firesage_ruins_1797962023475.webp',
     crestType: 'cinder',
     tempoInsight:
       'Ritmo abrasador en 4/4 a 118 BPM. Aunque comparte estructura con el Demonio Salvaje, las raíces de la sala restringen el flanqueo y sus estallidos de fuego mágico son ligeramente más rápidos.',
@@ -1790,7 +1791,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#E86A28',
-    image: '/src/assets/images/boss_centipede_demon_lava_1797961664521.jpg',
+    image: '/src/assets/images/boss_centipede_demon_lava_1797961664521.webp',
     crestType: 'cinder',
     tempoInsight:
       'Compás ardiente en 4/4 a 128 BPM. Corta su brazo derecho elástico al principio del combate para obtener el Anillo Calcinado Naranja y ganar espacio firme sobre la lava.',
@@ -1835,7 +1836,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#E88B2E',
-    image: '/src/assets/images/boss_bed_of_chaos_izalith_1797961569623.jpg',
+    image: '/src/assets/images/boss_bed_of_chaos_izalith_1797961569623.webp',
     crestType: 'cinder',
     tempoInsight:
       'Pieza caótica e impaciente en 4/4 a 116 BPM. Sus dos brazos en forma de rama barren la sala en tiempos 1 y 3 antes de que se hundan las losas rumbo al corazón del insecto.',
@@ -1880,7 +1881,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#6DB6D9',
-    image: '/src/assets/images/boss_sanctuary_guardian_pool_1797961286230.jpg',
+    image: '/src/assets/images/boss_sanctuary_guardian_pool_1797961286230.webp',
     crestType: 'dragon',
     tempoInsight:
       'Compás eléctrico rapidísimo en 4/4 a 140 BPM. Enlaza cuatro zarpazos seguidos o dispara rayos en el agua que amplían su área de choque medio segundo.',
@@ -1925,7 +1926,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#6F7DB8',
-    image: '/src/assets/images/boss_knight_artorias_1797595637748.jpg',
+    image: '/src/assets/images/boss_knight_artorias_1797595637748.webp',
     crestType: 'artorias',
     tempoInsight:
       'Su tema en 4/4 a 122 BPM mantiene una tensión constante de cuerdas graves que refleja su brazo roto. Su triple salto mortal con espadón golpea exactamente en los tiempos 1 de tres compases seguidos si no retrocedes.',
@@ -1969,7 +1970,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#8E4A4A',
-    image: '/src/assets/images/boss_kalameet_dragon_1797595939415.jpg',
+    image: '/src/assets/images/boss_kalameet_dragon_1797595939415.webp',
     crestType: 'dragon',
     tempoInsight:
       'Cuatro tiempos firmes a 126 BPM que alternan mordiscos laterales con barridos de llamas negras. El golpe de cola solo abre ventana tras el aterrizaje en el tiempo 1.',
@@ -2010,7 +2011,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#6B568C',
-    image: '/src/assets/images/boss_manus_abyss_1797595940668.jpg',
+    image: '/src/assets/images/boss_manus_abyss_1797595940668.webp',
     crestType: 'blood',
     tempoInsight:
       'Un 4/4 agresivo a 138 BPM. Su temido combo de 5 golpes comienza con un rugido justo en el tiempo 1 y encadena golpes en todas las negras siguientes del compás.',
@@ -2051,7 +2052,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#E07A3C',
-    image: '/src/assets/images/boss_gwyn_cinder_1797593863143.jpg',
+    image: '/src/assets/images/boss_gwyn_cinder_1797593863143.webp',
     crestType: 'gwyn',
     tempoInsight:
       'En lugar de coros épicos, el combate final suena a un piano solitario en La menor a 96 BPM ("Plin Plin Plon"). Sus espadazos horizontales caen limpiamente sobre cada negra del compás 4/4, ofreciendo una referencia auditiva exacta para el parry.',
@@ -2107,6 +2108,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#9C8368',
+    image: '/src/assets/images/boss_last_giant_crypt_1798037277771.webp',
     crestType: 'crown',
     tempoInsight:
       'Duelo lento y pesado en 4/4 a 108 BPM donde el gigante incluso se arranca su propio brazo en fase 2 a 120 BPM para ganar alcance. Caminar entre sus tobillos marca el ritmo seguro.',
@@ -2176,7 +2178,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#8E99A6',
-    image: '/src/assets/images/boss_the_pursuer_1797596039762.jpg',
+    image: '/src/assets/images/boss_the_pursuer_1797596039762.webp',
     crestType: 'artorias',
     tempoInsight:
       'Su tema en 4/4 a 118 BPM marca el patrón de aprendizaje del parry en Dark Souls II: su embestida con escudo hacia delante cae exactamente en el primer tiempo.',
@@ -2216,6 +2218,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#C8A355',
+    image: '/src/assets/images/boss_dragonrider_heide_1798037277148.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Compás recto de caballero en 4/4 a 116 BPM sobre un estrecho anillo de piedra. Rodeando hacia su lado del escudo en tiempo 1 evitas sus tres estocadas de alabarda sin arriesgar caídas al vacío.',
@@ -2259,6 +2262,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#7B6DB3',
+    image: '/src/assets/images/boss_old_dragonslayer_cathedral_1798037277082.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Homenaje oscuro a Ornstein en 4/4 a 132 BPM con magia de Maleficio oscuro. Sus estocadas relámpago mantienen el ritmo agresivo de Anor Londo pero con saltos explosivos de oscuridad en tiempo 3.',
@@ -2302,6 +2306,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#4E828C',
+    image: '/src/assets/images/boss_flexile_sentry_ship_1798037276654.webp',
     crestType: 'watchers',
     tempoInsight:
       'Criatura siamesa de dos torsos en 4/4 a 122 BPM dentro de una bodega que se inunda con el reloj. Los garrotes rompen guardia en dos golpes seguidos; las cimitarras exigen tres giros continuos.',
@@ -2345,6 +2350,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#C5A059',
+    image: '/src/assets/images/boss_ruin_sentinels_bastille_1798037277895.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Trio coordinado en 4/4 a 126 BPM que exige un duelo 1 contra 1 arriba antes de bajar al foso a 136 BPM. Sus lanzamientos de escudo rompen la guardia en tiempo 3 si dudas al rodar.',
@@ -2414,6 +2420,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#7A8D99',
+    image: '/src/assets/images/boss_belfry_gargoyles_moon_1798037367455.webp',
     crestType: 'dragon',
     tempoInsight:
       'Asedio caótico en 4/4 a 136 BPM sobre un tejado estrecho donde pueden activarse hasta cinco gárgolas según la barra compartida de vida. Concentrar ráfagas de daño sobre una sola a la vez evita el colapso del ritmo.',
@@ -2457,7 +2464,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#C28A52',
-    image: '/src/assets/images/boss_lost_sinner_bastille_1797961019153.jpg',
+    image: '/src/assets/images/boss_lost_sinner_bastille_1797961019153.webp',
     crestType: 'artorias',
     tempoInsight:
       'Duelo tenso y directo en 4/4 a 124 BPM. Sus saltos hacia atrás rompen la cadencia si no iluminas las dos antorchas laterales de la celda antes de cruzar la niebla.',
@@ -2502,6 +2509,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#B8AD9B',
+    image: '/src/assets/images/boss_skeleton_lords_crypt_1798037368102.webp',
     crestType: 'watchers',
     tempoInsight:
       'Marcha macabra de hueso en 4/4 a 122 BPM donde cada Señor caído libera una oleada de esqueletos menores, incluyendo ruedas óseas. Controlar cuándo cae cada Señor mantiene el ritmo manejable.',
@@ -2545,7 +2553,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#C9543B',
-    image: '/src/assets/images/boss_executioner_chariot_track_1797961569019.jpg',
+    image: '/src/assets/images/boss_executioner_chariot_track_1797961569019.webp',
     crestType: 'artorias',
     tempoInsight:
       'Galope frenético en 6/8 a 132 BPM mientras rodea el hipódromo circular, pasando a 4/4 a 122 BPM cuando la verja derriba el carro y enfrentas al corcel bicéfalo.',
@@ -2615,6 +2623,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#947B5B',
+    image: '/src/assets/images/boss_covetous_demon_pit_1798037370219.webp',
     crestType: 'blood',
     tempoInsight:
       'Compás pesado y lento en 3/4 a 94 BPM en la antecámara de Mytha. Su giro lateral aplastante telegrafía un giro completo del cuerpo en tiempo 1 antes de rodar por toda la sala.',
@@ -2658,6 +2667,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#5CA672',
+    image: '/src/assets/images/boss_mytha_baneful_queen_v2_1798037893137.webp',
     crestType: 'dancer',
     tempoInsight:
       'Danza serpentina en 6/8 a 128 BPM que combina estocadas de lanza rápida con lanzamientos de su propia cabeza explosiva. Quemar el molino de viento previo drena el veneno de la arena por completo.',
@@ -2701,7 +2711,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#F07830',
-    image: '/src/assets/images/boss_smelter_demon_forge_1797961477585.jpg',
+    image: '/src/assets/images/boss_smelter_demon_forge_1797961477585.webp',
     crestType: 'cinder',
     tempoInsight:
       'Forja brutal en 4/4 que acelera de 124 a 134 BPM al encender su pecho y su hoja. Sus espadazos alternan golpes rápidos con un tajo retardado medio pulso pensado para cazar esquivas tempranas.',
@@ -2771,7 +2781,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#E86B2C',
-    image: '/src/assets/images/boss_old_iron_king_lava_1797961286414.jpg',
+    image: '/src/assets/images/boss_old_iron_king_lava_1797961286414.webp',
     crestType: 'cinder',
     tempoInsight:
       'Compás monumental y lento en 4/4 a 104 BPM. Cada puñetazo hundido en la piedra te deja más de un compás entero libre para castigar sus muñecas humeantes.',
@@ -2816,6 +2826,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#9E8D70',
+    image: '/src/assets/images/boss_royal_rat_vanguard_1798037369178.webp',
     crestType: 'wolf',
     tempoInsight:
       'Asedio frenético en 4/4 a 132 BPM donde la auténtica rata líder con cresta punk desciende tras eliminar a diez súbditos. Sus zarpazos aplican Toxicidad y Petrificación si pierdes el control espacial.',
@@ -2859,7 +2870,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#639E72',
-    image: '/src/assets/images/boss_the_rotten_gulch_1797961192389.jpg',
+    image: '/src/assets/images/boss_the_rotten_gulch_1797961192389.webp',
     crestType: 'blood',
     tempoInsight:
       'Ritmo pesado y lúgubre en 4/4 a 108 BPM. Cada tajo del enorme cuchillo de carnicero telegrafía medio segundo antes de caer, marcando un péndulo ideal para rodar hacia la izquierda.',
@@ -2904,6 +2915,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#B87A4A',
+    image: '/src/assets/images/boss_scorpioness_najka_ruins_1798037369857.webp',
     crestType: 'watchers',
     tempoInsight:
       'Ritmo híbrido de hechicera y escorpión en 4/4 a 126 BPM. Sus dos aguijones golpean al tiempo 1 y 3 mientras la lluvia de masas cristalinas cae desde arriba cuando intenta ocultarse bajo la arena.',
@@ -2948,6 +2960,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#8C7B63',
     crestType: 'wolf',
+    image: '/src/assets/images/boss_royal_rat_authority_1798037460545.webp',
     tempoInsight:
       'Versión tóxica veloz inspirada en Sif en 4/4 a 134 BPM. Los cuatro primeros segundos antes de que salte el coloso deciden el combate: hay que abatir a las cuatro ratas tóxicas de inmediato.',
     phases: [
@@ -2991,6 +3004,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Técnico',
     accentHex: '#84749E',
     crestType: 'clocktower',
+    image: '/src/assets/images/boss_prowling_magus_chapel_v2_1798037893321.webp',
     tempoInsight:
       'Liturgia de capilla en 3/4 a 110 BPM con dos clérigos sanadores y un mago oscuro entre bancos de madera. Romper el ritmo de los clérigos primero apaga las curas y los rayos de la sala.',
     phases: [
@@ -3033,7 +3047,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#7BC0DB',
-    image: '/src/assets/images/boss_freja_spider_cavern_1797961387366.jpg',
+    image: '/src/assets/images/boss_freja_spider_cavern_1797961387366.webp',
     crestType: 'ludwig',
     tempoInsight:
       'Cadencia arácnida en 4/4 a 122 BPM. Lleva una antorcha encendida en la mano izquierda para mantener alejadas a las crías mientras rotas entre sus dos bocas vulnerables.',
@@ -3079,6 +3093,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Exigente',
     accentHex: '#A63A3A',
     crestType: 'ornstein',
+    image: '/src/assets/images/boss_twin_dragonriders_castle_1798037461875.webp',
     tempoInsight:
       'Dúo asimétrico en 4/4 a 124 BPM con un lancero cuerpo a cuerpo y un arquero negro en plataforma alta. Engañar al lancero para que rompa los pilares hace bajar al arquero al compás de 2 contra 1.',
     phases: [
@@ -3121,7 +3136,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#849CB4',
-    image: '/src/assets/images/boss_mirror_knight_1797596228917.jpg',
+    image: '/src/assets/images/boss_mirror_knight_1797596228917.webp',
     crestType: 'artorias',
     tempoInsight:
       'Metales tormentosos en 4/4 a 120 BPM sincronizados con los truenos de Drangleic. Sus tajos amplios caen en los pulsos 1 y 3 antes de clavar el escudo espejo.',
@@ -3162,6 +3177,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Rítmico',
     accentHex: '#5FA89D',
     crestType: 'ludwig',
+    image: '/src/assets/images/boss_demon_of_song_amana_1798037462019.webp',
     tempoInsight:
       'Canto hipnótico en 3/4 a 102 BPM bajo la lluvia de Amana. Su caparazón de rana solo revela el rostro humanoide tras abrir los brazos para golpear: cada combo abre exactamente 2 compases de castigo limpio.',
     phases: [
@@ -3204,7 +3220,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#C29D48',
-    image: '/src/assets/images/boss_velstadt_aegis_1797596228101.jpg',
+    image: '/src/assets/images/boss_velstadt_aegis_1797596228101.webp',
     crestType: 'radagon',
     tempoInsight:
       'Campanas funerarias en 4/4 a 112 BPM. Su enorme martillo-campana Sagrada oscila con un retardo de medio tiempo perfecto para hacer parry en Fase 1.',
@@ -3245,7 +3261,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#9E8C6E',
-    image: '/src/assets/images/boss_king_vendrick_1797595941116.jpg',
+    image: '/src/assets/images/boss_king_vendrick_1797595941116.webp',
     crestType: 'crown',
     tempoInsight:
       'Un piano y cuerdas mínimas a 80 BPM en 4/4 que subrayan su estado hueco. Es el tempo más lento de todo el códice: sus tajos verticales tardan dos negras completas en caer.',
@@ -3286,6 +3302,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Rítmico',
     accentHex: '#CC6B3A',
     crestType: 'dragon',
+    image: '/src/assets/images/boss_guardian_dragon_cage_1798037463452.webp',
     tempoInsight:
       'Combate dracónico clásico en 4/4 a 126 BPM dentro de una cúpula de barrotes. Avisa cada vuelo vertical agarrándose a la jaula antes de barrer el suelo con fuego en un arco de 180 grados.',
     phases: [
@@ -3329,6 +3346,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#D49A45',
     crestType: 'dragon',
+    image: '/src/assets/images/boss_ancient_dragon_shrine_1798037464600.webp',
     tempoInsight:
       'Liturgia monumental de paciencia en 3/4 a 96 BPM sobre el pico más alto de Drangleic. Cada aleteo marca la cuenta atrás para esprintar hacia la punta de su cola antes de que el fuego cubra toda la plaza.',
     phases: [
@@ -3371,7 +3389,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#E07A38',
-    image: '/src/assets/images/boss_giant_lord_fortress_1797962143331.jpg',
+    image: '/src/assets/images/boss_giant_lord_fortress_1797962143331.webp',
     crestType: 'crown',
     tempoInsight:
       'Marcha de asedio en 4/4 a 118 BPM entre bombardeos de fuego. Su espadón gigante marca tajos amplios y lentos perfectos para rodar hacia su talón derecho manteniendo el ritmo de dos en dos.',
@@ -3441,7 +3459,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#7A7DE0',
-    image: '/src/assets/images/boss_darklurker_abyss_1797960886213.jpg',
+    image: '/src/assets/images/boss_darklurker_v2_1798041863323.webp',
     crestType: 'friede',
     tempoInsight:
       'Ritmo tenso y místico en 4/4 a 128 BPM. Al dividirse en dos entidades, alternan un compás de láser aéreo con un compás de explosiones de fuego oscuro y hoja de alma.',
@@ -3511,7 +3529,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#9EB3C9',
-    image: '/src/assets/images/boss_throne_watcher_defender_1797961872625.jpg',
+    image: '/src/assets/images/boss_throne_watcher_defender_1797961872625.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Dúo coordinado en 4/4 que acelera de 124 a 132 BPM al imbuir sus armas en magia y rayo. Debes igualar la vida de ambos para rematarlos en el mismo compás antes de que uno reviva al otro.',
@@ -3581,7 +3599,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#8E6FA8',
-    image: '/src/assets/images/boss_nashandra_throne_1797960885708.jpg',
+    image: '/src/assets/images/boss_nashandra_throne_1797960885708.webp',
     crestType: 'crown',
     tempoInsight:
       'Elegía fúnebre en 4/4 a 106 BPM. Sus barridos amplios de guadaña maldita siguen un tempo contenido mientras sus orbes de maldición pulsan cada compás.',
@@ -3626,7 +3644,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#63B884',
-    image: '/src/assets/images/boss_elana_squalid_shulva_1797961665886.jpg',
+    image: '/src/assets/images/boss_elana_squalid_shulva_1797961665886.webp',
     crestType: 'crown',
     tempoInsight:
       'Misa abismal en 3/4 a 112 BPM que muta a 4/4 a 126 BPM al invocar a Velstadt dorado o esqueletos. Aprovecha sus largos cánticos sin fijar cámara para castigar su espalda.',
@@ -3696,7 +3714,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Exigente',
     accentHex: '#6EA88A',
-    image: '/src/assets/images/boss_sinh_dragon_1797596229852.jpg',
+    image: '/src/assets/images/boss_sinh_dragon_1797596229852.webp',
     crestType: 'dragon',
     tempoInsight:
       'Un vuelo épico en 4/4 a 128 BPM. Cuando se eleva en el tiempo 1, su picado incendiario con veneno barre el suelo justo en el pulso 4.',
@@ -3741,6 +3759,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#6F8F6B',
     crestType: 'watchers',
+    image: '/src/assets/images/boss_afflicted_graverobber_trio_1798037581310.webp',
     tempoInsight:
       'Maratón táctica en 4/4 a 138 BPM contra tres cazadores con estilos distintos: Havel gigante, katana rápida y arquero. Usar los túneles de agua para romper la línea de tiro impone el ritmo de la caza.',
     phases: [
@@ -3784,6 +3803,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#4E8EE0',
     crestType: 'cinder',
+    image: '/src/assets/images/boss_blue_smelter_demon_1798037582033.webp',
     tempoInsight:
       'Trampa rítmica genial en 4/4 a 132 BPM: comparte animaciones con el Demonio de Fundición original pero retrasa adrede sus tajos entre medio y un pulso entero para castigar a quienes esquivan por memoria.',
     phases: [
@@ -3852,7 +3872,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#C2673E',
-    image: '/src/assets/images/boss_fume_knight_1797595771071.jpg',
+    image: '/src/assets/images/boss_fume_knight_1797595771071.webp',
     crestType: 'artorias',
     tempoInsight:
       'El jefe que castiga la memoria muscular: en Fase 1 combina una espada rápida en corcheas con el espadón lento en 114 BPM; en Fase 2 imbuye el espadón en fuego oscuro y acelera a 128 BPM con un barrido de 270 grados extremadamente lento.',
@@ -3915,7 +3935,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Exigente',
     accentHex: '#C9985A',
-    image: '/src/assets/images/boss_sir_alonne_1797595345283.jpg',
+    image: '/src/assets/images/boss_sir_alonne_1797595345283.webp',
     crestType: 'katana',
     tempoInsight:
       'Uno de los primeros temas compuestos por Yuka Kitamura en 3/4 a 134 BPM. Su katana deslizante funciona como un vals veloz: retrocede en el pulso 1 y atraviesa la sala en el pulso 3.',
@@ -3959,7 +3979,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#84D2ED',
-    image: '/src/assets/images/boss_aava_frost_tiger_eleum_1797961766771.jpg',
+    image: '/src/assets/images/boss_aava_frost_tiger_eleum_1797961766771.webp',
     crestType: 'wolf',
     tempoInsight:
       'Ritmo veloz y felino en 4/4 a 134 BPM. Obtén el Ojo de la Sacerdotisa para hacerla visible y esquiva hacia el costado de su garra en cada salto.',
@@ -4004,7 +4024,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#DE7D45',
-    image: '/src/assets/images/boss_ivory_king_1797595939485.jpg',
+    image: '/src/assets/images/boss_ivory_king_1797595939485.webp',
     crestType: 'crown',
     tempoInsight:
       'Marcha heroica y trágica en 4/4 a 132 BPM sobre el Caos Antiguo. Sus estocadas mágicas alargan la hoja en el tercer tiempo.',
@@ -4045,6 +4065,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#9EC5DE',
     crestType: 'wolf',
+    image: '/src/assets/images/boss_lud_and_zallen_1798037581952.webp',
     tempoInsight:
       'Dúo de tigres blancos en 4/4 a 134 BPM al final de la ventisca de Eleum Loyce, subiendo a 146 BPM cuando entra Zallen y activa su regeneración oscura al caer a poca vida.',
     phases: [
@@ -4113,7 +4134,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Técnico',
     accentHex: '#E07035',
-    image: '/src/assets/images/boss_aldia_scholar_throne_1797961017440.jpg',
+    image: '/src/assets/images/boss_aldia_scholar_v2_1798042092292.webp',
     crestType: 'cinder',
     tempoInsight:
       'Vals trágico de piano y cuerdas en 3/4 a 104 BPM. Su aura de llamas te obliga a esperar a que extinga el fuego en el pulso 1 del siguiente compás antes de acercarte a castigar.',
@@ -4158,7 +4179,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Rítmico',
     accentHex: '#B88958',
-    image: '/src/assets/images/boss_vicar_amelia_1797596042577.jpg',
+    image: '/src/assets/images/boss_cleric_beast_v2_1798041862221.webp',
     crestType: 'blood',
     tempoInsight:
       'Coros operísticos en 4/4 a 130 BPM. Los zarpazos pesados marcan las negras fuertes (1 y 3), permitiendo romper sus extremidades al compás.',
@@ -4198,7 +4219,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Ryan Amon',
     difficulty: 'Técnico',
     accentHex: '#9C4B4B',
-    image: '/src/assets/images/boss_father_gascoigne_1797595637689.jpg',
+    image: '/src/assets/images/boss_father_gascoigne_1797595637689.webp',
     crestType: 'gascoigne',
     tempoInsight:
       'El primer gran examen de ritmo de Bloodborne: un 4/4 nervioso a 136 BPM que empuja al jugador a responder con agresividad y disparos de pistola en el segundo tiempo de cada arremetida.',
@@ -4242,7 +4263,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Implacable',
     accentHex: '#B8474E',
-    image: '/src/assets/images/boss_blood_starved_beast_church_1797961194555.jpg',
+    image: '/src/assets/images/boss_blood_starved_beast_church_1797961194555.webp',
     crestType: 'blood',
     tempoInsight:
       'Ataque frenético en 4/4 que escala de 140 a 150 BPM en fase 3. Esquivar hacia adelante y a la izquierda en el pulso 1 neutraliza prácticamente todo su arsenal.',
@@ -4312,7 +4333,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Ryan Amon',
     difficulty: 'Técnico',
     accentHex: '#A68A64',
-    image: '/src/assets/images/boss_witch_of_hemwick_1797962141506.jpg',
+    image: '/src/assets/images/boss_witch_of_hemwick_1797962141506.webp',
     crestType: 'clocktower',
     tempoInsight:
       'Susurro inquietante en 3/4 a 96 BPM que acelera a 116 BPM al aparecer la segunda bruja. Más un juego rítmico de posicionamiento y lucidez: con 0 puntos de Lucidez no invoca Lacayos Locos.',
@@ -4382,7 +4403,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Implacable',
     accentHex: '#D8C7A6',
-    image: '/src/assets/images/boss_vicar_amelia_cathedral_1797961767027.jpg',
+    image: '/src/assets/images/boss_vicar_amelia_cathedral_1797961767027.webp',
     crestType: 'gascoigne',
     tempoInsight:
       'Coro trágico en 3/4 a 116 BPM que estalla a 4/4 a 132 BPM al rezar con su colgante. Rompe sus brazos vendados para aturdirla o arroja Niebla Embotadora cuando se arrodille a curarse.',
@@ -4452,7 +4473,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Implacable',
     accentHex: '#7A9BFF',
-    image: '/src/assets/images/boss_darkbeast_paarl_lightning_1797961570095.jpg',
+    image: '/src/assets/images/boss_darkbeast_paarl_lightning_1797961570095.webp',
     crestType: 'wolf',
     tempoInsight:
       'Tormenta eléctrica vertiginosa en 4/4 a 144 BPM. Juega sin fijar cámara y rueda bajo sus zarpazos en el pulso 1 para romper sus patas finas y apagar su aura voltaica.',
@@ -4497,7 +4518,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Implacable',
     accentHex: '#D97B3A',
-    image: '/src/assets/images/boss_shadows_yharnam_woods_1797961388077.jpg',
+    image: '/src/assets/images/boss_shadows_yharnam_woods_1797961388077.webp',
     crestType: 'gascoigne',
     tempoInsight:
       'Trio en 4/4 que acelera de 134 a 144 BPM al brotar serpientes gigantes del suelo. Usa la gran lápida central como metrónomo espacial para aislar al espadachín de las bolas de fuego.',
@@ -4567,7 +4588,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Técnico',
     accentHex: '#9EB8D9',
-    image: '/src/assets/images/boss_rom_vacuous_lake_1797961019131.jpg',
+    image: '/src/assets/images/boss_rom_vacuous_lake_1797961019131.webp',
     crestType: 'ludwig',
     tempoInsight:
       'Cuerda espectral suspendida en 3/4 a 100 BPM. Cada vez que Rom alza su cabeza hacia la luna llena, la lluvia de meteoritos arcanos impacta al ritmo constante del compás ternario.',
@@ -4612,7 +4633,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Cris Velasco',
     difficulty: 'Implacable',
     accentHex: '#7FBED9',
-    image: '/src/assets/images/boss_amygdala_nightmare_ruins_1797961479562.jpg',
+    image: '/src/assets/images/boss_amygdala_nightmare_ruins_1797961479562.webp',
     crestType: 'ludwig',
     tempoInsight:
       'Cuerda disonante en 3/4 a 108 BPM que pasa a 4/4 a 126 BPM al arrancarse dos brazos para usarlos como garrotes. Quédate frente a su cabeza al final de cada aplastamiento para castigarla.',
@@ -4682,7 +4703,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Ryan Amon',
     difficulty: 'Exigente',
     accentHex: '#9EB3C9',
-    image: '/src/assets/images/boss_martyr_logarius_1797596041963.jpg',
+    image: '/src/assets/images/boss_martyr_logarius_1797596041963.webp',
     crestType: 'crown',
     tempoInsight:
       'Compás en 4/4 a 124 BPM sobre el tejado nevado. En Fase 2 su guadaña entra en un ritmo limpio de negras ideales para parry con pistola.',
@@ -4722,7 +4743,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Exigente',
     accentHex: '#A65252',
-    image: '/src/assets/images/boss_one_reborn_yahargul_1797961873118.jpg',
+    image: '/src/assets/images/boss_the_one_rebirth_v2_1798042096730.webp',
     crestType: 'blood',
     tempoInsight:
       'Coro infernal y cuerdas disonantes en 4/4 a 128 BPM. Sube por las escaleras laterales en los primeros compases para eliminar a las seis doncellas de la campana antes de bajar a destrozar su costado.',
@@ -4768,6 +4789,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Técnico',
     accentHex: '#6EA8D9',
     crestType: 'ludwig',
+    image: '/src/assets/images/boss_celestial_emissary_1798037582521.webp',
     tempoInsight:
       'Coro cósmico ascendente en 3/4 a 106 BPM que crece a 122 BPM cuando el emisario verdadero alcanza tamaño colosal. Distinguir al verdadero entre la multitud por su avance más lento marca el ritmo de los ataques en área.',
     phases: [
@@ -4836,7 +4858,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Exigente',
     accentHex: '#6EA8B8',
-    image: '/src/assets/images/boss_ebrietas_cosmos_1797596317780.jpg',
+    image: '/src/assets/images/boss_ebrietas_cosmos_1797596317780.webp',
     crestType: 'clocktower',
     tempoInsight:
       'Métrica cósmica en 6/8 a 120 BPM. Sus embestidas frontales y los rayos de Una Llamada del Más Allá siguen tresillos exactos.',
@@ -4876,7 +4898,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Michael Wandmacher',
     difficulty: 'Técnico',
     accentHex: '#7A9EC9',
-    image: '/src/assets/images/boss_micolash_mensis_corridor_1797961666884.jpg',
+    image: '/src/assets/images/boss_micolash_mensis_corridor_1797961666884.webp',
     crestType: 'clocktower',
     tempoInsight:
       'Coro esquizoide y cuerdas en 3/4 a 112 BPM en la persecución que sube a 6/8 a 128 BPM al encerrarse con Llanto del Más Allá. Dispara o ataca rápido en cuanto alce las manos para cortar la explosión estelar.',
@@ -4946,7 +4968,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Ryan Amon',
     difficulty: 'Exigente',
     accentHex: '#8E74B8',
-    image: '/src/assets/images/boss_mergos_wet_nurse_roof_1797961287794.jpg',
+    image: '/src/assets/images/boss_mergos_wet_nurse_roof_1797961287794.webp',
     crestType: 'clocktower',
     tempoInsight:
       'Nana fúnebre en cajita de música en 3/4 a 94 BPM que se oscurece a 6/8 a 114 BPM durante la Pesadilla Oscura. Pégate siempre a su espalda mientras sus seis hojas barren el frente.',
@@ -5017,6 +5039,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#E05A2B',
     crestType: 'blood',
+    image: '/src/assets/images/boss_watchdog_old_lords_1798037583587.webp',
     tempoInsight:
       'Bestia ígnea implacable en 4/4 a 134 BPM que acelera a 146 BPM al agrietarse su cráneo. En el Cáliz Maldito exige castigar únicamente el hocico tras cada mordisco lateral al ritmo de un paso atrás y golpe.',
     phases: [
@@ -5086,6 +5109,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Exigente',
     accentHex: '#B83352',
     crestType: 'crown',
+    image: '/src/assets/images/boss_yharnam_pthumerian_queen_1798037584157.webp',
     tempoInsight:
       'Vals sombrío y trágico en 3/4 a 112 BPM que muta a 6/8 a 126 BPM al invocar sus espejismos de sangre. El llanto de Mergo actúa como metrónomo: tras oír el tercer gemido debes apartarte o quedarás inmovilizado.',
     phases: [
@@ -5154,7 +5178,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Nobuyoshi Suzuki',
     difficulty: 'Implacable',
     accentHex: '#6EA8B8',
-    image: '/src/assets/images/boss_ludwig_blade_1797593864584.jpg',
+    image: '/src/assets/images/boss_ludwig_holy_blade_v2_1798041861111.webp',
     crestType: 'ludwig',
     tempoInsight:
       'Una obra maestra narrativa en compás: en Fase 1 es una bestia deforme con ritmo caótico en 6/8; al recordar su humanidad con la Espada de Luz de Luna, la música explota en un vals majestuoso de 3/4 a 138 BPM donde cada estocada sigue el acento del coro.',
@@ -5225,7 +5249,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Nobuyoshi Suzuki',
     difficulty: 'Exigente',
     accentHex: '#6F89DB',
-    image: '/src/assets/images/boss_living_failures_lumenwood_1797962025457.jpg',
+    image: '/src/assets/images/boss_living_failures_v2_1798042095389.webp',
     crestType: 'ludwig',
     tempoInsight:
       'Coro apocalíptico inspirado en Holst en 3/4 a 108 BPM que crece a 6/8 a 126 BPM al invocar meteoros cósmicos. Todos los meteoritos caen desde el mismo cuadrante del cielo: refúgiate tras el tallo central del girasol gigante.',
@@ -5295,7 +5319,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Rítmico',
     accentHex: '#C2515E',
-    image: '/src/assets/images/boss_lady_maria_1797595345885.jpg',
+    image: '/src/assets/images/boss_lady_maria_1797595345885.webp',
     crestType: 'clocktower',
     tempoInsight:
       'Un duelo de esgrima puro en 3/4 (122 BPM → 140 BPM). Sus tajos con Rakuyo, sangre y fuego marcan el vals de las manecillas del reloj astral: esquiva hacia delante al segundo tiempo para evitar las estelas retardadas.',
@@ -5357,7 +5381,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Implacable',
     accentHex: '#DF6D3B',
-    image: '/src/assets/images/boss_laurence_vicar_1797596314932.jpg',
+    image: '/src/assets/images/boss_laurence_vicar_1797596314932.webp',
     crestType: 'blood',
     tempoInsight:
       'Órgano y violonchelo trágico en 3/4 (126 BPM → 140 BPM). Sus zarpazos con estela de fuego retrasan el último pulso del vals, castigando las esquivas prematuras.',
@@ -5419,7 +5443,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#B85A6B',
-    image: '/src/assets/images/boss_orphan_kos_1797595770496.jpg',
+    image: '/src/assets/images/boss_orphan_kos_1797595770496.webp',
     crestType: 'blood',
     tempoInsight:
       'En Fase 1 sigue un 4/4 nervioso a 126 BPM con aberturas claras para parry tras sus saltos. En Fase 2 estalla en un 6/8 frenético a 152 BPM que acompaña sus saltos erráticos y rayos.',
@@ -5481,7 +5505,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Exigente',
     accentHex: '#A6B0BA',
-    image: '/src/assets/images/boss_gehrman_hunter_1797595508729.jpg',
+    image: '/src/assets/images/boss_gehrman_hunter_1797595508729.webp',
     crestType: 'friede',
     tempoInsight:
       'El tema más trágico de Bloodborne: un vals lento en 3/4 a 112 BPM. Cuando levanta su Hoja de Entierro en el pulso 1, el gancho de la guadaña te atrae en el pulso 3.',
@@ -5524,7 +5548,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Ryan Amon',
     difficulty: 'Técnico',
     accentHex: '#B6465F',
-    image: '/src/assets/images/boss_moon_presence_1797596318328.jpg',
+    image: '/src/assets/images/boss_moon_presence_1797596318328.webp',
     crestType: 'blood',
     tempoInsight:
       'Cuerdas frenéticas y disonantes en 4/4 a 134 BPM. Cuando congela al cazador con su destello rojo, deja la ventana justa de un compás para recuperar toda la vida con Rally.',
@@ -5564,7 +5588,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Rítmico',
     accentHex: '#94A3B8',
-    image: '/src/assets/images/boss_iudex_gundyr_ash_1797962142259.jpg',
+    image: '/src/assets/images/boss_iudex_gundyr_ash_1797962142259.webp',
     crestType: 'cinder',
     tempoInsight:
       'Primer juez de Lothric en 3/4 a 108 BPM que pasa a 4/4 frenético a 132 BPM cuando la Pus del Hombre estalla. En fase 1 enseña a rodear hacia su hombro derecho con paradas limpias; en fase 2 la masa oscura telegrafía cada salto en el tiempo 1.',
@@ -5634,7 +5658,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#7A99BD',
-    image: '/src/assets/images/boss_vordt_boreal_1797596041219.jpg',
+    image: '/src/assets/images/boss_vordt_boreal_1797596041219.webp',
     crestType: 'wolf',
     tempoInsight:
       'Su famosa Fase 2 es un meme y una lección musical real: pasa de 116 BPM a un estruendo coral a 150 BPM en 4/4 donde ejecuta tres embestidas seguidas marcadas por los golpes de timbal.',
@@ -5696,7 +5720,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#C99846',
-    image: '/src/assets/images/boss_greatwood_undead_settlement_1797961668498.jpg',
+    image: '/src/assets/images/boss_greatwood_undead_settlement_1797961668498.webp',
     crestType: 'blood',
     tempoInsight:
       'Compás grotesco en 3/4 a 108 BPM que pasa a 4/4 a 118 BPM tras hundirse el suelo del patio. Cada racimo de sacos rotos marca el compás perfecto para evitar el brazo blanco.',
@@ -5766,7 +5790,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Rítmico',
     accentHex: '#5BB0FF',
-    image: '/src/assets/images/boss_crystal_sage_ruins_1797961288679.jpg',
+    image: '/src/assets/images/boss_crystal_sage_ruins_1797961288679.webp',
     crestType: 'friede',
     tempoInsight:
       'Vals arcano en 3/4 que sube de 118 a 130 BPM cuando brotan sus copias azules. Identifica al instante al sabio verdadero por sus hechizos violetas.',
@@ -5836,7 +5860,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Nobuyoshi Suzuki',
     difficulty: 'Rítmico',
     accentHex: '#B8474E',
-    image: '/src/assets/images/boss_deacons_deep_cathedral_1797961476994.jpg',
+    image: '/src/assets/images/boss_deacons_of_the_deep_v2_1798041864840.webp',
     crestType: 'crown',
     tempoInsight:
       'Misa coral tenebrosa en 3/4 que sube de 112 a 122 BPM cuando emerge el Archidiácono Royce. La brasa roja salta de diácono en diácono hasta fijarse en el sumo sacerdote en fase 2.',
@@ -5906,7 +5930,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Rítmico',
     accentHex: '#C89B54',
-    image: '/src/assets/images/boss_abyss_watchers_1797593863093.jpg',
+    image: '/src/assets/images/boss_abyss_watchers_1797593863093.webp',
     crestType: 'watchers',
     tempoInsight:
       'Las campanas fúnebres marcan el primer tiempo de un vals trágico en 3/4 a 108 BPM. Sus deslizamientos con el espadón de Farron y las estelas de fuego en Fase 2 respetan con precisión quirúrgica el tercer pulso de cada compás.',
@@ -5978,7 +6002,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#E0B44C',
-    image: '/src/assets/images/boss_wolnir_abyss_bracelets_1797961385319.jpg',
+    image: '/src/assets/images/boss_wolnir_abyss_bracelets_1797961385319.webp',
     crestType: 'crown',
     tempoInsight:
       'Ritmo abismal pesado en 4/4 a 108 BPM. Sus brazaletes dorados quedan expuestos exactamente un compás entero cada vez que apoya el brazo izquierdo o alza la espada sagrada.',
@@ -6023,7 +6047,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Exigente',
     accentHex: '#D96432',
-    image: '/src/assets/images/boss_old_demon_king_ash_1797961569230.jpg',
+    image: '/src/assets/images/boss_old_demon_king_ash_1797961569230.webp',
     crestType: 'cinder',
     tempoInsight:
       'Elegía trágica en 4/4 que acelera de 114 a 122 BPM antes de apagarse su llama al 10% de vida. Sus anillos expansivos de fuego obligan a saltar hacia dentro y luego hacia fuera.',
@@ -6093,7 +6117,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#7A6AD9',
-    image: '/src/assets/images/boss_pontiff_sulyvahn_1797595507749.jpg',
+    image: '/src/assets/images/boss_pontiff_sulyvahn_1797595507749.webp',
     crestType: 'cinder',
     tempoInsight:
       'En Fase 1 combate con dos espadas en 4/4 a 120 BPM; al invocar su sombra en Fase 2, el coro acelera a 3/4 (136 BPM) y su clon telegrafía cada golpe exactamente un tiempo antes de que Sulyvahn lo repita.',
@@ -6157,7 +6181,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Técnico',
     accentHex: '#D17B45',
-    image: '/src/assets/images/boss_yhorm_giant_1797596314597.jpg',
+    image: '/src/assets/images/boss_yhorm_giant_1797596314597.webp',
     crestType: 'cinder',
     tempoInsight:
       'Coros monumentales y yunques en 4/4 a 116 BPM. Cada tajo de su gran machete crea una onda de viento que deja un compás completo para cargar el Soberano de Tormentas.',
@@ -6198,7 +6222,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Rítmico',
     accentHex: '#7D6FA3',
-    image: '/src/assets/images/boss_aldrich_devourer_1797596314979.jpg',
+    image: '/src/assets/images/boss_aldrich_devourer_1797596314979.webp',
     crestType: 'crown',
     tempoInsight:
       'Un retorcido homenaje al tema de Gwyndolin en 3/4 a 124 BPM. Sus lluvias de flechas de Fase 2 avanzan exactamente a tres pasos por compás tras ti.',
@@ -6238,7 +6262,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#D98A4E',
-    image: '/src/assets/images/boss_dancer_boreal_1797593860996.jpg',
+    image: '/src/assets/images/boss_dancer_boreal_1797593860996.webp',
     crestType: 'dancer',
     tempoInsight:
       'El caso más célebre de la saga: casi todos los jefes de Dark Souls atacan en compás binario (4/4), entrenando la memoria muscular del jugador a contar de cuatro en cuatro. La Bailarina se mueve y ataca en un vals de 3/4 a 112 BPM; si esquivas pensando en 4/4, rodarás exactamente medio segundo antes de cada tajo.',
@@ -6328,7 +6352,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#8EA2B5',
-    image: '/src/assets/images/boss_oceiros_consumed_garden_1797961194323.jpg',
+    image: '/src/assets/images/boss_oceiros_consumed_garden_1797961194323.webp',
     crestType: 'dragon',
     tempoInsight:
       'Vals inquietante en 3/4 a 112 BPM en la fase bípeda que estalla en un 4/4 salvaje a 146 BPM cuando pierde la razón y carga a cuatro patas sin aviso previo.',
@@ -6398,7 +6422,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Exigente',
     accentHex: '#A6885E',
-    image: '/src/assets/images/boss_champion_gundyr_1797596038605.jpg',
+    image: '/src/assets/images/boss_champion_gundyr_1797596038605.webp',
     crestType: 'artorias',
     tempoInsight:
       'El tempo más implacable de Dark Souls III sin pausa mágica: 142 BPM en 4/4. Sus hombrazos y patadas en tiempo 4 castigan cualquier intento de curarse fuera de ritmo.',
@@ -6438,7 +6462,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#D8A24A',
-    image: '/src/assets/images/boss_dragonslayer_armour_bridge_1797961019830.jpg',
+    image: '/src/assets/images/boss_dragonslayer_armour_bridge_1797961019830.webp',
     crestType: 'ornstein',
     tempoInsight:
       'Marcha eléctrica implacable en 4/4 que acelera de 134 a 144 BPM al despertar las Mariposas Peregrinas. Su escudo golpea en el contratiempo 2.5 cuando intentas rodearlo.',
@@ -6508,7 +6532,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Técnico',
     accentHex: '#D8A252',
-    image: '/src/assets/images/boss_ancient_wyvern_archdragon_1797961767925.jpg',
+    image: '/src/assets/images/boss_ancient_wyvern_archdragon_1797961767925.webp',
     crestType: 'dragon',
     tempoInsight:
       'Metales majestuosos en 4/4 a 124 BPM que marcan la carrera ascendente por los andamios del templo. Sincroniza tu sprint entre llamaradas para ejecutar el golpe mortal desde la cornisa.',
@@ -6552,7 +6576,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#D1B36B',
-    image: '/src/assets/images/boss_nameless_king_1797595343715.jpg',
+    image: '/src/assets/images/boss_nameless_king_v2_1798042094907.webp',
     crestType: 'ornstein',
     tempoInsight:
       'El maestro de los ataques retrasados. Su tema en 4/4 baja a 110 BPM en Fase 2: sus estocadas de lanza-espada se suspenden durante el pulso 2 para impactar justo en el contratiempo 2.5 y 4.',
@@ -6614,7 +6638,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Exigente',
     accentHex: '#D4A857',
-    image: '/src/assets/images/boss_twin_princes_1797596040041.jpg',
+    image: '/src/assets/images/boss_twin_princes_1797596040041.webp',
     crestType: 'cinder',
     tempoInsight:
       'Un violín solista en 3/4 a 126 BPM que anuncia las teletransportaciones: cuando Lorian desaparece en el tiempo 1, reaparecerá atacando exactamente en el tiempo 3 del mismo compás.',
@@ -6654,7 +6678,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#8BB9D9',
-    image: '/src/assets/images/boss_gravetender_greatwolf_snow_1797961873120.jpg',
+    image: '/src/assets/images/boss_gravetender_greatwolf_snow_1797961873120.webp',
     crestType: 'wolf',
     tempoInsight:
       'Violín lírico en 3/4 a 118 BPM ante el gladiador que se convierte en una caza salvaje en 4/4 a 146 BPM cuando aparece el Gran Lobo. Remata al humano antes de que el lobo enlace sus embestidas.',
@@ -6724,7 +6748,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#A7B5C9',
-    image: '/src/assets/images/boss_sister_friede_1797595635332.jpg',
+    image: '/src/assets/images/boss_sister_friede_1797595635332.webp',
     crestType: 'friede',
     tempoInsight:
       'Su combate de tres actos oscila entre el silencio tenso en 3/4 (104 BPM) y el frenesí absoluto de la Llama Negra en 4/4 (148 BPM). Los pasos sobre la nieve y el roce de su guadaña marcan el pulso exacto de sus cortes invisibles.',
@@ -6792,7 +6816,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#D95638',
-    image: '/src/assets/images/boss_demon_prince_1797596313820.jpg',
+    image: '/src/assets/images/boss_demon_prince_v2_1798041867336.webp',
     crestType: 'cinder',
     tempoInsight:
       'Doble batalla en 4/4 (132 BPM → 146 BPM). Alternar entre el demonio en llamas y el herido sigue ciclos fijos de cuatro compases antes de despertar al Príncipe en Fase 2.',
@@ -6854,7 +6878,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Motoi Sakuraba',
     difficulty: 'Implacable',
     accentHex: '#5FA89D',
-    image: '/src/assets/images/boss_halflight_spear_church_1797962023495.jpg',
+    image: '/src/assets/images/boss_halflight_spear_church_1797962023495.webp',
     crestType: 'katana',
     tempoInsight:
       'Duelo solemne de iglesia en 3/4 a 114 BPM que acelera a 4/4 a 132 BPM con el segundo Guardián de Pintura. Rompe al sanador primero y castiga el desenfunde de la Hoja Desgastada en el pulso 1.',
@@ -6924,7 +6948,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#8E4FB8',
-    image: '/src/assets/images/boss_darkeater_midir_1797595507148.jpg',
+    image: '/src/assets/images/boss_darkeater_midir_1797595507148.webp',
     crestType: 'dragon',
     tempoInsight:
       'Compás binario épico en 4/4 a 138 BPM. Sus zarpazos alternos marcan los tiempos 1 y 3 mientras retrocedes frente a su cabeza para castigar en el pulso 4.',
@@ -6964,7 +6988,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#B8423B',
-    image: '/src/assets/images/boss_gael_slave_1797593862192.jpg',
+    image: '/src/assets/images/boss_gael_slave_1797593862192.webp',
     crestType: 'gael',
     tempoInsight:
       'La partitura de Gael refleja su transformación: en Fase 1 embiste como bestia feral en un 4/4 pesado a 126 BPM. Al levantarse en Fase 2 y 3, el coro cambia a un 3/4 vertiginoso (144 BPM) que sincroniza sus tajos de capa y ráfagas de ballesta.',
@@ -7035,7 +7059,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Exigente',
     accentHex: '#DF6238',
-    image: '/src/assets/images/boss_soul_cinder_1797595637017.jpg',
+    image: '/src/assets/images/boss_soul_cinder_1797595637017.webp',
     crestType: 'cinder',
     tempoInsight:
       'El homenaje definitivo al tempo en Dark Souls: en Fase 1 cambia de armas sobre una marcha heroica en 4/4 a 134 BPM. En Fase 2, el tema cita directamente las tres notas del piano de Gwyn a 96 BPM, anunciando que vuelve el estilo de combate del primer Señor.',
@@ -7104,7 +7128,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Rítmico',
     accentHex: '#C85B45',
-    image: '/src/assets/images/boss_gyoubu_oniwa_ashina_1797961019393.jpg',
+    image: '/src/assets/images/boss_gyoubu_oniwa_ashina_1797961019393.webp',
     crestType: 'katana',
     tempoInsight:
       'Galope marcial en 4/4 a 136 BPM. Sus tres barridos de lanza a caballo siguen exactamente los tiempos 1, 2 y 4, dejándote usar el garfio en el primer compás tras cada giro.',
@@ -7149,7 +7173,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Técnico',
     accentHex: '#C28A52',
-    image: '/src/assets/images/boss_lady_butterfly_1797596404857.jpg',
+    image: '/src/assets/images/boss_lady_butterfly_1797596404857.webp',
     crestType: 'katana',
     tempoInsight:
       'Percusión japonesa y flauta shinobi en 4/4 a 130 BPM. Sus patadas giratorias y lanzamientos de kunai responden al ritmo exacto de «ataque-ataque-desvío».',
@@ -7189,7 +7213,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Exigente',
     accentHex: '#C79248',
-    image: '/src/assets/images/boss_genichiro_ashina_1797595508528.jpg',
+    image: '/src/assets/images/boss_genichiro_ashina_1797595508528.webp',
     crestType: 'katana',
     tempoInsight:
       'Su combo «Pasaje Flotante» es la lección rítmica por excelencia de Sekiro a 134 BPM en 4/4: dos golpes, una breve pausa en el pulso 2, cuatro golpes rápidos y un remate final.',
@@ -7230,7 +7254,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Noriyuki Asakura',
     difficulty: 'Rítmico',
     accentHex: '#D89E4A',
-    image: '/src/assets/images/boss_folding_monkeys_hall_1797961668012.jpg',
+    image: '/src/assets/images/boss_folding_monkeys_hall_1797961668012.webp',
     crestType: 'katana',
     tempoInsight:
       'Pieza ceremonial pausada en 4/4 a 110 BPM. Cada mono obedece a un sentido distinto: silencia el templo con la campana, abre los postigos al viento o apaga la luz con sigilo.',
@@ -7275,7 +7299,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Exigente',
     accentHex: '#B59B78',
-    image: '/src/assets/images/boss_guardian_ape_1797596405374.jpg',
+    image: '/src/assets/images/boss_guardian_ape_1797596405374.webp',
     crestType: 'wolf',
     tempoInsight:
       'Contraste radical entre sus dos fases: en Fase 1 ataca en un 4/4 salvaje (126 BPM); en Fase 2 su cuerpo decapitado se mueve como una marioneta retorcida en un vals de 3/4 a 110 BPM.',
@@ -7337,7 +7361,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Exigente',
     accentHex: '#C94444',
-    image: '/src/assets/images/boss_headless_ape_cave_1797962141218.jpg',
+    image: '/src/assets/images/boss_headless_ape_cave_1797962141218.webp',
     crestType: 'katana',
     tempoInsight:
       'Danza espasmódica en 6/8 a 130 BPM que se duplica en presión al llamar a su compañera en fase 2 a 140 BPM. Desviar el tajo vertical descendente deja su cuello expuesto a la Lanza Cargada.',
@@ -7408,6 +7432,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#7A8C99',
     crestType: 'katana',
+    image: '/src/assets/images/boss_great_shinobi_owl_v2_1798037894837.webp',
     tempoInsight:
       'Esgrima tramposa y metódica en 4/4 a 128 BPM que sube a 140 BPM con nubes de veneno y bombas anticura. A diferencia del recuerdo de Hirata, aquí castiga la distancia con shuriken dobles y salto vertical en tiempo 3.',
     phases: [
@@ -7476,7 +7501,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Rítmico',
     accentHex: '#C7585B',
-    image: '/src/assets/images/boss_emma_gentle_blade_dojo_1797961288405.jpg',
+    image: '/src/assets/images/boss_emma_gentle_blade_dojo_1797961288405.webp',
     crestType: 'katana',
     tempoInsight:
       'Duelo melancólico de acero en 3/4 a 118 BPM. Su Cruz de Ashina tiene dos destellos rápidos tras un compás de espera, mientras que su agarre exige saltar hacia atrás en el tiempo 3.',
@@ -7521,7 +7546,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#E05B35',
-    image: '/src/assets/images/boss_isshin_shura_flames_1797962024025.jpg',
+    image: '/src/assets/images/boss_isshin_shura_flames_1797962024025.webp',
     crestType: 'katana',
     tempoInsight:
       'Duelo magistral en 4/4 que acelera de 132 a 144 BPM cuando incendia el tejado. En fase 1 esquiva tus golpes caminando de lado; en fase 2 interrumpe su Uno-Mente buscando tablas sin ascuas.',
@@ -7591,7 +7616,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Rítmico',
     accentHex: '#C75852',
-    image: '/src/assets/images/boss_corrupted_monk_1797596130494.jpg',
+    image: '/src/assets/images/boss_corrupted_monk_1797596130494.webp',
     crestType: 'friede',
     tempoInsight:
       'Un vals hipnótico en 3/4 a 114 BPM. Sus 5 giros consecutivos de naginata siguen exactamente los pulsos del vals hasta rematar con un barrido bajo en el cierre.',
@@ -7631,7 +7656,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Rítmico',
     accentHex: '#7BC4B2',
-    image: '/src/assets/images/boss_divine_dragon_1797596406038.jpg',
+    image: '/src/assets/images/boss_divine_dragon_1797596406038.webp',
     crestType: 'dragon',
     tempoInsight:
       'Una pieza sinfónica ceremonial en 3/4 a 104 BPM. Las ondas de viento de la Espada de Siete Ramas barrieron el cielo marcando los tres tiempos del compás.',
@@ -7671,7 +7696,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#B87654',
-    image: '/src/assets/images/boss_owl_father_1797596129974.jpg',
+    image: '/src/assets/images/boss_owl_father_1797596129974.webp',
     crestType: 'katana',
     tempoInsight:
       'En 4/4 a 120 BPM, el Búho finge ataques pesados para cortar la animación si esquivas antes de tiempo; el shuriken en el tiempo 1 anuncia siempre el tajo perseguidor en el tiempo 2.',
@@ -7711,7 +7736,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#DF5533',
-    image: '/src/assets/images/boss_demon_hatred_1797596405887.jpg',
+    image: '/src/assets/images/boss_demon_hatred_1797596405887.webp',
     crestType: 'cinder',
     tempoInsight:
       'Uno de los pocos jefes de Sekiro con ritmo puramente Souls en 4/4 a 140 BPM: aquí el desvío cede paso a esquivar hacia su pierna izquierda y saltar el barrido peligroso.',
@@ -7751,7 +7776,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#D9C49E',
-    image: '/src/assets/images/boss_sword_saint_1797595344363.jpg',
+    image: '/src/assets/images/boss_sword_saint_1797595344363.webp',
     crestType: 'katana',
     tempoInsight:
       'Sekiro convierte el combate en un juego de ritmo puro. Isshin sigue un 4/4 marcial (128 BPM → 144 BPM): sus combos de lanza + katana + pistola siguen subdivisiones exactas que se responden haciendo «clang-clang-clang» al compás.',
@@ -7814,7 +7839,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Implacable',
     accentHex: '#E0BA5C',
-    image: '/src/assets/images/boss_margit_omen_stormveil_1797961767819.jpg',
+    image: '/src/assets/images/boss_margit_omen_stormveil_1797961767819.webp',
     crestType: 'gwyn',
     tempoInsight:
       'El maestro de los retrasos rítmicos: 3/4 a 112 BPM en fase 1 pasando a 4/4 a 126 BPM con el martillo dorado. Mantiene su bastón en alto durante dos pulsos enteros para castigar esquivas nerviosas.',
@@ -7884,7 +7909,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Exigente',
     accentHex: '#D8A648',
-    image: '/src/assets/images/boss_godrick_grafted_stormveil_1797961021595.jpg',
+    image: '/src/assets/images/boss_godrick_grafted_stormveil_1797961021595.webp',
     crestType: 'crown',
     tempoInsight:
       'Vals grotesco en 3/4 a 116 BPM que muda a un 6/8 frenético a 132 BPM cuando se injerta la cabeza del dragón. Su combo de cinco tajos engaña el oído retrasando el último golpe medio pulso.',
@@ -7954,7 +7979,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Rítmico',
     accentHex: '#6EA8E5',
-    image: '/src/assets/images/boss_rennala_full_moon_water_1797961194820.jpg',
+    image: '/src/assets/images/boss_rennala_full_moon_water_1797961194820.webp',
     crestType: 'crown',
     tempoInsight:
       'Coro celestial en 3/4 que pasa de 96 BPM en la biblioteca dorada a 108 BPM sobre el espejo lunar infinito. Sus invocaciones y proyectiles de piedra refulgente responden a frases ternarias limpias.',
@@ -8026,6 +8051,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Rítmico',
     accentHex: '#7BC4B6',
     crestType: 'wolf',
+    image: '/src/assets/images/boss_regal_ancestor_spirit_1798037652074.webp',
     tempoInsight:
       'Vals etéreo de cuerdas y arpa en 3/4 a 100 BPM que fluye a 112 BPM cuando absorbe vida de los espíritus animales. Sus tres saltos aéreos en el cielo nocturno siguen un compás regular de vals muy legible.',
     phases: [
@@ -8095,6 +8121,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#8E99A2',
     crestType: 'dragon',
+    image: '/src/assets/images/boss_valiant_gargoyles_v2_1798037895982.webp',
     tempoInsight:
       'Combate doble en 4/4 a 134 BPM donde la segunda gárgola de hojas gemelas entra al 50% de vida. Alternan niebla venenosa silenciosa con cargas aéreas cruzadas que exigen vigilar ambos flancos.',
     phases: [
@@ -8163,7 +8190,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Exigente',
     accentHex: '#C87846',
-    image: '/src/assets/images/boss_starscourge_radahn_1797595345870.jpg',
+    image: '/src/assets/images/boss_starscourge_radahn_1797595345870.webp',
     crestType: 'radagon',
     tempoInsight:
       'Coros épicos de festival en 4/4 a 128 BPM. Sus flechas de gravedad iniciales y sus cargas dobles de espadas siguen un pulso regular de cuatro tiempos.',
@@ -8204,6 +8231,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#C94444',
     crestType: 'blood',
+    image: '/src/assets/images/boss_elemer_of_the_briar_1798037653698.webp',
     tempoInsight:
       'Presión telequinética asfixiante en 4/4 a 128 BPM que castiga cada intento de curación a distancia. Su espada roja de Marais vuela en compases de cuatro golpes, pero pegarse a su hombro izquierdo fuerza su bucle de golpe de escudo.',
     phases: [
@@ -8246,7 +8274,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Exigente',
     accentHex: '#E04634',
-    image: '/src/assets/images/boss_rykard_serpent_volcano_1797961386838.jpg',
+    image: '/src/assets/images/boss_rykard_serpent_volcano_1797961386838.webp',
     crestType: 'dragon',
     tempoInsight:
       'Orquesta volcánica en 4/4 que pasa de 112 BPM frente a la Serpiente Devoradora a 124 BPM cuando Rykard despierta la Hoja Blasfema. Cada estocada del Cazador de Serpientes rompe su postura al pulso 1.',
@@ -8316,7 +8344,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Yuka Kitamura',
     difficulty: 'Implacable',
     accentHex: '#9385E8',
-    image: '/src/assets/images/boss_astel_naturalborn_void_1797961569555.jpg',
+    image: '/src/assets/images/boss_astel_naturalborn_void_1797961569555.webp',
     crestType: 'ludwig',
     tempoInsight:
       'Vals cósmico inquietante en 3/4 que sube de 108 a 120 BPM cuando invoca lluvia de meteoritos del vacío. Su láser de apertura dispara justo al terminar el primer compás tras cruzar la niebla.',
@@ -8387,6 +8415,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Exigente',
     accentHex: '#C9893B',
     crestType: 'dragon',
+    image: '/src/assets/images/boss_lichdragon_fortissax_1798037654394.webp',
     tempoInsight:
       'Sinfonía trágica de órgano y metales en 3/4 a 116 BPM que estalla en 4/4 épico a 136 BPM con las gujas de rayo mortuorio. Ataca sus patas traseras al ritmo mientras evitas el rayo rojo cronometrado bajo tu sombra.',
     phases: [
@@ -8455,7 +8484,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Exigente',
     accentHex: '#C79B52',
-    image: '/src/assets/images/boss_morgott_omen_1797596408306.jpg',
+    image: '/src/assets/images/boss_morgott_omen_1797596408306.webp',
     crestType: 'crown',
     tempoInsight:
       'Un duelo rápido y ornamental en 4/4 a 132 BPM. Morgott intercala dagas mágicas entre los pulsos fuertes y suspende el martillo dorado medio compás para cazar esquivas nerviosas.',
@@ -8495,7 +8524,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tai Tomisawa',
     difficulty: 'Exigente',
     accentHex: '#E86135',
-    image: '/src/assets/images/boss_fire_giant_mountaintops_1797961479181.jpg',
+    image: '/src/assets/images/boss_fire_giant_mountaintops_1797961479181.webp',
     crestType: 'cinder',
     tempoInsight:
       'Metales épicos en 3/4 a 108 BPM contra su tobillo izquierdo y 4/4 a 120 BPM al abrirse el Ojo del Dios Caído. Monta en Torrentera para cruzar cada avalancha de nieve o piromancia.',
@@ -8566,6 +8595,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#73B2D9',
     crestType: 'ornstein',
+    image: '/src/assets/images/boss_commander_niall_v2_1798037895015.webp',
     tempoInsight:
       'Marcha marcial helada en 4/4 a 126 BPM con dos caballeros espectrales que pasa a 138 BPM cuando Niall entra en furia eléctrica. Neutralizar rápido al caballero de dos espadas limpia la pista rítmica del duelo.',
     phases: [
@@ -8634,7 +8664,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Exigente',
     accentHex: '#B83B3B',
-    image: '/src/assets/images/boss_mohg_blood_1797596130867.jpg',
+    image: '/src/assets/images/boss_mohg_blood_1797596130867.webp',
     crestType: 'blood',
     tempoInsight:
       'Un vals siniestro en 3/4 a 116 BPM que acompaña su ritual latino: "Tres, Duo, Unus, Nihil". Sus barridos de tridente siempre retrasan el impacto hasta el tiempo 3.',
@@ -8676,6 +8706,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Exigente',
     accentHex: '#639CE0',
     crestType: 'artorias',
+    image: '/src/assets/images/boss_loretta_haligtree_v2_1798037895322.webp',
     tempoInsight:
       'Justa noble en 3/4 a 118 BPM que acelera a 132 BPM con el arco mágico cuádruple de Loretta. Cada paso de su corcel marca el compás exacto entre barridos de hoz y ráfagas de falange mágica.',
     phases: [
@@ -8744,7 +8775,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Implacable',
     accentHex: '#C75852',
-    image: '/src/assets/images/boss_malenia_miquella_1797593864229.jpg',
+    image: '/src/assets/images/boss_malenia_miquella_1797593864229.webp',
     crestType: 'malenia',
     tempoInsight:
       'Su tema alterna un violonchelo austero en 4/4 (116 BPM) con una explosión en 6/8 (136 BPM) como Diosa de la Podredumbre. Su célebre Danza de la Ave Acuática subdivide cada compás en tres ráfagas sincopadas que exigen contar las corcheas.',
@@ -8816,6 +8847,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#D9C398',
     crestType: 'friede',
+    image: '/src/assets/images/boss_godskin_duo_v2_1798038001631.webp',
     tempoInsight:
       'Coro litúrgico vertiginoso en 6/8 a 132 BPM que acelera a 148 BPM cuando ambos invocan la llama negra. Separar al Apóstol ágil del Noble rodante tras los pilares rotos marca el compás de supervivencia.',
     phases: [
@@ -8884,7 +8916,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tai Tomisawa',
     difficulty: 'Implacable',
     accentHex: '#D8A24A',
-    image: '/src/assets/images/boss_placidusax_dragon_1797596406915.jpg',
+    image: '/src/assets/images/boss_dragonlord_placidusax_v2_1798042095519.webp',
     crestType: 'dragon',
     tempoInsight:
       'Cuando clava su lanza roja de rayo, el coro enmudece un segundo antes de la explosión nuclear en el tiempo 1 del siguiente compás a 124 BPM (4/4).',
@@ -8924,7 +8956,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Implacable',
     accentHex: '#C45343',
-    image: '/src/assets/images/boss_maliketh_blade_1797595510445.jpg',
+    image: '/src/assets/images/boss_maliketh_blade_1797595510445.webp',
     crestType: 'wolf',
     tempoInsight:
       'Combate acrobático en 4/4 a 142 BPM. Cuando salta a las columnas, lanza tres proyectiles de Muerte Destinada al compás de 1-2-3 antes de caer en picado en el pulso 4.',
@@ -8965,6 +8997,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Técnico',
     accentHex: '#A79678',
     crestType: 'crown',
+    image: '/src/assets/images/boss_sir_gideon_ofnir_1798037732677.webp',
     tempoInsight:
       'Tormenta arcana frenética en 4/4 a 132 BPM con hechizos aprendidos de cada Semidiós caído. El duelo premia cortar su ritmo desde el segundo 1: dejarlo respirar convierte la sala en un bombardeo continuo.',
     phases: [
@@ -9007,7 +9040,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tai Tomisawa',
     difficulty: 'Exigente',
     accentHex: '#D9A74A',
-    image: '/src/assets/images/boss_godfrey_hoarah_1797596131004.jpg',
+    image: '/src/assets/images/boss_godfrey_hoarah_1797596131004.webp',
     crestType: 'radagon',
     tempoInsight:
       'Su Fase 1 es una marcha majestuosa en 4/4 a 118 BPM donde cada pisotón sísmico cae en el tiempo 1 y permite saltar para contraatacar. En Fase 2 (Hoarah Loux) acelera a 140 BPM con agarres retardados.',
@@ -9069,7 +9102,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Exigente',
     accentHex: '#E0B453',
-    image: '/src/assets/images/boss_radagon_order_1797595639304.jpg',
+    image: '/src/assets/images/boss_radagon_order_1797595639304.webp',
     crestType: 'radagon',
     tempoInsight:
       'El tema principal del juego regresa con golpes reales de yunque en 4/4 a 128 BPM. Los tres martillazos sagrados finales de Radagon resuenan exactamente sobre la progresión rítmica del coro y el martilleo metálico.',
@@ -9115,6 +9148,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#F3D27A',
     crestType: 'radagon',
+    image: '/src/assets/images/boss_elden_beast_v2_1798038003538.webp',
     tempoInsight:
       'Elegía celestial en 3/4 a 96 BPM dentro del mar de árboles áureos que asciende a 114 BPM al invocar el Anillo de Elden. Tras el parche que habilita a Torrentera, la carrera cósmica mantiene el pulso perfecto para saltar los aros dorados.',
     phases: [
@@ -9183,7 +9217,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Implacable',
     accentHex: '#E0C06E',
-    image: '/src/assets/images/boss_dancing_lion_belurat_1797962025409.jpg',
+    image: '/src/assets/images/boss_dancing_lion_belurat_1797962025409.webp',
     crestType: 'wolf',
     tempoInsight:
       'Danza acrobática teatral en 3/4 a 122 BPM que cambia de compás a 6/8 a 138 BPM mientras rota entre rayo, escarcha y vendaval. Cada cambio de elemento cae en el pulso 1 tras un salto en espiral.',
@@ -9253,7 +9287,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tai Tomisawa',
     difficulty: 'Implacable',
     accentHex: '#739CD9',
-    image: '/src/assets/images/boss_rellana_knight_1797596553386.jpg',
+    image: '/src/assets/images/boss_rellana_knight_1797596553386.webp',
     crestType: 'clocktower',
     tempoInsight:
       'Danza de dos espadas en 3/4 a 128 BPM. Su hechizo de Lunas Gemelas golpea el suelo exactamente al ritmo de tres impactos seguidos: salta en 1, salta en 2 y salta en 3.',
@@ -9293,7 +9327,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tai Tomisawa',
     difficulty: 'Implacable',
     accentHex: '#8E79D9',
-    image: '/src/assets/images/boss_putrescent_knight_fissure_1797962141357.jpg',
+    image: '/src/assets/images/boss_putrescent_knight_v2_1798042423351.webp',
     crestType: 'artorias',
     tempoInsight:
       'Galope espectral en 6/8 a 124 BPM que acelera a 138 BPM cuando el jinete se separa de su corcel. Sus combos alternan tajos del jinete y embestidas independientes del caballo.',
@@ -9364,6 +9398,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Implacable',
     accentHex: '#8C9BB8',
     crestType: 'artorias',
+    image: '/src/assets/images/boss_commander_gaius_v2_1798038004436.webp',
     tempoInsight:
       'Galope feroz de caballería en 4/4 a 134 BPM que escala a 146 BPM con explosiones gravitatorias. Su carga inicial cruza la puerta al instante y exige esquivar en diagonal en el tiempo exacto 1.',
     phases: [
@@ -9432,7 +9467,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Exigente',
     accentHex: '#D4A843',
-    image: '/src/assets/images/boss_scadutree_avatar_sunflower_1797962139889.jpg',
+    image: '/src/assets/images/boss_scadutree_avatar_sunflower_1797962139889.webp',
     crestType: 'malenia',
     tempoInsight:
       'Tres actos trágicos con marchas fúnebres de 3/4 a 102 BPM que mutan a 4/4 a 126 BPM al renacer de la tierra. Su corola de girasol es el punto crítico tras cada embestida.',
@@ -9502,7 +9537,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tsukasa Saitoh',
     difficulty: 'Implacable',
     accentHex: '#D95A38',
-    image: '/src/assets/images/boss_messmer_impaler_1797595510324.jpg',
+    image: '/src/assets/images/boss_messmer_impaler_1797595510324.webp',
     crestType: 'cinder',
     tempoInsight:
       'En Fase 1 sigue un 4/4 tenso a 132 BPM con lanzazos múltiples y explosiones ígneas; al liberar la Serpiente Abisal en Fase 2 cambia a un 6/8 vertiginoso a 146 BPM.',
@@ -9564,7 +9599,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Exigente',
     accentHex: '#E09B3D',
-    image: '/src/assets/images/boss_midra_frenzied_1797596557336.jpg',
+    image: '/src/assets/images/boss_midra_frenzied_1797596557336.webp',
     crestType: 'friede',
     tempoInsight:
       'Un vals macabro y elegante en 3/4 a 118 BPM. Pese a la locura dorada, Midra flota y ejecuta giros de espadón con una cadencia limpia de tres tiempos.',
@@ -9605,6 +9640,7 @@ export const BOSSES: BossEntry[] = [
     difficulty: 'Exigente',
     accentHex: '#9D7CE8',
     crestType: 'clocktower',
+    image: '/src/assets/images/boss_metyr_mother_of_fingers_1798037737401.webp',
     tempoInsight:
       'Ecos cósmicos irregulares en 3/4 a 98 BPM que abren un agujero negro en 6/8 a 120 BPM en su segunda fase. Los golpes laterales de sus múltiples dedos llegan con un retardo de medio pulso tras el destello púrpura.',
     phases: [
@@ -9673,7 +9709,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Tai Tomisawa',
     difficulty: 'Implacable',
     accentHex: '#D95338',
-    image: '/src/assets/images/boss_bayle_dread_1797596553243.jpg',
+    image: '/src/assets/images/boss_bayle_dread_1797596553243.webp',
     crestType: 'dragon',
     tempoInsight:
       'Metales feroces y percusión volcánica en 4/4 a 144 BPM. Su ataque aéreo de rayos y llama en espiral sigue cuatro explosiones consecutivas sobre la cumbre.',
@@ -9713,7 +9749,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Implacable',
     accentHex: '#D94B72',
-    image: '/src/assets/images/boss_romina_saint_bud_rauh_1797961874556.jpg',
+    image: '/src/assets/images/boss_romina_saint_of_the_bud_v2_1798042423530.webp',
     crestType: 'malenia',
     tempoInsight:
       'Vals hipnótico y elegante en 3/4 a 116 BPM que gira en un 6/8 vertiginoso a 134 BPM con las mariposas de putrefacción roja. Sus tajos amplios dejan huecos limpios si esquivas hacia su vientre humano.',
@@ -9783,7 +9819,7 @@ export const BOSSES: BossEntry[] = [
     composer: 'Shoi Miyazawa',
     difficulty: 'Implacable',
     accentHex: '#E5BF68',
-    image: '/src/assets/images/boss_consort_radahn_1797595774268.jpg',
+    image: '/src/assets/images/boss_promised_consort_radahn_v2_1798042421625.webp',
     crestType: 'radagon',
     tempoInsight:
       'La cima rítmica de Elden Ring: en Fase 1 avanza en 4/4 a 136 BPM con combos en cruz; en Fase 2 la presencia de Miquella transforma el combate en un 6/8 apocalíptico a 148 BPM lleno de clones luminosos.',

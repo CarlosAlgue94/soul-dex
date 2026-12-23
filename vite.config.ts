@@ -55,7 +55,7 @@ export default defineConfig(({command}) => {
               options: {
                 cacheName: 'boss-portraits-cache',
                 expiration: {
-                  maxEntries: 100,
+                  maxEntries: 200,
                   maxAgeSeconds: 60 * 60 * 24 * 90,
                 },
                 cacheableResponse: {

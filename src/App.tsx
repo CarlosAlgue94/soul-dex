@@ -30,6 +30,7 @@ import { BpmComparator } from './components/BpmComparator';
 import { CodexGridView } from './components/CodexGridView';
 import { CoversCommunityView } from './components/CoversCommunityView';
 import { CoverUploadModal } from './components/CoverUploadModal';
+import { FloatingMiniPlayer } from './components/FloatingMiniPlayer';
 import { RhythmGuideView } from './components/RhythmGuideView';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
@@ -90,6 +91,7 @@ export default function App() {
   const [activePhaseIndex, setActivePhaseIndex] = useState<number>(0);
 
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasSessionPlayback, setHasSessionPlayback] = useState(false);
   const [metronomeEnabled, setMetronomeEnabled] = useState(true);
   const [metronomeOnly, setMetronomeOnly] = useState(false);
   const [speedMultiplier, setSpeedMultiplier] = useState(1);
@@ -195,7 +197,11 @@ export default function App() {
 
   useEffect(() => {
     return bossSynth.subscribe(() => {
-      setIsPlaying(bossSynth.getIsPlaying());
+      const playing = bossSynth.getIsPlaying();
+      setIsPlaying(playing);
+      if (playing) {
+        setHasSessionPlayback(true);
+      }
       setMetronomeEnabled(bossSynth.getMetronome());
       setMetronomeOnly(bossSynth.getMetronomeOnly());
       setSpeedMultiplier(bossSynth.getSpeedMultiplier());
@@ -281,6 +287,15 @@ export default function App() {
   const handleTogglePlay = useCallback(() => {
     bossSynth.toggle(activePhase);
   }, [activePhase]);
+
+  const handleDismissMiniPlayer = useCallback(() => {
+    bossSynth.stop();
+    setHasSessionPlayback(false);
+  }, []);
+
+  const handleOpenActiveBoss = useCallback(() => {
+    navigateTo({ view: 'boss', bossId: selectedBoss.id });
+  }, [navigateTo, selectedBoss.id]);
 
   const handleToggleMetronome = useCallback(() => {
     bossSynth.setMetronome(!metronomeEnabled);
@@ -372,8 +387,14 @@ export default function App() {
     [openBossPage]
   );
 
+  const showMiniPlayer = hasSessionPlayback && view !== 'boss';
+
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-[#0B0A09] text-[#EDE7DC] pb-20 md:pb-8">
+    <div
+      className={`min-h-screen w-full overflow-x-clip bg-[#0B0A09] text-[#EDE7DC] ${
+        showMiniPlayer ? 'pb-36 md:pb-24' : 'pb-20 md:pb-8'
+      }`}
+    >
       {/* Strict 3-zone Top Bar Contract */}
       <header className="sticky top-0 z-30 border-b border-[#221D19] bg-[#0B0A09]/92 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-8 sm:px-6">
@@ -381,9 +402,15 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigateTo({ view: 'codex' })}
-            className="font-display text-lg font-bold tracking-wide text-[#EDE7DC] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C89B54]"
+            title="Volver al Códice"
+            aria-label="SoulDex — Volver al inicio del Códice"
+            className="group relative inline-flex cursor-pointer items-center py-1 font-display text-lg font-bold tracking-wide text-[#EDE7DC] transition-colors duration-200 hover:text-[#C89B54] hover:[text-shadow:0_0_14px_rgba(200,155,84,0.3)] active:scale-95 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C89B54]"
           >
             SoulDex
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] origin-center scale-x-0 bg-[#C89B54] transition-transform duration-200 ease-out group-hover:scale-x-100"
+            />
           </button>
 
           {/* Zone 2: 4 concise single-line text navigation links */}
@@ -456,7 +483,7 @@ export default function App() {
         )}
 
         {view === 'boss' && (
-          <div className="mx-auto w-full max-w-5xl space-y-6">
+          <div className="mx-auto w-full max-w-6xl space-y-6">
             {/* Dedicated Boss Page Navigation Header */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#241F1B] pb-4">
               <button
@@ -634,7 +661,19 @@ export default function App() {
         onPublished={handleCoverPublished}
       />
 
-      <OfflineIndicator />
+      {showMiniPlayer && (
+        <FloatingMiniPlayer
+          boss={selectedBoss}
+          phase={activePhase}
+          isPlaying={isPlaying}
+          metronomeOnly={metronomeOnly}
+          onTogglePlay={handleTogglePlay}
+          onOpenBoss={handleOpenActiveBoss}
+          onDismiss={handleDismissMiniPlayer}
+        />
+      )}
+
+      <OfflineIndicator hasMiniPlayer={showMiniPlayer} />
     </div>
   );
 }

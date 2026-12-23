@@ -89,8 +89,9 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
                 }
                 alt={`Ilustración de ${boss.name}`}
                 referrerPolicy="no-referrer"
+                decoding="async"
                 onError={() => setImgFailed(true)}
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full object-cover object-[center_20%]"
               />
             ) : (
               <BossCrest
@@ -172,36 +173,40 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
             </div>
 
             {/* Audio Deck */}
-            <div className="space-y-3 border-t border-[#25201B] pt-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={onTogglePlay}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#EDE7DC] px-4 py-2.5 text-sm font-semibold text-[#0B0A09] transition-colors hover:bg-white active:scale-[0.98] whitespace-nowrap shrink-0 sm:px-5"
-                  >
-                    {isPlaying ? (
-                      <>
-                        <Pause className="h-4 w-4" aria-hidden="true" />
-                        {metronomeOnly ? 'Pausar metrónomo' : 'Pausar tema'}
-                      </>
-                    ) : (
-                      <>
-                        <Play className="h-4 w-4" aria-hidden="true" />
-                        {metronomeOnly ? 'Iniciar metrónomo' : 'Reproducir tema'}
-                      </>
-                    )}
-                  </button>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-xs font-medium text-[#EDE7DC] truncate">
-                      <Music className="h-3.5 w-3.5 shrink-0 text-[#C89B54]" aria-hidden="true" />
-                      <span className="truncate">{boss.trackTitle}</span>
-                    </div>
-                    <p className="font-mono text-xs tabular-nums text-[#9D9488]">
-                      {phase.bpm} BPM · Compás {phase.timeSignature}
-                    </p>
-                  </div>
+            <div className="space-y-3.5 border-t border-[#25201B] pt-4">
+              {/* Row 1: Full track title & tempo (never truncated) */}
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <div className="flex min-w-0 items-start gap-2 text-sm font-medium text-[#EDE7DC]">
+                  <Music
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#C89B54]"
+                    aria-hidden="true"
+                  />
+                  <span className="break-words leading-snug">{boss.trackTitle}</span>
                 </div>
+                <p className="pl-6 font-mono text-xs tabular-nums text-[#9D9488] whitespace-nowrap shrink-0 sm:pl-0">
+                  {phase.bpm} BPM · Compás {phase.timeSignature}
+                </p>
+              </div>
+
+              {/* Row 2: Play & Metronome controls */}
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                <button
+                  type="button"
+                  onClick={onTogglePlay}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#EDE7DC] px-5 py-2.5 text-sm font-semibold text-[#0B0A09] transition-colors hover:bg-white active:scale-[0.98] whitespace-nowrap shrink-0 sm:w-auto"
+                >
+                  {isPlaying ? (
+                    <>
+                      <Pause className="h-4 w-4" aria-hidden="true" />
+                      {metronomeOnly ? 'Pausar metrónomo' : 'Pausar tema'}
+                    </>
+                  ) : (
+                    <>
+                      <Play className="h-4 w-4" aria-hidden="true" />
+                      {metronomeOnly ? 'Iniciar metrónomo' : 'Reproducir tema'}
+                    </>
+                  )}
+                </button>
 
                 {/* Metronome & Solo Metronome Controls */}
                 <div className="flex flex-wrap items-center gap-2">
@@ -209,7 +214,7 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
                     type="button"
                     onClick={onToggleMetronome}
                     disabled={metronomeOnly}
-                    className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 sm:flex-none ${
                       metronomeEnabled || metronomeOnly
                         ? 'border-[#C89B54]/60 bg-[#C89B54]/10 text-[#F2C97D]'
                         : 'border-[#2B2520] bg-[#191613] text-[#9D9488] hover:text-[#EDE7DC]'
@@ -222,7 +227,7 @@ export const BossDetailStage: React.FC<BossDetailStageProps> = ({
                   <button
                     type="button"
                     onClick={onToggleMetronomeOnly}
-                    className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 sm:flex-none ${
                       metronomeOnly
                         ? 'border-[#D95338] bg-[#D95338]/15 text-[#F2B89B]'
                         : 'border-[#2B2520] bg-[#191613] text-[#9D9488] hover:text-[#EDE7DC]'

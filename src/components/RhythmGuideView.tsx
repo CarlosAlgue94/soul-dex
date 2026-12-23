@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Play, Square } from 'lucide-react';
 import { BOSSES, BossEntry, BossPhase, SOULS_GAMES } from '../data/bosses';
+import { SoulSelect, SoulSelectOption } from './SoulSelect';
 
 interface RhythmGuideViewProps {
   activeBossId: string;
@@ -181,11 +182,35 @@ export const RhythmGuideView: React.FC<RhythmGuideViewProps> = ({
     [analytics.meterShifters, selectedShifterId]
   );
 
+  const selectOptionsByMeter = useMemo<Record<MeterType, SoulSelectOption<string>[]>>(() => {
+    const mapOptions = (items: PhaseOption[]) =>
+      items.map((opt) => ({
+        value: opt.key,
+        label: `#${opt.boss.dexNumber} ${opt.boss.name} · ${opt.phase.bpm} BPM${
+          opt.boss.phases.length > 1 ? ` (F${opt.phase.phaseNumber})` : ''
+        }`,
+      }));
+    return {
+      '4/4': mapOptions(analytics.byMeter['4/4']),
+      '3/4': mapOptions(analytics.byMeter['3/4']),
+      '6/8': mapOptions(analytics.byMeter['6/8']),
+    };
+  }, [analytics.byMeter]);
+
+  const shifterOptions = useMemo<SoulSelectOption<string>[]>(
+    () =>
+      analytics.meterShifters.map((b) => ({
+        value: b.id,
+        label: `#${b.dexNumber} ${b.name} (${b.phases[0].timeSignature} → ${b.phases[1].timeSignature}) · ${b.game}`,
+      })),
+    [analytics.meterShifters]
+  );
+
   const isPhaseCurrentlyPlaying = (bossId: string, phaseIndex: number) =>
     isPlaying && activeBossId === bossId && activePhaseIndex === phaseIndex;
 
   return (
-    <section className="mx-auto max-w-6xl space-y-8">
+    <section className="mx-auto max-w-7xl space-y-8">
       {/* Header + Real Codex Summary */}
       <div className="space-y-5 border-b border-[#25201C] pb-6">
         <div>
@@ -320,26 +345,22 @@ export const RhythmGuideView: React.FC<RhythmGuideViewProps> = ({
                     Probar {meter} con un jefe del códice
                   </label>
 
-                  <select
+                  <SoulSelect
                     id={`meter-select-${meter}`}
+                    ariaLabel={`Probar ${meter} con un jefe del códice`}
+                    menuAriaLabel={`Jefes en compás ${meter}`}
                     value={selectedOpt.key}
-                    onChange={(e) =>
+                    onChange={(nextKey) =>
                       setSelectedByMeter((prev) => ({
                         ...prev,
-                        [meter]: e.target.value,
+                        [meter]: nextKey,
                       }))
                     }
-                    className="min-h-[40px] w-full rounded-lg border border-[#2C2620] bg-[#0F0D0B] px-3 py-2 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
-                  >
-                    {options.map((opt) => (
-                      <option key={opt.key} value={opt.key}>
-                        #{opt.boss.dexNumber} {opt.boss.name} · {opt.phase.bpm} BPM
-                        {opt.boss.phases.length > 1
-                          ? ` (F${opt.phase.phaseNumber})`
-                          : ''}
-                      </option>
-                    ))}
-                  </select>
+                    options={selectOptionsByMeter[meter]}
+                    className="w-full"
+                    buttonClassName="min-h-[40px]"
+                    surfaceClassName="bg-[#0F0D0B] hover:bg-[#191512]"
+                  />
 
                   <div className="flex items-center gap-2">
                     <button
@@ -412,19 +433,17 @@ export const RhythmGuideView: React.FC<RhythmGuideViewProps> = ({
               >
                 Elegir jefe con cambio de compás
               </label>
-              <select
+              <SoulSelect
                 id="shifter-select"
+                ariaLabel="Elegir jefe con cambio de compás"
+                menuAriaLabel="Jefes con cambio de compás en Fase 2"
                 value={activeShifter.id}
-                onChange={(e) => setSelectedShifterId(e.target.value)}
-                className="min-h-[40px] w-full rounded-lg border border-[#2C2620] bg-[#0F0D0B] px-3 py-2 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none"
-              >
-                {analytics.meterShifters.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    #{b.dexNumber} {b.name} ({b.phases[0].timeSignature} →{' '}
-                    {b.phases[1].timeSignature}) · {b.game}
-                  </option>
-                ))}
-              </select>
+                onChange={setSelectedShifterId}
+                options={shifterOptions}
+                className="w-full"
+                buttonClassName="min-h-[40px]"
+                surfaceClassName="bg-[#0F0D0B] hover:bg-[#191512]"
+              />
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {[0, 1].map((idx) => {
@@ -483,9 +502,9 @@ export const RhythmGuideView: React.FC<RhythmGuideViewProps> = ({
           {analytics.gameStats.map((stat) => (
             <div
               key={stat.game}
-              className="flex flex-col gap-3 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between"
+              className="flex flex-col gap-3.5 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:gap-6"
             >
-              <div className="min-w-0 md:w-4/12">
+              <div className="min-w-0 lg:w-[285px] lg:shrink-0">
                 <div className="font-display text-sm font-semibold text-[#EDE7DC]">
                   {stat.game}
                 </div>
@@ -531,19 +550,21 @@ export const RhythmGuideView: React.FC<RhythmGuideViewProps> = ({
 
               {/* Fastest Boss Quick Jump */}
               {stat.fastest && (
-                <div className="flex shrink-0 items-center md:w-52 md:justify-end">
+                <div className="flex items-center lg:w-[330px] lg:shrink-0">
                   <button
                     type="button"
                     onClick={() =>
                       onOpenBossPage(stat.fastest.boss, stat.fastest.phaseIndex, true)
                     }
-                    className="inline-flex min-h-[38px] max-w-full items-center gap-1.5 rounded-lg border border-[#2C2620] bg-[#181512] px-3 py-1.5 text-xs text-[#C5BDB1] transition-colors hover:border-[#C89B54] hover:text-[#EDE7DC]"
+                    className="group flex min-h-[38px] w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg border border-[#2C2620] bg-[#181512] px-3 py-2 text-left text-xs text-[#C5BDB1] transition-colors duration-150 hover:border-[#C89B54]/70 hover:bg-[#1F1B17] hover:text-[#EDE7DC]"
                   >
-                    <Play className="h-3 w-3 shrink-0 text-[#C89B54]" aria-hidden="true" />
-                    <span className="truncate">
-                      Pico: {stat.fastest.boss.name}
+                    <span className="flex min-w-0 items-center gap-2">
+                      <Play className="h-3 w-3 shrink-0 text-[#C89B54]" aria-hidden="true" />
+                      <span className="leading-snug">
+                        <span className="text-[#8D8478]">Pico:</span> {stat.fastest.boss.name}
+                      </span>
                     </span>
-                    <span className="font-mono tabular-nums text-[#C89B54] shrink-0">
+                    <span className="font-mono font-semibold tabular-nums text-[#C89B54] shrink-0">
                       {stat.fastest.phase.bpm}
                     </span>
                   </button>

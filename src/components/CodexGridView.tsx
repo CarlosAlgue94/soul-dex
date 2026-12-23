@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Play, Search, Square } from 'lucide-react';
 import { BOSSES, BossEntry, SOULS_GAMES, SoulsGame } from '../data/bosses';
 import { BossCrest } from './BossCrest';
+import { SoulSelect, SoulSelectOption } from './SoulSelect';
 
 interface CodexGridViewProps {
   activeBossId: string;
@@ -12,6 +13,13 @@ interface CodexGridViewProps {
 }
 
 const GAME_FILTERS: ('Todos' | SoulsGame)[] = ['Todos', ...SOULS_GAMES];
+
+const METER_OPTIONS: SoulSelectOption<'all' | '3/4' | '4/4' | '6/8'>[] = [
+  { value: 'all', label: 'Todos los compases' },
+  { value: '3/4', label: '3/4 (Vals)' },
+  { value: '4/4', label: '4/4 (Binario)' },
+  { value: '6/8', label: '6/8 (Compuesto)' },
+];
 
 const PAGE_SIZE = 12;
 
@@ -28,19 +36,48 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
   const [page, setPage] = useState(1);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
+  const masteredSet = useMemo(() => new Set(masteredIds), [masteredIds]);
+
+  const scopeBosses = useMemo(
+    () =>
+      BOSSES.filter((b) => {
+        if (gameFilter !== 'Todos' && b.game !== gameFilter) return false;
+        if (meterFilter !== 'all' && !b.phases.some((p) => p.timeSignature === meterFilter)) {
+          return false;
+        }
+        return true;
+      }),
+    [gameFilter, meterFilter]
+  );
+
+  const scopeMasteredCount = useMemo(
+    () => scopeBosses.filter((b) => masteredSet.has(b.id)).length,
+    [scopeBosses, masteredSet]
+  );
+
+  const scopeLabels = useMemo(() => {
+    const labels: string[] = [];
+    if (gameFilter !== 'Todos') labels.push(gameFilter);
+    if (meterFilter !== 'all') labels.push(meterFilter);
+    return labels;
+  }, [gameFilter, meterFilter]);
+
   const filteredBosses = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const dexQuery = q.replace(/^#+/, '').trim();
+    const isHashOnly = q.startsWith('#') && dexQuery === '';
     return BOSSES.filter((b) => {
       if (gameFilter !== 'Todos' && b.game !== gameFilter) return false;
       if (meterFilter !== 'all' && !b.phases.some((p) => p.timeSignature === meterFilter)) {
         return false;
       }
-      if (!q) return true;
+      if (!q || isHashOnly) return true;
+      const matchesDex = dexQuery.length > 0 && b.dexNumber.includes(dexQuery);
       return (
+        matchesDex ||
         b.name.toLowerCase().includes(q) ||
         b.englishName.toLowerCase().includes(q) ||
-        b.area.toLowerCase().includes(q) ||
-        b.dexNumber.includes(q)
+        b.area.toLowerCase().includes(q)
       );
     });
   }, [gameFilter, meterFilter, searchQuery]);
@@ -71,7 +108,10 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
         </div>
 
         <div className="font-mono text-xs tabular-nums text-[#C89B54]">
-          {masteredIds.length} / {BOSSES.length} dominados
+          {scopeMasteredCount} / {scopeBosses.length} dominados
+          {scopeLabels.length > 0 && (
+            <span className="ml-1.5 text-[#8D8478]">· {scopeLabels.join(' · ')}</span>
+          )}
         </div>
       </div>
 
@@ -92,17 +132,15 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
             />
           </div>
 
-          <select
-            aria-label="Filtrar por compás"
+          <SoulSelect
+            ariaLabel="Filtrar por compás"
+            menuAriaLabel="Opciones de compás"
             value={meterFilter}
-            onChange={(e) => setMeterFilter(e.target.value as 'all' | '3/4' | '4/4' | '6/8')}
-            className="min-h-[44px] w-full max-w-full rounded-lg border border-[#28221D] bg-[#151311] px-3.5 py-2 text-xs font-medium text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto sm:min-w-[190px]"
-          >
-            <option value="all">Todos los compases</option>
-            <option value="3/4">3/4 (Vals)</option>
-            <option value="4/4">4/4 (Binario)</option>
-            <option value="6/8">6/8 (Compuesto)</option>
-          </select>
+            onChange={setMeterFilter}
+            options={METER_OPTIONS}
+            className="w-full max-w-full sm:w-auto sm:min-w-[205px]"
+            buttonClassName="min-h-[44px]"
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 max-w-full">
@@ -136,7 +174,7 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
             const isSelectedPlaying = activeBossId === boss.id && isPlaying;
             const p1 = boss.phases[0];
             const p2 = boss.phases[1];
-            const isMastered = masteredIds.includes(boss.id);
+            const isMastered = masteredSet.has(boss.id);
 
             return (
               <div
@@ -158,10 +196,12 @@ export const CodexGridView: React.FC<CodexGridViewProps> = ({
                       }
                       alt={`Ilustración de ${boss.name}`}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [boss.id]: true }))
                       }
-                      className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover object-[center_20%] transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   ) : (
                     <BossCrest

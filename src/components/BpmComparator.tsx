@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Play, Square } from 'lucide-react';
 import { BOSSES, BossEntry, SOULS_GAMES, SoulsGame } from '../data/bosses';
+import { SoulSelect, SoulSelectOption } from './SoulSelect';
 
 interface BpmComparatorProps {
   activeBossId: string;
@@ -9,6 +10,20 @@ interface BpmComparatorProps {
 }
 
 type MeterFilter = 'all' | '3/4' | '4/4' | '6/8';
+
+const GAME_OPTIONS: SoulSelectOption<'all' | SoulsGame>[] = [
+  { value: 'all', label: 'Todas las entregas' },
+  ...SOULS_GAMES.map((g) => ({ value: g, label: g })),
+];
+
+const SORT_OPTIONS: SoulSelectOption<'bpm-desc' | 'bpm-asc' | 'dex'>[] = [
+  { value: 'bpm-desc', label: 'Más rápidos primero (BPM)' },
+  { value: 'bpm-asc', label: 'Más lentos primero (BPM)' },
+  {
+    value: 'dex',
+    label: `Orden del Códice (#001–#${String(BOSSES.length).padStart(3, '0')})`,
+  },
+];
 
 export const BpmComparator: React.FC<BpmComparatorProps> = ({
   activeBossId,
@@ -44,25 +59,25 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
   const maxBpm = 165;
 
   return (
-    <section className="mx-auto max-w-6xl space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#25201C] pb-5 md:flex-row md:items-end">
+    <section className="mx-auto max-w-7xl space-y-6">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#25201C] pb-5 lg:flex-row lg:items-end">
         <div>
-          <h2 className="font-display text-2xl font-semibold text-[#EDE7DC]">
+          <h1 className="font-display text-2xl font-semibold text-[#EDE7DC] sm:text-3xl">
             Comparador de tempo y compás
-          </h2>
+          </h1>
           <p className="mt-1 max-w-2xl text-sm text-[#9D9488]">
             La mayoría de jefes siguen un compás binario (4/4). Los combates en 3/4 o 6/8 alteran la cadencia natural de esquiva del jugador.
           </p>
         </div>
 
-        <div className="flex w-full flex-wrap items-center gap-2.5 md:w-auto">
-          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#25201C] bg-[#151311] p-1">
+        <div className="flex w-full flex-wrap items-center gap-2.5 lg:w-auto">
+          <div className="flex min-h-[44px] flex-wrap items-center gap-1 rounded-lg border border-[#28221D] bg-[#151311] p-1">
             {(['all', '3/4', '4/4', '6/8'] as MeterFilter[]).map((m) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMeterFilter(m)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[34px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   meterFilter === m
                     ? 'bg-[#C89B54] text-[#0B0A09] font-semibold'
                     : 'text-[#9D9488] hover:text-[#EDE7DC]'
@@ -73,30 +88,25 @@ export const BpmComparator: React.FC<BpmComparatorProps> = ({
             ))}
           </div>
 
-          <select
-            aria-label="Filtrar por entrega"
+          <SoulSelect
+            ariaLabel="Filtrar por entrega"
+            menuAriaLabel="Opciones de entrega"
             value={gameFilter}
-            onChange={(e) => setGameFilter(e.target.value as 'all' | SoulsGame)}
-            className="min-h-[38px] w-full max-w-full rounded-lg border border-[#25201C] bg-[#151311] px-3 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto"
-          >
-            <option value="all">Todas las entregas</option>
-            {SOULS_GAMES.map((g) => (
-              <option key={g} value={g}>
-                {g}
-              </option>
-            ))}
-          </select>
+            onChange={setGameFilter}
+            options={GAME_OPTIONS}
+            className="w-full max-w-full sm:w-[190px]"
+            buttonClassName="min-h-[44px]"
+          />
 
-          <select
-            aria-label="Ordenar lista de tempos"
+          <SoulSelect
+            ariaLabel="Ordenar lista de tempos"
+            menuAriaLabel="Opciones de orden"
             value={sortOrder}
-            onChange={(e) => setSortOrder(e.target.value as 'bpm-desc' | 'bpm-asc' | 'dex')}
-            className="min-h-[38px] w-full max-w-full rounded-lg border border-[#25201C] bg-[#151311] px-3 py-1.5 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto"
-          >
-            <option value="bpm-desc">Más rápidos primero (BPM)</option>
-            <option value="bpm-asc">Más lentos primero (BPM)</option>
-            <option value="dex">Orden del Códice (#001–#{String(BOSSES.length).padStart(3, '0')})</option>
-          </select>
+            onChange={setSortOrder}
+            options={SORT_OPTIONS}
+            className="w-full max-w-full sm:w-[240px]"
+            buttonClassName="min-h-[44px]"
+          />
         </div>
       </div>
 

@@ -8,6 +8,7 @@ import {
   CoverRecord,
 } from '../services/coversService';
 import { CoverCard } from './CoverCard';
+import { SoulSelect, SoulSelectOption } from './SoulSelect';
 
 interface CoversCommunityViewProps {
   covers: CoverRecord[];
@@ -40,6 +41,25 @@ export const CoversCommunityView: React.FC<CoversCommunityViewProps> = ({
   const [instrumentFilter, setInstrumentFilter] = useState<'all' | CoverInstrument>('all');
   const [sortBy, setSortBy] = useState<'recent' | 'likes'>('recent');
 
+  const bossOptions = useMemo<SoulSelectOption<string>[]>(
+    () => [
+      { value: 'all', label: 'Todos los jefes' },
+      ...BOSSES.map((b) => ({
+        value: b.id,
+        label: `#${b.dexNumber} ${b.name}`,
+      })),
+    ],
+    []
+  );
+
+  const instrumentOptions = useMemo<SoulSelectOption<'all' | CoverInstrument>[]>(
+    () => [
+      { value: 'all', label: 'Todos los instrumentos' },
+      ...COVER_INSTRUMENTS.map((inst) => ({ value: inst, label: inst })),
+    ],
+    []
+  );
+
   const visibleCovers = useMemo(() => {
     const filtered = covers.filter((c) => {
       if (bossFilter !== 'all' && c.bossId !== bossFilter) return false;
@@ -54,7 +74,7 @@ export const CoversCommunityView: React.FC<CoversCommunityViewProps> = ({
   }, [bossFilter, covers, instrumentFilter, sortBy]);
 
   return (
-    <section className="mx-auto max-w-6xl space-y-6">
+    <section className="mx-auto max-w-7xl space-y-6">
       {/* Header & Account Controls */}
       <div className="flex flex-col justify-between gap-4 border-b border-[#25201C] pb-5 md:flex-row md:items-end">
         <div>
@@ -104,33 +124,25 @@ export const CoversCommunityView: React.FC<CoversCommunityViewProps> = ({
       {/* Filters Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-          <select
-            aria-label="Filtrar por jefe"
+          <SoulSelect
+            ariaLabel="Filtrar por jefe"
+            menuAriaLabel="Opciones de jefe"
             value={bossFilter}
-            onChange={(e) => setBossFilter(e.target.value)}
-            className="min-h-[40px] w-full max-w-full rounded-lg border border-[#26211D] bg-[#151311] px-3 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto sm:max-w-[260px]"
-          >
-            <option value="all">Todos los jefes</option>
-            {BOSSES.map((b) => (
-              <option key={b.id} value={b.id}>
-                #{b.dexNumber} {b.name}
-              </option>
-            ))}
-          </select>
+            onChange={setBossFilter}
+            options={bossOptions}
+            className="w-full max-w-full sm:w-[275px]"
+            buttonClassName="min-h-[40px]"
+          />
 
-          <select
-            aria-label="Filtrar por instrumento"
+          <SoulSelect
+            ariaLabel="Filtrar por instrumento"
+            menuAriaLabel="Opciones de instrumento"
             value={instrumentFilter}
-            onChange={(e) => setInstrumentFilter(e.target.value as 'all' | CoverInstrument)}
-            className="min-h-[40px] w-full max-w-full rounded-lg border border-[#26211D] bg-[#151311] px-3 text-xs text-[#EDE7DC] focus:border-[#C89B54] focus:outline-none sm:w-auto"
-          >
-            <option value="all">Todos los instrumentos</option>
-            {COVER_INSTRUMENTS.map((inst) => (
-              <option key={inst} value={inst}>
-                {inst}
-              </option>
-            ))}
-          </select>
+            onChange={setInstrumentFilter}
+            options={instrumentOptions}
+            className="w-full max-w-full sm:w-[215px]"
+            buttonClassName="min-h-[40px]"
+          />
         </div>
 
         <div className="flex items-center gap-1 rounded-lg border border-[#25201C] bg-[#151311] p-1">
